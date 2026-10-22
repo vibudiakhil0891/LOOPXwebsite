@@ -7224,3 +7224,439 @@ a.contact-detail:hover {
     padding-left: 14px;
   }
 }
+
+
+.hero-badge {
+  max-width: 100%;
+  width: fit-content;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .hero-badge {
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+}
+
+
+/* Fix navigation so each section opens below the sticky header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+/* Keep the header above the page content */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Mobile header is shorter */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* Prevent old anchor offsets from interfering with JS scrolling */
+section[id] {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .main-nav.nav-open {
+    z-index: 1001;
+  }
+}
+
+
+/* STEP 2: Consistent section positioning */
+#about,
+#products,
+#services,
+#internships {
+  scroll-margin-top: 0 !important;
+  scroll-padding-top: 0;
+}
+
+/* WHY LOOP X — consistent image sizing */
+.why-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.why-card-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* Remove conflicting image hover effects */
+.why-card:hover .why-card-image {
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .why-card-image {
+    height: 150px;
+  }
+}
+
+/* FIX: Remove the huge gap above WHY LOOP X images */
+
+.why-grid {
+  align-items: stretch;
+}
+
+.why-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+  height: auto;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.why-card-top {
+  flex: 0 0 auto;
+  margin-bottom: 12px;
+}
+
+.why-card-glow {
+  display: none;
+}
+
+.why-card-image {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 180px;
+  flex: 0 0 180px;
+  margin: 0 0 16px;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  transform: none;
+}
+
+.why-card h3 {
+  margin: 0 0 12px;
+}
+
+.why-card p {
+  margin: 0;
+}
+
+.why-card-line {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .why-card-image {
+    height: 170px;
+    flex-basis: 170px;
+  }
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  padding: 10px;
+  background: #101827;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: 0.2s ease;
+  z-index: 1000;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 12px;
+  color: #e5e7eb;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.nav-dropdown-menu a:hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+/* Products dropdown */
+.main-nav {
+  overflow: visible;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dropdown-arrow {
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.has-dropdown:hover .dropdown-arrow,
+.has-dropdown:focus-within .dropdown-arrow,
+.has-dropdown.dropdown-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 9999;
+  width: 250px;
+  padding: 8px;
+  margin-top: 8px;
+  background: #101827;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.has-dropdown:hover .nav-dropdown-menu,
+.has-dropdown:focus-within .nav-dropdown-menu,
+.has-dropdown.dropdown-open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  color: #e5e7eb;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  white-space: normal;
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a:focus-visible {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    display: none;
+    width: 100%;
+    margin-top: 6px;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .has-dropdown:hover .nav-dropdown-menu,
+  .has-dropdown:focus-within .nav-dropdown-menu,
+  .has-dropdown.dropdown-open .nav-dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+/* Products dropdown - preserve existing header design */
+
+.main-nav {
+  overflow: visible;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dropdown-arrow {
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.has-dropdown:hover .dropdown-arrow,
+.has-dropdown:focus-within .dropdown-arrow,
+.has-dropdown.dropdown-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 9999;
+  width: 245px;
+  margin-top: 8px;
+  padding: 8px;
+  background: #101827;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s ease;
+}
+
+.has-dropdown:hover .nav-dropdown-menu,
+.has-dropdown:focus-within .nav-dropdown-menu,
+.has-dropdown.dropdown-open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 7px;
+  white-space: normal;
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a:focus-visible {
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+}
+
+@media (max-width: 768px) {
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    display: none;
+    width: 100%;
+    margin-top: 6px;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .has-dropdown.dropdown-open .nav-dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+/* Slightly smaller header navigation */
+.main-nav>.nav-item>.nav-link,
+.main-nav>.nav-cta {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.main-nav .dropdown-arrow {
+  font-size: 10px;
+}
+
+@media (max-width: 768px) {
+
+  .main-nav>.nav-item>.nav-link,
+  .main-nav>.nav-cta {
+    font-size: 14px;
+  }
+}

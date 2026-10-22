@@ -39,15 +39,58 @@ const handleContact = (
   window.open(gmailUrl, "_blank", "noopener,noreferrer");
 };
 
+
+
+
 const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Products", href: "#products" },
-  { label: "Services", href: "#services" },
+
+  {
+    label: "Products",
+    href: "#products",
+    dropdown: [
+      { label: "FindMyPlayer", href: "/findmyplayer" },
+      { label: "Poojari Connect", href: "/poojari-connect" },
+      { label: "Healthcare Platform", href: "/healthcare-platform" },
+      { label: "Construction Platform", href: "/construction-platform" },
+    ],
+  },
+
+  {
+    label: "Services",
+    href: "#services",
+    dropdown: [
+      { label: "Software Development", href: "/software-development" },
+      { label: "Web Development", href: "/web-development" },
+      { label: "Mobile App Development", href: "/mobile-app-development" },
+      { label: "AI & Digital Solutions", href: "/ai-digital-solutions" },
+      { label: "IT Consulting & QA", href: "/it-consulting-qa" },
+      { label: "Recruitment & Staffing", href: "/recruitment-staffing" },
+      { label: "Payroll Services", href: "/payroll-services" },
+      { label: "Workforce Consulting", href: "/workforce-consulting" },
+    ],
+  },
+
   { label: "Internships", href: "#internships" },
-  { label: "Careers", href: "#careers" },
+
+  {
+    label: "Careers",
+    href: "#careers",
+    dropdown: [
+      { label: "Software Development", href: "/careers/software-development" },
+      { label: "Web & Mobile Development", href: "/careers/web-mobile-development" },
+      { label: "QA & Automation Testing", href: "/careers/qa-automation" },
+      { label: "Recruitment & HR", href: "/careers/recruitment-hr" },
+      { label: "Business Development", href: "/careers/business-development" },
+      { label: "Sales & Operations", href: "/careers/sales-operations" },
+    ],
+  },
+
   { label: "Contact", href: "#contact" },
 ];
+
+
 
 
 const services = [
@@ -120,7 +163,7 @@ const products = [
   },
   {
     number: "02",
-    name: "PujariHub",
+    name: "Poojari Connect",
     category: "SERVICE PLATFORM",
     icon: "✳",
     description: "A planned platform concept connecting customers with priests and pandits for religious services and bookings.",
@@ -238,9 +281,46 @@ function Brand({ footer = false }) {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
 
   function closeMenu() {
     setMenuOpen(false);
+    setOpenDropdown(null);
+  }
+
+  function navigateToSection(event, href) {
+    event.preventDefault();
+
+    const sectionId = href.replace("#", "");
+    closeMenu();
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const section = document.getElementById(sectionId);
+        const header = document.querySelector(".site-header");
+
+        if (!section) {
+          console.warn(`Section not found: ${sectionId}`);
+          return;
+        }
+
+        const headerHeight = header
+          ? header.getBoundingClientRect().height
+          : 0;
+
+        const sectionTop =
+          section.getBoundingClientRect().top +
+          window.scrollY -
+          headerHeight;
+
+        window.scrollTo({
+          top: Math.max(0, sectionTop),
+          behavior: "smooth",
+        });
+
+        window.history.replaceState(null, "", `#${sectionId}`);
+      });
+    });
   }
 
   return (
@@ -254,7 +334,10 @@ function Header() {
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => {
+            setMenuOpen((open) => !open);
+            setOpenDropdown(null);
+          }}
         >
           <span />
           <span />
@@ -267,13 +350,78 @@ function Header() {
           aria-label="Main navigation"
         >
           {navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={closeMenu}
+            <div
+              key={item.label}
+              className={`nav-item ${item.dropdown ? "has-dropdown" : ""
+                } ${item.dropdown && openDropdown === item.label
+                  ? "dropdown-open"
+                  : ""
+                }`}
+              onMouseEnter={() => {
+                if (item.dropdown && window.innerWidth > 768) {
+                  setOpenDropdown(item.label);
+                }
+              }}
+              onMouseLeave={() => {
+                if (item.dropdown && window.innerWidth > 768) {
+                  setOpenDropdown(null);
+                }
+              }}
             >
-              {item.label}
-            </a>
+              <a
+                className="nav-link"
+                href={item.href}
+                aria-haspopup={item.dropdown ? "true" : undefined}
+                aria-expanded={
+                  item.dropdown
+                    ? openDropdown === item.label
+                    : undefined
+                }
+                onClick={(event) => {
+                  if (item.dropdown && window.innerWidth <= 768) {
+                    event.preventDefault();
+
+                    setOpenDropdown((current) =>
+                      current === item.label ? null : item.label
+                    );
+
+                    return;
+                  }
+
+                  if (item.href.startsWith("#")) {
+                    navigateToSection(event, item.href);
+                  }
+                }}
+              >
+                {item.label}
+
+                {item.dropdown && (
+                  <span className="dropdown-arrow">⌄</span>
+                )}
+              </a>
+
+              {item.dropdown && (
+                <div className="nav-dropdown-menu">
+                  {item.dropdown.map((subItem) => (
+                    <a
+                      key={subItem.label}
+                      href={subItem.href}
+                      onClick={(event) => {
+                        if (subItem.href.startsWith("#")) {
+                          navigateToSection(event, subItem.href);
+                        } else {
+                          closeMenu();
+                          // Normal navigation opens the dedicated URL.
+                        }
+                      }}
+                    >
+                      {subItem.label}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
 
           <a
@@ -293,6 +441,8 @@ function Header() {
   );
 }
 
+
+
 /* HERO: animated globe version */
 
 function Hero() {
@@ -306,7 +456,7 @@ function Hero() {
         <div className="hero-content">
           <div className="hero-badge">
             <span className="live-dot" />
-            TECHNOLOGY · TALENT · INNOVATION
+            LOOP X TECHNOLOGIES INNOVATION PVT LTD
           </div>
 
           <h1>
@@ -392,7 +542,7 @@ function Hero() {
       </div>
 
       <div className="container hero-bottom">
-        <span>SOFTWARE &amp; DIGITAL SOLUTIONS</span>
+        <span>DIGITAL INNOVATION &amp; TECHNOLOGY</span>
         <span className="bottom-line" />
         <span>RECRUITMENT &amp; WORKFORCE</span>
         <span className="bottom-line" />
@@ -840,8 +990,26 @@ function Services() {
 }
 
 
-
 function WhyLoopX() {
+  const whyImages = [
+    {
+      src: "/images/technology.jpg",
+      alt: "Software development and technology",
+    },
+    {
+      src: "/images/people.jpg",
+      alt: "Teamwork and collaboration",
+    },
+    {
+      src: "/images/products.jpg",
+      alt: "Digital product design",
+    },
+    {
+      src: "/images/learning-growth.png",
+      alt: "Students learning programming with a mentor",
+    },
+  ];
+
   return (
     <section className="why-section">
       <div className="container why-layout">
@@ -878,12 +1046,17 @@ function WhyLoopX() {
             >
               <div className="why-card-top">
                 <span className="why-icon">{reason.icon}</span>
-                <span className="why-number">
-                  0{index + 1}
-                </span>
+                <span className="why-number">0{index + 1}</span>
               </div>
 
               <div className="why-card-glow" />
+
+              <img
+                className="why-card-image"
+                src={whyImages[index].src}
+                alt={whyImages[index].alt}
+                loading="lazy"
+              />
 
               <h3>{reason.title}</h3>
               <p>{reason.text}</p>
@@ -896,8 +1069,6 @@ function WhyLoopX() {
     </section>
   );
 }
-
-
 function Internships() {
   return (
     <section className="section internship-section" id="internships">
