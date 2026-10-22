@@ -553,7 +553,6 @@ function Hero() {
 }
 
 /* ABOUT: interactive 3D version */
-
 function About() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [activeCard, setActiveCard] = useState("mission");
@@ -571,6 +570,8 @@ function About() {
   const resetTilt = () => setTilt({ x: 0, y: 0 });
 
   function handleTouchMove(event) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const touch = event.touches[0];
     if (!touch) return;
 
@@ -591,11 +592,13 @@ function About() {
             <span className="about-eyebrow-line" />
             GET TO KNOW US
           </span>
+
           <h2>
             Technology with
             <br />
             <span>purpose.</span> Innovation with impact.
           </h2>
+
           <p>
             We combine technology, creativity, and practical thinking to build
             meaningful digital solutions and opportunities for businesses and
@@ -615,22 +618,35 @@ function About() {
 
             <div
               className="about-3d-scene"
-              style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
+              style={{
+                transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+              }}
             >
               <div className="about-ring about-ring-one" />
               <div className="about-ring about-ring-two" />
               <div className="about-ring about-ring-three" />
+
               <div className="about-orbit-dot about-dot-blue" />
               <div className="about-orbit-dot about-dot-gold" />
 
               <div className="about-lx-core">
-                <span className="about-lx-symbol">L<span>X</span></span>
+                <span className="about-lx-symbol">
+                  L<span>X</span>
+                </span>
                 <span className="about-lx-caption">INNOVATION</span>
               </div>
 
-              <div className="about-float-chip chip-top"><span>✦</span> IDEAS</div>
-              <div className="about-float-chip chip-right"><span>↗</span> GROWTH</div>
-              <div className="about-float-chip chip-bottom"><span>◈</span> TECHNOLOGY</div>
+              <div className="about-float-chip chip-top">
+                <span>✦</span> IDEAS
+              </div>
+
+              <div className="about-float-chip chip-right">
+                <span>↗</span> GROWTH
+              </div>
+
+              <div className="about-float-chip chip-bottom">
+                <span>◈</span> TECHNOLOGY
+              </div>
             </div>
 
             <div className="about-visual-caption">
@@ -641,6 +657,7 @@ function About() {
 
           <div className="about-story">
             <span className="about-story-label">WHO WE ARE</span>
+
             <h3>
               More than technology.
               <br />
@@ -652,6 +669,7 @@ function About() {
               digital solutions, product innovation, and creating pathways
               for people to develop practical skills.
             </p>
+
             <p>
               Our approach brings together thoughtful engineering,
               business-focused solutions, and a learning mindset to help turn
@@ -666,6 +684,7 @@ function About() {
                   <small>Solutions designed around real needs</small>
                 </div>
               </div>
+
               <div className="about-feature">
                 <span className="about-feature-check">✓</span>
                 <div>
@@ -673,6 +692,7 @@ function About() {
                   <small>Opportunities for learning and growth</small>
                 </div>
               </div>
+
               <div className="about-feature">
                 <span className="about-feature-check">✓</span>
                 <div>
@@ -688,20 +708,35 @@ function About() {
           </div>
         </div>
 
+        {/* UPDATED MISSION AND VISION */}
         <div className="about-purpose">
           <button
             type="button"
-            className={`about-purpose-card ${activeCard === "mission" ? "is-active" : ""}`}
+            className={`about-purpose-card ${activeCard === "mission" ? "is-active" : ""
+              }`}
             onClick={() => setActiveCard("mission")}
             aria-pressed={activeCard === "mission"}
           >
             <span className="about-purpose-number">01 / OUR MISSION</span>
+
             <span className="about-purpose-icon">✦</span>
-            <strong>Turn ideas into impact.</strong>
+
+            <strong>Deliver technology that creates real value.</strong>
+
             <span className="about-purpose-description">
-              Deliver reliable, innovative, and cost-effective technology
-              solutions while supporting practical learning.
+              Our mission is to deliver reliable, innovative, and cost-effective
+              technology solutions through software development, web and mobile
+              application development, IT staffing and recruitment, and
+              industry-oriented internship programs.
+              <br />
+              <br />
+              We are committed to helping businesses turn ideas into practical
+              digital products, connecting companies with the right
+              professionals, equipping students with hands-on industry
+              experience, and developing scalable technology platforms that
+              create value for customers, employees, and society.
             </span>
+
             <span className="about-purpose-action">
               {activeCard === "mission" ? "SELECTED" : "EXPLORE"} ↗
             </span>
@@ -709,17 +744,29 @@ function About() {
 
           <button
             type="button"
-            className={`about-purpose-card ${activeCard === "vision" ? "is-active" : ""}`}
+            className={`about-purpose-card ${activeCard === "vision" ? "is-active" : ""
+              }`}
             onClick={() => setActiveCard("vision")}
             aria-pressed={activeCard === "vision"}
           >
             <span className="about-purpose-number">02 / OUR VISION</span>
+
             <span className="about-purpose-icon gold">◎</span>
-            <strong>Build what comes next.</strong>
+
+            <strong>Build a globally recognized technology ecosystem.</strong>
+
             <span className="about-purpose-description">
-              Become a trusted technology innovation company that empowers
-              businesses and creates opportunities for future professionals.
+              To become a trusted and globally recognized technology innovation
+              company that empowers businesses through digital transformation,
+              connects organizations with skilled talent, and creates
+              opportunities for the next generation of technology professionals.
+              <br />
+              <br />
+              Our vision is to build a technology-driven ecosystem where
+              innovation, talent, and digital solutions work together to solve
+              real-world problems and create sustainable growth.
             </span>
+
             <span className="about-purpose-action">
               {activeCard === "vision" ? "SELECTED" : "EXPLORE"} ↗
             </span>
@@ -737,7 +784,6 @@ function About() {
     </section>
   );
 }
-
 /* PRODUCT ARTWORK: four distinct animated scenes */
 
 function ProductArtwork({ tone, icon, name }) {
@@ -823,7 +869,7 @@ function Products() {
         <SectionHeading
           eyebrow="OUR PRODUCT PORTFOLIO"
           title="Ideas becoming digital experiences."
-          description="Explore LOOP X product initiatives designed around real-world needs. Planned platforms are identified transparently."
+          description="Explore LOOPX product initiatives designed around real-world needs. Planned platforms are identified transparently."
         />
 
         <div className="products-grid">
@@ -980,7 +1026,7 @@ function Services() {
             </p>
           </div>
 
-          <a href="#contact" className="services-cta" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOP X Technologies! I would like to discuss a technology project or service.", "Technology Services Enquiry"); }}>
+          <a href="#contact" className="services-cta" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOPX Technologies! I would like to discuss a technology project or service.", "Technology Services Enquiry"); }}>
             Let's Talk <ArrowUpRight size={18} />
           </a>
         </div>
@@ -1014,7 +1060,7 @@ function WhyLoopX() {
     <section className="why-section">
       <div className="container why-layout">
         <div className="why-intro">
-          <span className="eyebrow">WHY LOOP X</span>
+          <span className="eyebrow">WHY LOOPX</span>
 
           <h2>
             The right ideas.
@@ -1089,12 +1135,12 @@ function Internships() {
             ))}
           </div>
 
-          <a className="button button-primary" href="#contact" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOP X Technologies! I am interested in your internship programs. Please share available opportunities, eligibility, duration, fees, and the application process.", "Internship Enquiry"); }}>
+          <a className="button button-primary" href="#contact" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOPX Technologies! I am interested in your internship programs. Please share available opportunities, eligibility, duration, fees, and the application process.", "Internship Enquiry"); }}>
             Enquire about internships <span>↗</span>
           </a>
           <p className="small-note">
             Confirm batch availability, duration, fees, eligibility, and
-            certificate criteria with LOOP X before publishing.
+            certificate criteria with LOOP  X before publishing.
           </p>
         </div>
 
@@ -1141,13 +1187,13 @@ function Careers() {
     <section className="section careers-section" id="careers">
       <div className="container careers-layout">
         <div className="careers-copy">
-          <span className="eyebrow">CAREERS AT LOOP X</span>
+          <span className="eyebrow">CAREERS AT LOOPX</span>
           <h2>Do meaningful work.<br /><span>Grow with us.</span></h2>
           <p>
             We are building a team of technology and business professionals.
             Explore career areas relevant to your skills and experience.
           </p>
-          <a className="button button-primary" href="#contact" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOP X Technologies! I would like to enquire about current career opportunities.", "Careers Enquiry"); }}>
+          <a className="button button-primary" href="#contact" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOPX Technologies! I would like to enquire about current career opportunities.", "Careers Enquiry"); }}>
             Connect with our team <span>↗</span>
           </a>
         </div>
@@ -1170,7 +1216,7 @@ function Careers() {
           ))}
 
           <p className="small-note">
-            Roles and vacancies are subject to availability. Contact LOOP X
+            Roles and vacancies are subject to availability. Contact LOOPX
             to enquire about current opportunities.
           </p>
         </div>
@@ -1208,7 +1254,7 @@ function Contact() {
   function handleSubmit(event) {
     event.preventDefault();
     const message = [
-      "Hello LOOP X Technologies!",
+      "Hello LOOPX Technologies!",
       "",
       `Name: ${form.name}`,
       `Email: ${form.email}`,
@@ -1260,7 +1306,7 @@ function Contact() {
         {/* CONTACT DETAILS AND FORM */}
         <div className="contact-layout">
           <div className="contact-details">
-            <span className="eyebrow">CONTACT LOOP X</span>
+            <span className="eyebrow">CONTACT LOOPX</span>
 
             <h2>We&apos;re ready to listen.</h2>
 
