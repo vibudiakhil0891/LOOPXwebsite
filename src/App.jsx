@@ -247,24 +247,45 @@ function Header() {
     <header className="site-header">
       <div className="header-inner container">
         <Brand />
+
         <button
           className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
           type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
+          aria-controls="main-navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <span /><span /><span />
+          <span />
+          <span />
+          <span />
         </button>
 
-        <nav className={`main-nav ${menuOpen ? "nav-open" : ""}`}>
+        <nav
+          id="main-navigation"
+          className={`main-nav ${menuOpen ? "nav-open" : ""}`}
+          aria-label="Main navigation"
+        >
           {navigation.map((item) => (
-            <a key={item.href} href={item.href} onClick={closeMenu}>
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={closeMenu}
+            >
               {item.label}
             </a>
           ))}
-          <a className="nav-cta" href="#contact" onClick={(event) => { event.preventDefault(); closeMenu(); handleContact(); }}>
-            Let&apos;s Talk <span>↗</span>
+
+          <a
+            className="nav-cta"
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              closeMenu();
+              handleContact();
+            }}
+          >
+            Let's Talk <span>↗</span>
           </a>
         </nav>
       </div>
