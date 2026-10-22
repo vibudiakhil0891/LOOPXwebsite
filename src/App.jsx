@@ -265,7 +265,7 @@ function Brand({ footer = false }) {
 
       <span className="brand-copy">
         <span className="brand-name">
-          LOOP <span>X</span>
+          LOOP<span>X</span>
         </span>
 
         <span className="brand-subtitle">Technologies</span>
@@ -456,7 +456,7 @@ function Hero() {
         <div className="hero-content">
           <div className="hero-badge">
             <span className="live-dot" />
-            LOOP X TECHNOLOGIES INNOVATION PVT LTD
+            LOOPX TECHNOLOGIES INNOVATION PVT LTD
           </div>
 
           <h1>
