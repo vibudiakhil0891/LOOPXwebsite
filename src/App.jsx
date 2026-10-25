@@ -1,6 +1,9 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
+import QuoteWizard from "./QuoteWizard";
+import LoopXAI from "./LoopXAI";
 
 
 import {
@@ -14,6 +17,18 @@ import {
   Users,
   Rocket,
   GraduationCap,
+  BrainCircuit,
+  Laptop,
+  Network,
+  Lightbulb,
+  ShieldCheck,
+  Wrench,
+  UserCheck,
+  BriefcaseBusiness,
+  CheckCircle2,
+  Sparkles,
+  X,
+  Calculator,
 } from "lucide-react";
 
 
@@ -50,10 +65,10 @@ const navigation = [
     label: "Products",
     href: "#products",
     dropdown: [
-      { label: "FindMyPlayer", href: "/findmyplayer" },
-      { label: "Poojari Connect", href: "/poojari-connect" },
-      { label: "Healthcare Platform", href: "/healthcare-platform" },
-      { label: "Construction Platform", href: "/construction-platform" },
+      { label: "FindMyPlayer", href: "#products" },
+      { label: "Poojari Connect", href: "#products" },
+      { label: "Healthcare Platform", href: "#products" },
+      { label: "Construction Platform", href: "#products" },
     ],
   },
 
@@ -64,7 +79,6 @@ const navigation = [
       { label: "Software Development", href: "/software-development" },
       { label: "Web Development", href: "/web-development" },
       { label: "Mobile App Development", href: "/mobile-app-development" },
-      { label: "AI & Digital Solutions", href: "/ai-digital-solutions" },
       { label: "IT Consulting & QA", href: "/it-consulting-qa" },
       { label: "Recruitment & Staffing", href: "/recruitment-staffing" },
       { label: "Payroll Services", href: "/payroll-services" },
@@ -92,64 +106,341 @@ const navigation = [
 
 
 
-
 const services = [
   {
     number: "01",
-    icon: <Code2 />,
-    visual: "code-visual",
-    title: "Software Development",
+    title: "Custom Web Application Development",
+    category: "Engineering",
+    icon: "Code2",
     description:
-      "Powerful, scalable software built around your business goals and real-world requirements.",
-    tags: ["Custom Software", "Integration"],
+      "High-performance, scalable web portals, Progressive Web Apps, and enterprise SaaS platforms.",
+    tags: ["React", "Angular", "Node.js", "Express", "TypeScript", "Next.js", "Tailwind CSS", "PostgreSQL"],
+    capabilities: [
+      "Single Page Applications and PWAs",
+      "Microservices architecture",
+      "Real-time WebSocket data feeds",
+      "SEO and Core Web Vitals optimization",
+      "Serverless and edge computing",
+    ],
+    deliverables: [
+      "Responsive frontend web application",
+      "Scalable backend and API integration",
+      "Interactive admin dashboard",
+      "API documentation",
+      "Deployment and CI/CD setup",
+    ],
+    technologies: [
+      "React", "Angular", "Node.js", "Express",
+      "TypeScript", "Next.js", "Tailwind CSS", "PostgreSQL",
+    ],
   },
   {
     number: "02",
-    icon: <Globe />,
-    visual: "web-visual",
-    title: "Web Development",
+    title: "Cross-Platform Mobile App Development",
+    category: "Engineering",
+    icon: "Smartphone",
     description:
-      "Modern websites and web applications designed for speed, usability, and growth.",
-    tags: ["React", "Web Applications"],
+      "Mobile applications designed for Android and iOS with consistent experiences across devices.",
+    tags: ["React Native", "Flutter", "Dart", "Android", "iOS"],
+    capabilities: [
+      "Cross-platform mobile applications",
+      "Responsive mobile interfaces",
+      "API and backend integration",
+      "Push notifications",
+      "Mobile performance optimization",
+    ],
+    deliverables: [
+      "Mobile application UI",
+      "Application source code",
+      "Backend and API integration",
+      "Testing and release preparation",
+      "Technical documentation",
+    ],
+    technologies: [
+      "React Native", "Flutter", "Dart", "JavaScript", "REST APIs",
+    ],
   },
-  {
-    number: "03",
-    icon: <Smartphone />,
-    visual: "mobile-visual",
-    title: "Mobile App Development",
-    description:
-      "Engaging mobile experiences that bring your ideas directly to your customers.",
-    tags: ["Mobile Apps", "App Design"],
-  },
+
+
   {
     number: "04",
-    icon: <Layers />,
-    visual: "product-visual",
-    title: "Product Development",
+    title: "UI/UX Design & Product Strategy",
+    category: "Design",
+    icon: "Palette",
     description:
-      "Transform your idea into a digital product, from concept and MVP to launch.",
-    tags: ["MVP", "Product Engineering"],
+      "User-focused design, wireframes, interactive prototypes, and consistent design systems.",
+    tags: ["Figma", "Wireframes", "Prototypes", "Design Systems"],
+    capabilities: [
+      "User research and journey mapping",
+      "Wireframing and information architecture",
+      "High-fidelity interface design",
+      "Interactive prototyping",
+      "Responsive design systems",
+    ],
+    deliverables: [
+      "User flows and wireframes",
+      "High-fidelity UI designs",
+      "Interactive prototype",
+      "Reusable design components",
+      "Developer handoff assets",
+    ],
+    technologies: [
+      "Figma", "Design Systems", "Prototyping", "Responsive Design",
+    ],
   },
   {
     number: "05",
-    icon: <Palette />,
-    visual: "design-visual",
-    title: "UI/UX Design",
+    title: "Software Development",
+    category: "Engineering",
+    icon: "Laptop",
     description:
-      "Beautiful, intuitive interfaces that make digital experiences simple and memorable.",
-    tags: ["UI Design", "Prototyping"],
+      "Custom software and business applications tailored to operational requirements.",
+    tags: ["Python", "JavaScript", "Django", "PostgreSQL"],
+    capabilities: [
+      "Custom business software",
+      "Workflow and process automation",
+      "Database-driven applications",
+      "Third-party integrations",
+      "Scalable application architecture",
+    ],
+    deliverables: [
+      "Requirements and solution design",
+      "Custom application",
+      "Database implementation",
+      "Testing and deployment support",
+      "Technical documentation",
+    ],
+    technologies: [
+      "Python", "Django", "JavaScript", "React", "PostgreSQL",
+    ],
   },
   {
     number: "06",
-    icon: <Settings />,
-    visual: "it-visual",
-    title: "IT Consulting & Support",
+    title: "API Development & Integration",
+    category: "Engineering",
+    icon: "Network",
     description:
-      "Practical technical guidance, software maintenance, testing, and ongoing support.",
-    tags: ["IT Consulting", "Maintenance"],
+      "API development and system integrations that help applications exchange data reliably.",
+    tags: ["REST APIs", "Django REST Framework", "JSON", "PostgreSQL"],
+    capabilities: [
+      "REST API development",
+      "Third-party service integration",
+      "Authentication and permissions",
+      "API validation and testing",
+      "API performance improvements",
+    ],
+    deliverables: [
+      "API endpoints",
+      "Integration implementation",
+      "Request and response validation",
+      "API documentation",
+      "Integration testing",
+    ],
+    technologies: [
+      "Django REST Framework", "Python", "JSON", "PostgreSQL", "Postman",
+    ],
+  },
+  {
+    number: "07",
+    title: "IT Consulting & Digital Transformation",
+    category: "Consulting",
+    icon: "Lightbulb",
+    description:
+      "Technology guidance to help businesses improve systems, processes, and digital operations.",
+    tags: ["IT Consulting", "Solution Design", "Digital Strategy"],
+    capabilities: [
+      "Technology assessment",
+      "Application and platform planning",
+      "Workflow improvement",
+      "System integration planning",
+      "Digital solution recommendations",
+    ],
+    deliverables: [
+      "Requirements assessment",
+      "Solution recommendations",
+      "Technical roadmap",
+      "Implementation planning",
+      "Project documentation",
+    ],
+    technologies: [
+      "Solution Architecture", "Cloud Platforms", "APIs", "Business Analysis",
+    ],
+  },
+  {
+    number: "08",
+    title: "Quality Assurance & Software Testing",
+    category: "Quality",
+    icon: "ShieldCheck",
+    description:
+      "Software testing and quality checks to improve application reliability and user experience.",
+    tags: ["Manual Testing", "API Testing", "Postman", "QA"],
+    capabilities: [
+      "Functional testing",
+      "Regression testing",
+      "API testing",
+      "Cross-browser testing",
+      "Bug reporting and verification",
+    ],
+    deliverables: [
+      "Test plans and test cases",
+      "Test execution reports",
+      "Defect documentation",
+      "API test results",
+      "Release quality summary",
+    ],
+    technologies: [
+      "Postman", "Browser DevTools", "Test Cases", "Bug Tracking",
+    ],
+  },
+  {
+    number: "09",
+    title: "Software Maintenance & Support",
+    category: "Support",
+    icon: "Wrench",
+    description:
+      "Ongoing technical support, troubleshooting, and improvements for existing applications.",
+    tags: ["Maintenance", "Troubleshooting", "Optimization"],
+    capabilities: [
+      "Application issue diagnosis",
+      "Bug fixes and updates",
+      "Performance optimization",
+      "Dependency and compatibility updates",
+      "Technical support",
+    ],
+    deliverables: [
+      "Issue assessment",
+      "Approved fixes and updates",
+      "Performance recommendations",
+      "Maintenance summary",
+      "Technical handover",
+    ],
+    technologies: [
+      "Application Monitoring", "Git", "Debugging Tools", "Testing Tools",
+    ],
+  },
+  {
+    number: "10",
+    title: "Recruitment & Talent Acquisition",
+    category: "Workforce",
+    icon: "Users",
+    description:
+      "Recruitment support to help organizations identify and connect with suitable candidates.",
+    tags: ["Talent Sourcing", "Screening", "Recruitment"],
+    capabilities: [
+      "Candidate sourcing",
+      "Resume screening",
+      "Interview coordination",
+      "Candidate pipeline support",
+      "Hiring process coordination",
+    ],
+    deliverables: [
+      "Candidate shortlist",
+      "Screening summaries",
+      "Interview coordination",
+      "Recruitment progress updates",
+      "Hiring pipeline support",
+    ],
+    technologies: [
+      "Recruitment Platforms", "Applicant Tracking", "Digital Communication",
+    ],
+  },
+  {
+    number: "11",
+    title: "Contract Staffing",
+    category: "Workforce",
+    icon: "UserCheck",
+    description:
+      "Flexible staffing support for project-based and changing workforce requirements.",
+    tags: ["Contract Talent", "Workforce Planning", "Staffing"],
+    capabilities: [
+      "Role and resource requirement analysis",
+      "Candidate matching",
+      "Contract staffing coordination",
+      "Resource planning support",
+      "Staffing progress tracking",
+    ],
+    deliverables: [
+      "Role requirement summary",
+      "Suitable candidate profiles",
+      "Staffing coordination",
+      "Resource status updates",
+      "Engagement documentation",
+    ],
+    technologies: [
+      "Workforce Planning", "Recruitment Systems", "Reporting Tools",
+    ],
+  },
+  {
+    number: "13",
+    title: "Chatbot Solutions",
+    category: "Digital Solutions",
+    icon: "BrainCircuit",
+    description:
+      "Build chatbot solutions that help businesses answer customer queries, share information, and improve digital support experiences.",
+    tags: [
+      "Customer Support",
+      "Website Integration",
+      "Conversational Interfaces",
+      "Business Assistance",
+    ],
+    capabilities: [
+      "Customer query handling",
+      "Website chatbot integration",
+      "Frequently asked questions support",
+      "Business information assistance",
+      "Chatbot workflow configuration",
+    ],
+    deliverables: [
+      "Website chatbot integration",
+      "Chatbot conversation flows",
+      "Frequently asked questions setup",
+      "Chatbot configuration",
+      "Implementation documentation",
+    ],
+    technologies: [
+      "React",
+      "REST APIs",
+      "Python",
+      "Django",
+    ],
+  },
+  {
+    number: "12",
+    title: "Payroll & Workforce Consulting",
+    category: "Workforce",
+    icon: "BriefcaseBusiness",
+    description:
+      "Payroll administration support and workforce planning services aligned with business needs.",
+    tags: ["Payroll Support", "Workforce Planning", "Consulting"],
+    capabilities: [
+      "Payroll process coordination",
+      "Workforce planning support",
+      "Employee data administration support",
+      "Process improvement recommendations",
+      "Workforce reporting support",
+    ],
+    deliverables: [
+      "Requirements assessment",
+      "Process documentation",
+      "Workforce recommendations",
+      "Administrative workflow support",
+      "Service progress reports",
+    ],
+    technologies: [
+      "Payroll Systems", "Spreadsheets", "Reporting Tools", "HR Platforms",
+    ],
   },
 ];
 
+const serviceMenuTitleMap = {
+  "Software Development": "Software Development",
+  "Web Development": "Custom Web Application Development",
+  "Mobile App Development": "Cross-Platform Mobile App Development",
+  "IT Consulting & QA": "IT Consulting & Digital Transformation",
+  "Recruitment & Staffing": "Recruitment & Talent Acquisition",
+  "Payroll Services": "Payroll & Workforce Consulting",
+  "Workforce Consulting": "Payroll & Workforce Consulting",
+};
 
 const products = [
   {
@@ -279,7 +570,7 @@ function Brand({ footer = false }) {
 }
 
 
-function Header() {
+function Header({ onOpenService, onOpenProduct }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -300,7 +591,7 @@ function Header() {
         const header = document.querySelector(".site-header");
 
         if (!section) {
-          console.warn(`Section not found: ${sectionId}`);
+          console.warn(`Section with id="${sectionId}" was not found.`);
           return;
         }
 
@@ -321,6 +612,61 @@ function Header() {
         window.history.replaceState(null, "", `#${sectionId}`);
       });
     });
+  }
+
+  function openServiceFromMenu(subItem) {
+    const serviceTitle = serviceMenuTitleMap[subItem.label];
+
+    const selectedService = services.find(
+      (serviceItem) => serviceItem.title === serviceTitle
+    );
+
+    closeMenu();
+
+    if (selectedService) {
+      onOpenService?.(selectedService);
+    } else {
+      console.warn(`Could not find a service matching: ${subItem.label}`);
+    }
+  }
+
+  function openProductFromMenu(subItem) {
+    const productMenuTitleMap = {
+      FindMyPlayer: "FindMyPlayer",
+      "Poojari Connect": "Poojari Connect",
+      "Healthcare Platform": "Healthcare Platform",
+      "Construction Platform": "Construction Platform",
+    };
+
+    const productName = productMenuTitleMap[subItem.label];
+
+    closeMenu();
+
+    if (productName && typeof onOpenProduct === "function") {
+      onOpenProduct(productName);
+    } else {
+      console.warn(`Could not open product: ${subItem.label}`);
+    }
+  }
+
+  function handleDropdownItemClick(event, item, subItem) {
+    if (item.label === "Services") {
+      event.preventDefault();
+      openServiceFromMenu(subItem);
+      return;
+    }
+
+    if (item.label === "Products") {
+      event.preventDefault();
+      openProductFromMenu(subItem);
+      return;
+    }
+
+    if (subItem.href?.startsWith("#")) {
+      navigateToSection(event, subItem.href);
+    } else {
+      closeMenu();
+    }
   }
 
   return (
@@ -349,80 +695,86 @@ function Header() {
           className={`main-nav ${menuOpen ? "nav-open" : ""}`}
           aria-label="Main navigation"
         >
-          {navigation.map((item) => (
-            <div
-              key={item.label}
-              className={`nav-item ${item.dropdown ? "has-dropdown" : ""
-                } ${item.dropdown && openDropdown === item.label
-                  ? "dropdown-open"
-                  : ""
-                }`}
-              onMouseEnter={() => {
-                if (item.dropdown && window.innerWidth > 768) {
-                  setOpenDropdown(item.label);
-                }
-              }}
-              onMouseLeave={() => {
-                if (item.dropdown && window.innerWidth > 768) {
-                  setOpenDropdown(null);
-                }
-              }}
-            >
-              <a
-                className="nav-link"
-                href={item.href}
-                aria-haspopup={item.dropdown ? "true" : undefined}
-                aria-expanded={
-                  item.dropdown
-                    ? openDropdown === item.label
-                    : undefined
-                }
-                onClick={(event) => {
-                  if (item.dropdown && window.innerWidth <= 768) {
-                    event.preventDefault();
+          {navigation.map((item) => {
+            const dropdownIsOpen = openDropdown === item.label;
 
-                    setOpenDropdown((current) =>
-                      current === item.label ? null : item.label
-                    );
-
-                    return;
+            return (
+              <div
+                key={item.label}
+                className={`nav-item ${item.dropdown ? "has-dropdown" : ""
+                  } ${item.dropdown && dropdownIsOpen
+                    ? "dropdown-open"
+                    : ""
+                  }`}
+                onMouseEnter={() => {
+                  if (item.dropdown && window.innerWidth > 768) {
+                    setOpenDropdown(item.label);
                   }
-
-                  if (item.href.startsWith("#")) {
-                    navigateToSection(event, item.href);
+                }}
+                onMouseLeave={() => {
+                  if (item.dropdown && window.innerWidth > 768) {
+                    setOpenDropdown(null);
                   }
                 }}
               >
-                {item.label}
+                <a
+                  className="nav-link"
+                  href={item.href}
+                  aria-haspopup={item.dropdown ? "true" : undefined}
+                  aria-expanded={
+                    item.dropdown ? dropdownIsOpen : undefined
+                  }
+                  onClick={(event) => {
+                    if (item.dropdown) {
+                      if (window.innerWidth <= 768) {
+                        event.preventDefault();
+
+                        setOpenDropdown((current) =>
+                          current === item.label ? null : item.label
+                        );
+                        return;
+                      }
+
+                      if (item.href?.startsWith("#")) {
+                        navigateToSection(event, item.href);
+                      }
+
+                      return;
+                    }
+
+                    if (item.href?.startsWith("#")) {
+                      navigateToSection(event, item.href);
+                    }
+                  }}
+                >
+                  {item.label}
+
+                  {item.dropdown && (
+                    <span className="dropdown-arrow" aria-hidden="true">
+                      ⌄
+                    </span>
+                  )}
+                </a>
 
                 {item.dropdown && (
-                  <span className="dropdown-arrow">⌄</span>
-                )}
-              </a>
-
-              {item.dropdown && (
-                <div className="nav-dropdown-menu">
-                  {item.dropdown.map((subItem) => (
-                    <a
-                      key={subItem.label}
-                      href={subItem.href}
-                      onClick={(event) => {
-                        if (subItem.href.startsWith("#")) {
-                          navigateToSection(event, subItem.href);
-                        } else {
-                          closeMenu();
-                          // Normal navigation opens the dedicated URL.
+                  <div className="nav-dropdown-menu">
+                    {item.dropdown.map((subItem) => (
+                      <a
+                        key={subItem.label}
+                        href={subItem.href}
+                        onClick={(event) =>
+                          handleDropdownItemClick(event, item, subItem)
                         }
-                      }}
-                    >
-                      {subItem.label}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+                      >
+                        {subItem.label}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
 
           <a
             className="nav-cta"
@@ -440,8 +792,6 @@ function Header() {
     </header>
   );
 }
-
-
 
 /* HERO: animated globe version */
 
@@ -862,7 +1212,159 @@ function ProductArtwork({ tone, icon, name }) {
   );
 }
 
-function Products() {
+
+function Products({
+  selectedProductName,
+  setSelectedProductName,
+}) {
+  const [cardSelectedProduct, setCardSelectedProduct] = useState(null);
+
+  const productDetails = {
+    FindMyPlayer: {
+      eyebrow: "SPORTS TECHNOLOGY",
+      about:
+        "A sports-focused digital platform concept designed to help cricket players, teams, captains, and organizers connect through a dedicated digital experience.",
+      features: [
+        {
+          title: "Player Discovery",
+          description:
+            "Explore ways for cricket players to showcase their profiles, skills, and playing experience.",
+        },
+        {
+          title: "Team Connections",
+          description:
+            "Support connections between cricket players, captains, and teams.",
+        },
+        {
+          title: "Organizer Support",
+          description:
+            "Explore digital tools to help cricket organizers coordinate talent and team requirements.",
+        },
+      ],
+    },
+
+    "Poojari Connect": {
+      eyebrow: "SERVICE PLATFORM",
+      about:
+        "A planned digital platform concept intended to help people discover and connect with priests and traditional religious services.",
+      features: [
+        {
+          title: "Service Discovery",
+          description:
+            "Explore ways for users to discover relevant priest and religious service options.",
+        },
+        {
+          title: "Service Connections",
+          description:
+            "Support connections between users and service providers.",
+        },
+        {
+          title: "Convenient Coordination",
+          description:
+            "Explore digital approaches to service enquiries and coordination.",
+        },
+      ],
+    },
+
+    "Healthcare Platform": {
+      eyebrow: "HEALTHCARE TECHNOLOGY",
+      about:
+        "A planned healthcare platform concept focused on improving digital connections between patients, healthcare professionals, and healthcare organizations.",
+      features: [
+        {
+          title: "Patient Connections",
+          description:
+            "Explore digital ways to connect patients with healthcare services.",
+        },
+        {
+          title: "Provider Discovery",
+          description:
+            "Support discovery of relevant healthcare professionals and organizations.",
+        },
+        {
+          title: "Healthcare Coordination",
+          description:
+            "Explore convenient ways to organize healthcare enquiries and service information.",
+        },
+      ],
+    },
+
+    "Construction Platform": {
+      eyebrow: "CONSTRUCTION TECHNOLOGY",
+      about:
+        "A planned digital platform concept designed around connections between builders, contractors, workers, and construction service providers.",
+      features: [
+        {
+          title: "Resource Discovery",
+          description:
+            "Explore ways to discover construction resources and relevant service providers.",
+        },
+        {
+          title: "Project Connections",
+          description:
+            "Support connections between builders, contractors, and other project participants.",
+        },
+        {
+          title: "Service Coordination",
+          description:
+            "Explore digital approaches to construction-related enquiries and coordination.",
+        },
+      ],
+    },
+  };
+
+  // Find the matching product using the name supplied by the header.
+
+  const productNameAliases = {
+    "Poojari Connect": ["Poojari Connect", "PujariHub"],
+    FindMyPlayer: ["FindMyPlayer", "Find My Player"],
+    "Healthcare Platform": ["Healthcare Platform"],
+    "Construction Platform": ["Construction Platform"],
+  };
+
+  const headerProduct = selectedProductName
+    ? products.find((product) =>
+      (
+        productNameAliases[selectedProductName] || [
+          selectedProductName,
+        ]
+      ).includes(product.name)
+    )
+    : null;
+
+
+  // Header selection takes priority; card clicks work as before.
+  const selectedProduct = headerProduct || cardSelectedProduct;
+
+  const activeDetails = selectedProduct
+    ? productDetails[selectedProduct.name] || {
+      eyebrow: selectedProduct.category,
+      about: selectedProduct.description,
+      features: [
+        {
+          title: "Product Overview",
+          description:
+            "Learn about the purpose and intended scope of this product initiative.",
+        },
+        {
+          title: "Potential Capabilities",
+          description:
+            "Explore possible capabilities according to the product's intended requirements.",
+        },
+        {
+          title: "Development & Planning",
+          description:
+            "Contact LOOPX Technologies to discuss scope, availability, and development plans.",
+        },
+      ],
+    }
+    : null;
+
+  function closeProductDetails() {
+    setCardSelectedProduct(null);
+    setSelectedProductName(null);
+  }
+
   return (
     <section className="section products-section" id="products">
       <div className="container">
@@ -874,36 +1376,147 @@ function Products() {
 
         <div className="products-grid">
           {products.map((product) => (
-            <article className={`product-card product-${product.tone}`} key={product.name}>
+            <article
+              className={`product-card product-${product.tone}`}
+              key={product.name}
+            >
               <div className="product-card-top">
-                <span className="product-number">{product.number}</span>
-                <span className="product-category">{product.category}</span>
+                <span className="product-number">
+                  {product.number}
+                </span>
+
+                <span className="product-category">
+                  {product.category}
+                </span>
               </div>
 
-              <ProductArtwork tone={product.tone} icon={product.icon} name={product.name} />
+              <ProductArtwork
+                tone={product.tone}
+                icon={product.icon}
+                name={product.name}
+              />
 
               <div className="product-info">
-                <span className="product-status"><span /> {product.status}</span>
+                <span className="product-status">
+                  <span />
+                  {product.status}
+                </span>
+
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
-                <a href="#contact" className="product-link">
-                  Discuss this initiative <span>↗</span>
-                </a>
+
+                <button
+                  type="button"
+                  className="product-link"
+                  onClick={() => {
+                    setCardSelectedProduct(product);
+                    setSelectedProductName(null);
+                  }}
+                >
+                  View Details <span>↗</span>
+                </button>
               </div>
             </article>
           ))}
         </div>
 
         <p className="product-disclaimer">
-          Product descriptions reflect the company profile. Availability and
-          launch status should be confirmed before publication.
+          Product descriptions reflect the company profile. Availability
+          and launch status should be confirmed before publication.
         </p>
       </div>
+
+      {selectedProduct && activeDetails && (
+        <div
+          className="service-modal-backdrop"
+          onClick={closeProductDetails}
+        >
+          <div
+            className="service-modal product-detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-detail-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="service-modal-close"
+              aria-label="Close product details"
+              onClick={closeProductDetails}
+            >
+              ×
+            </button>
+
+            <div className="product-detail-content">
+              <span className="product-detail-eyebrow">
+                {activeDetails.eyebrow}
+              </span>
+
+              <h2 id="product-detail-title">
+                {selectedProduct.name}
+              </h2>
+
+              <span className="product-detail-status">
+                <span className="product-detail-status-dot" />
+                {selectedProduct.status}
+              </span>
+
+              <p className="product-detail-description">
+                {selectedProduct.description}
+              </p>
+
+              <div className="product-detail-divider" />
+
+              <h3>About this initiative</h3>
+              <p className="product-detail-about">
+                {activeDetails.about}
+              </p>
+
+              <h3>Key focus areas</h3>
+
+              <div className="product-detail-features">
+                {activeDetails.features.map((feature, index) => (
+                  <div
+                    className="product-detail-feature"
+                    key={feature.title}
+                  >
+                    <span>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <div>
+                      <strong>{feature.title}</strong>
+                      <p>{feature.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <p className="product-detail-note">
+                This is a product initiative and does not confirm that
+                the platform is currently available. Features,
+                availability, and launch plans are subject to confirmation.
+              </p>
+
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={() =>
+                  handleContact(
+                    `Hello LOOPX Technologies! I would like to know more about ${selectedProduct.name}.`,
+                    `${selectedProduct.name} Enquiry`
+                  )
+                }
+              >
+                Discuss this product <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
-
-
 
 function ServiceVisual({ type }) {
   return (
@@ -974,45 +1587,87 @@ function ServiceVisual({ type }) {
   );
 }
 
-function Services() {
+const serviceIconMap = {
+  Code2,
+  Smartphone,
+  BrainCircuit,
+  Palette,
+  Laptop,
+  Network,
+  Lightbulb,
+  ShieldCheck,
+  Wrench,
+  Users,
+  UserCheck,
+  BriefcaseBusiness,
+};
+function Services({
+  selectedService,
+  setSelectedService,
+  onRequestQuote,
+}) {
+  function requestQuote(service) {
+    if (typeof onRequestQuote === "function") {
+      onRequestQuote(service);
+    } else {
+      console.warn(
+        "QuoteWizard is not connected. Pass onRequestQuote from HomePage."
+      );
+    }
+  }
+
   return (
     <section className="section services-section" id="services">
       <div className="container">
         <SectionHeading
           eyebrow="OUR EXPERTISE"
           title="Ideas into digital experiences."
-          description="We design, develop, and deliver technology solutions that help businesses and products move forward."
+          description="We design, develop, and deliver technology and workforce solutions that help businesses and products move forward."
         />
 
         <div className="services-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.number}>
-              <div className="service-top">
-                <span className="service-icon">{service.icon}</span>
-                <span className="service-number">{service.number}</span>
-              </div>
+          {services.map((service) => {
+            const Icon = serviceIconMap[service.icon] || Code2;
 
-              <ServiceVisual type={service.visual} />
+            return (
+              <article className="service-card" key={service.number}>
+                <div className="service-top">
+                  <span className="service-icon">
+                    <Icon size={28} />
+                  </span>
 
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+                  <span className="service-category">
+                    {service.category}
+                  </span>
+                </div>
 
-              <div className="service-tags">
-                {service.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
+                <h3>{service.title}</h3>
 
-              <a
-                href="#contact"
-                className="service-arrow"
-                aria-label={`Enquire about ${service.title}`}
-              >
-                <span>Explore service</span>
-                <ArrowUpRight size={18} />
-              </a>
-            </article>
-          ))}
+                <p>{service.description}</p>
+
+                <div className="service-tags">
+                  {service.tags.slice(0, 4).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+
+                  {service.tags.length > 4 && (
+                    <span className="service-more">
+                      +{service.tags.length - 4}
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="service-arrow"
+                  onClick={() => setSelectedService(service)}
+                >
+                  <span>View Details</span>
+                  <ArrowUpRight size={18} />
+                </button>
+              </article>
+            );
+          })}
         </div>
 
         <div className="services-bottom">
@@ -1020,21 +1675,146 @@ function Services() {
             <span className="services-bottom-label">
               HAVE AN IDEA?
             </span>
-            <h3>Let's turn it into something real.</h3>
+
+            <h3>Let&apos;s turn it into something real.</h3>
+
             <p>
-              Let's discuss your project and find the right solution.
+              Tell us about your project and we&apos;ll discuss
+              the right solution for your requirements.
             </p>
           </div>
 
-          <a href="#contact" className="services-cta" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOPX Technologies! I would like to discuss a technology project or service.", "Technology Services Enquiry"); }}>
-            Let's Talk <ArrowUpRight size={18} />
+          <a
+            href="#contact"
+            className="services-cta"
+            onClick={(event) => {
+              event.preventDefault();
+
+              handleContact(
+                "Hello LOOPX Technologies! I would like to discuss a technology project or service.",
+                "Technology Services Enquiry"
+              );
+            }}
+          >
+            Let&apos;s Talk <ArrowUpRight size={18} />
           </a>
         </div>
       </div>
+
+      {selectedService && (
+        <div
+          className="service-modal-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setSelectedService(null);
+            }
+          }}
+        >
+          <section
+            className="service-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="service-modal-title"
+          >
+            <button
+              type="button"
+              className="service-modal-close"
+              aria-label="Close service details"
+              onClick={() => setSelectedService(null)}
+            >
+              <X size={25} />
+            </button>
+
+            <div className="service-modal-header">
+              {(() => {
+                const Icon =
+                  serviceIconMap[selectedService.icon] || Code2;
+
+                return (
+                  <span className="service-icon">
+                    <Icon size={30} />
+                  </span>
+                );
+              })()}
+
+              <div>
+                <span className="service-modal-eyebrow">
+                  {selectedService.category} SERVICE
+                </span>
+
+                <h2 id="service-modal-title">
+                  {selectedService.title}
+                </h2>
+              </div>
+            </div>
+
+            <p className="service-modal-description">
+              {selectedService.description}
+            </p>
+
+            <div className="service-modal-columns">
+              <div>
+                <h4>KEY CAPABILITIES</h4>
+
+                <ul className="service-modal-list">
+                  {selectedService.capabilities.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 size={20} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4>PROJECT DELIVERABLES</h4>
+
+                <ul className="service-modal-list deliverables">
+                  {selectedService.deliverables.map((item) => (
+                    <li key={item}>
+                      <Sparkles size={20} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="service-modal-technologies">
+              <h4>TECHNOLOGIES / TOOLS</h4>
+
+              <div className="service-modal-tags">
+                {selectedService.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="service-modal-footer">
+              <button
+                type="button"
+                className="service-quote-button"
+                onClick={() => requestQuote(selectedService)}
+              >
+                <Calculator size={20} />
+                Request Quote
+                <ArrowUpRight size={18} />
+              </button>
+
+              <button
+                type="button"
+                className="service-close-button"
+                onClick={() => setSelectedService(null)}
+              >
+                Close
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </section>
   );
 }
-
 
 function WhyLoopX() {
   const whyImages = [
@@ -1115,85 +1895,658 @@ function WhyLoopX() {
     </section>
   );
 }
+
+
 function Internships() {
+  const [applicationOpen, setApplicationOpen] = useState(false);
+
+  const [form, setForm] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    college: "",
+    degree: "",
+    graduation_year: "",
+    domain: "",
+    duration: "",
+    cover_letter: "",
+  });
+
+  const [resume, setResume] = useState(null);
+  const [status, setStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setStatus("");
+  }
+
+  function closeApplication() {
+    if (submitting) return;
+    setApplicationOpen(false);
+  }
+
+  useEffect(() => {
+    if (!applicationOpen) return;
+
+    function handleEscape(event) {
+      if (event.key === "Escape" && !submitting) {
+        setApplicationOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [applicationOpen, submitting]);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    if (!resume) {
+      setStatus("Please upload your resume.");
+      return;
+    }
+
+    const allowedTypes = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ];
+
+    const validExtension = /\.(pdf|doc|docx)$/i.test(resume.name);
+
+    if (
+      !allowedTypes.includes(resume.type) &&
+      !validExtension
+    ) {
+      setStatus("Please upload a PDF, DOC, or DOCX resume.");
+      return;
+    }
+
+    if (resume.size > 5 * 1024 * 1024) {
+      setStatus("Your resume must be smaller than 5 MB.");
+      return;
+    }
+
+    const data = new FormData();
+
+    Object.entries(form).forEach(([key, value]) => {
+      data.append(key, value);
+    });
+
+    data.append("resume", resume);
+
+    setSubmitting(true);
+    setStatus("");
+
+    try {
+      const apiBase =
+        import.meta.env.VITE_API_BASE_URL ||
+        "http://127.0.0.1:8000";
+
+      const response = await fetch(
+        `${apiBase}/api/internship-applications/`,
+        {
+          method: "POST",
+          body: data,
+        }
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.message ||
+          "Application could not be submitted. Please check your details and try again."
+        );
+      }
+
+      setStatus(
+        result.message ||
+        "Your application has been submitted successfully!"
+      );
+
+      setForm({
+        full_name: "",
+        email: "",
+        phone: "",
+        college: "",
+        degree: "",
+        graduation_year: "",
+        domain: "",
+        duration: "",
+        cover_letter: "",
+      });
+
+      setResume(null);
+
+      event.target.reset();
+    } catch (error) {
+      setStatus(
+        error.message ||
+        "Unable to connect to the server. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
-    <section className="section internship-section" id="internships">
-      <div className="container internship-layout">
-        <div className="internship-content">
-          <span className="eyebrow">LEARN · BUILD · GROW</span>
-          <h2>Your potential.<br /><span>Put into practice.</span></h2>
+    <>
+      <section className="internship-hero" id="internships">
+        <div className="internship-hero-content">
+          <div className="internship-badge">
+            <GraduationCap size={17} />
+            LOOPX CAREER OPPORTUNITIES
+          </div>
+
+          <h2>
+            Your potential.
+            <br />
+            <span>Put into practice.</span>
+          </h2>
+
           <p>
-            Our internship and project training initiatives aim to bridge the
-            gap between academic learning and industry expectations. Build
-            practical skills, develop confidence, and prepare for real-world
-            opportunities.
+            Turn what you learn into real-world experience. Build practical
+            technology skills, work on projects, and take your next step
+            toward a technology career with LoopX.
           </p>
 
-          <div className="learning-list">
-            {learningAreas.map((area) => (
-              <span key={area}><span className="learning-check">✓</span>{area}</span>
-            ))}
+          <div className="internship-hero-actions">
+            <button
+              type="button"
+              className="internship-apply-btn"
+              onClick={() => {
+                setStatus("");
+                setApplicationOpen(true);
+              }}
+            >
+              Apply for Internship
+              <ArrowUpRight size={19} />
+            </button>
+
+            <a
+              className="button button-outline"
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+
+                handleContact(
+                  "Hello LOOPX Technologies! I am interested in your internship programs. Please share available opportunities, eligibility, duration, fees, and the application process.",
+                  "Internship Enquiry"
+                );
+              }}
+            >
+              Enquire Now <ArrowUpRight size={18} />
+            </a>
           </div>
 
-          <a className="button button-primary" href="#contact" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOPX Technologies! I am interested in your internship programs. Please share available opportunities, eligibility, duration, fees, and the application process.", "Internship Enquiry"); }}>
-            Enquire about internships <span>↗</span>
-          </a>
-          <p className="small-note">
-            Confirm batch availability, duration, fees, eligibility, and
-            certificate criteria with LOOP  X before publishing.
-          </p>
-        </div>
-
-        <div className="internship-visual">
-          <div className="learning-window">
-            <div className="window-top">
-              <div className="window-dots"><span /><span /><span /></div>
-              <span>learning-path.jsx</span>
-              <span className="window-menu">···</span>
-            </div>
-
-            <div className="code-lines" aria-hidden="true">
-              <p><span className="code-muted">01</span> <span className="code-purple">const</span> future = <span className="code-green">&quot;yours&quot;</span>;</p>
-              <p><span className="code-muted">02</span></p>
-              <p><span className="code-muted">03</span> <span className="code-purple">function</span> <span className="code-blue">learn</span>() {"{"}</p>
-              <p><span className="code-muted">04</span> &nbsp;practice();</p>
-              <p><span className="code-muted">05</span> &nbsp;buildProjects();</p>
-              <p><span className="code-muted">06</span> &nbsp;growSkills();</p>
-              <p><span className="code-muted">07</span> &nbsp;<span className="code-purple">return</span> opportunity;</p>
-              <p><span className="code-muted">08</span> {"}"}</p>
-            </div>
-
-            <div className="learning-progress">
-              <div className="progress-heading">
-                <span>YOUR LEARNING JOURNEY</span>
-                <span>KEEP GROWING ↗</span>
-              </div>
-              <div className="progress-track"><span /></div>
-              <div className="progress-labels">
-                <span>Learn</span><span>Practice</span><span>Build</span><span>Grow</span>
-              </div>
-            </div>
+          <div className="internship-hero-note">
+            Learn · Build · Grow with LoopX
           </div>
-          <div className="internship-orbit" />
-          <span className="internship-star">✦</span>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {applicationOpen && (
+        <div
+          className="internship-modal-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeApplication();
+            }
+          }}
+        >
+          <section
+            className="internship-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="internship-modal-title"
+          >
+            <div className="internship-modal-header">
+              <div>
+                <div className="internship-badge">
+                  <GraduationCap size={16} />
+                  LOOPX INTERNSHIPS
+                </div>
+
+                <h2 id="internship-modal-title">
+                  Internship Application
+                </h2>
+
+                <p>
+                  Complete your details and upload your resume to apply.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="internship-modal-close"
+                onClick={closeApplication}
+                disabled={submitting}
+                aria-label="Close application form"
+              >
+                <X size={23} />
+              </button>
+            </div>
+
+            <form
+              className="internship-form"
+              onSubmit={handleSubmit}
+            >
+              <div className="internship-form-grid">
+                <div className="internship-form-field">
+                  <label htmlFor="intern-full-name">
+                    Full name *
+                  </label>
+
+                  <input
+                    id="intern-full-name"
+                    name="full_name"
+                    value={form.full_name}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    maxLength={150}
+                    required
+                  />
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-email">
+                    Email address *
+                  </label>
+
+                  <input
+                    id="intern-email"
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-phone">
+                    Phone number *
+                  </label>
+
+                  <input
+                    id="intern-phone"
+                    name="phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="Enter phone number"
+                    autoComplete="tel"
+                    required
+                  />
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-college">
+                    College / University *
+                  </label>
+
+                  <input
+                    id="intern-college"
+                    name="college"
+                    value={form.college}
+                    onChange={handleChange}
+                    placeholder="Enter your college"
+                    required
+                  />
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-degree">
+                    Degree / Course *
+                  </label>
+
+                  <input
+                    id="intern-degree"
+                    name="degree"
+                    value={form.degree}
+                    onChange={handleChange}
+                    placeholder="e.g. B.Tech, BCA, MCA"
+                    required
+                  />
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-graduation">
+                    Graduation year *
+                  </label>
+
+                  <input
+                    id="intern-graduation"
+                    name="graduation_year"
+                    type="number"
+                    min="2000"
+                    max="2100"
+                    value={form.graduation_year}
+                    onChange={handleChange}
+                    placeholder="e.g. 2027"
+                    required
+                  />
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-domain">
+                    Internship domain *
+                  </label>
+
+                  <select
+                    id="intern-domain"
+                    name="domain"
+                    value={form.domain}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="">Select a domain</option>
+                    <option value="Web Development">
+                      Web Development
+                    </option>
+                    <option value="Software Development">
+                      Software Development
+                    </option>
+                    <option value="Mobile App Development">
+                      Mobile App Development
+                    </option>
+                    <option value="Python/Django">
+                      Python / Django
+                    </option>
+                    <option value="UI/UX">UI/UX Design</option>
+                    <option value="QA">QA & Testing</option>
+                    <option value="AI & Data">AI & Data</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="internship-form-field">
+                  <label htmlFor="intern-duration">
+                    Preferred duration *
+                  </label>
+
+                  <select
+                    id="intern-duration"
+                    name="duration"
+                    value={form.duration}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="">Select duration</option>
+                    <option value="1 month">1 month</option>
+                    <option value="2 months">2 months</option>
+                    <option value="3 months">3 months</option>
+                    <option value="6 months">6 months</option>
+                  </select>
+                </div>
+
+                <div className="internship-form-field full-width">
+                  <label htmlFor="intern-cover-letter">
+                    About you / Cover letter
+                  </label>
+
+                  <textarea
+                    id="intern-cover-letter"
+                    name="cover_letter"
+                    value={form.cover_letter}
+                    onChange={handleChange}
+                    placeholder="Tell us about your skills, interests, and career goals..."
+                    rows={4}
+                  />
+                </div>
+
+                <div className="internship-form-field full-width">
+                  <label htmlFor="intern-resume">
+                    Upload resume *
+                  </label>
+
+                  <input
+                    id="intern-resume"
+                    name="resume"
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    required
+                    onChange={(event) => {
+                      setResume(event.target.files?.[0] || null);
+                      setStatus("");
+                    }}
+                  />
+
+                  <span className="internship-file-help">
+                    Accepted formats: PDF, DOC, DOCX. Maximum size: 5 MB.
+                  </span>
+                </div>
+              </div>
+
+              {status && (
+                <div
+                  className="internship-form-status"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {status}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="internship-submit-btn"
+                disabled={submitting}
+              >
+                {submitting
+                  ? "Submitting Application..."
+                  : "Submit Application"}
+                {!submitting && <ArrowUpRight size={19} />}
+              </button>
+
+              <p className="internship-form-disclaimer">
+                Your information and resume will be submitted to LoopX
+                for application processing.
+              </p>
+            </form>
+          </section>
+        </div>
+      )}
+    </>
   );
 }
 
+
 function Careers() {
+  const [selectedCareer, setSelectedCareer] = useState(null);
+
+  const careerDetails = {
+    "Software Development": {
+      category: "Technology",
+      description:
+        "Explore software development opportunities involving business applications, web platforms, and custom software solutions.",
+      skills: ["JavaScript", "React", "Python", "Django", "PostgreSQL"],
+      capabilities: [
+        "Develop and maintain software applications",
+        "Build frontend interfaces and backend services",
+        "Integrate APIs and databases",
+        "Debug and improve application performance",
+      ],
+      responsibilities: [
+        "Develop application features",
+        "Collaborate with team members",
+        "Test and maintain software",
+        "Document technical work",
+      ],
+    },
+    "Web Development": {
+      category: "Technology",
+      description:
+        "Explore opportunities to build responsive websites, web applications, and digital platforms.",
+      skills: ["HTML", "CSS", "JavaScript", "React"],
+      capabilities: [
+        "Responsive website development",
+        "Frontend implementation",
+        "API integration",
+        "Website maintenance",
+      ],
+      responsibilities: [
+        "Build and update web pages",
+        "Improve usability and responsiveness",
+        "Integrate frontend with backend APIs",
+        "Test website functionality",
+      ],
+    },
+    "Mobile App Development": {
+      category: "Technology",
+      description:
+        "Explore opportunities to develop mobile applications and cross-platform experiences.",
+      skills: ["React Native", "JavaScript", "REST APIs"],
+      capabilities: [
+        "Mobile interface development",
+        "Cross-platform application development",
+        "Backend API integration",
+        "Mobile application testing",
+      ],
+      responsibilities: [
+        "Develop mobile features",
+        "Connect applications to backend services",
+        "Test mobile functionality",
+        "Improve application usability",
+      ],
+    },
+    "QA & Testing": {
+      category: "Quality Assurance",
+      description:
+        "Explore software testing opportunities focused on application quality, reliability, and user experience.",
+      skills: ["Manual Testing", "API Testing", "Regression Testing"],
+      capabilities: [
+        "Functional and regression testing",
+        "API testing",
+        "Cross-browser testing",
+        "Defect reporting and verification",
+      ],
+      responsibilities: [
+        "Prepare and execute test cases",
+        "Report and verify defects",
+        "Validate application workflows",
+        "Document test results",
+      ],
+    },
+    "Recruitment & HR": {
+      category: "Talent & Workforce",
+      description:
+        "Support talent acquisition, candidate screening, interview coordination, and recruitment operations.",
+      skills: ["Communication", "Candidate Screening", "Coordination"],
+      capabilities: [
+        "Candidate sourcing",
+        "Resume screening",
+        "Interview coordination",
+        "Recruitment process support",
+      ],
+      responsibilities: [
+        "Coordinate with candidates",
+        "Support recruitment activities",
+        "Maintain recruitment records",
+        "Assist hiring teams",
+      ],
+    },
+    "Business Development": {
+      category: "Business",
+      description:
+        "Explore opportunities to support client relationships, business growth, and new opportunities.",
+      skills: ["Communication", "Research", "Client Relations"],
+      capabilities: [
+        "Business opportunity research",
+        "Client communication",
+        "Lead coordination",
+        "Business development support",
+      ],
+      responsibilities: [
+        "Research potential clients",
+        "Coordinate client enquiries",
+        "Support business proposals",
+        "Maintain follow-up records",
+      ],
+    },
+    "Sales & Operations": {
+      category: "Business Operations",
+      description:
+        "Contribute to sales support, customer communication, administration, and business operations.",
+      skills: ["Organization", "Communication", "Teamwork"],
+      capabilities: [
+        "Customer support",
+        "Sales coordination",
+        "Administrative support",
+        "Operations coordination",
+      ],
+      responsibilities: [
+        "Support day-to-day operations",
+        "Coordinate customer enquiries",
+        "Maintain operational records",
+        "Collaborate with internal teams",
+      ],
+    },
+  };
+
+  const activeCareer = selectedCareer
+    ? careerDetails[selectedCareer] || {
+      category: "Career Opportunities",
+      description:
+        `Explore career opportunities in ${selectedCareer} at LOOPX Technologies. Contact our team to learn about relevant skills, responsibilities, and current availability.`,
+      skills: [],
+      capabilities: [
+        "Role-specific responsibilities",
+        "Relevant skills and experience",
+        "Team collaboration",
+        "Professional development",
+      ],
+      responsibilities: [
+        "Responsibilities depend on the role",
+        "Requirements depend on current openings",
+      ],
+    }
+    : null;
+
   return (
     <section className="section careers-section" id="careers">
       <div className="container careers-layout">
         <div className="careers-copy">
           <span className="eyebrow">CAREERS AT LOOPX</span>
-          <h2>Do meaningful work.<br /><span>Grow with us.</span></h2>
+
+          <h2>
+            Do meaningful work.
+            <br />
+            <span>Grow with us.</span>
+          </h2>
+
           <p>
             We are building a team of technology and business professionals.
             Explore career areas relevant to your skills and experience.
           </p>
-          <a className="button button-primary" href="#contact" onClick={(event) => { event.preventDefault(); handleContact("Hello LOOPX Technologies! I would like to enquire about current career opportunities.", "Careers Enquiry"); }}>
+
+          <a
+            className="button button-primary"
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              handleContact(
+                "Hello LOOPX Technologies! I would like to enquire about current career opportunities.",
+                "Careers Enquiry"
+              );
+            }}
+          >
             Connect with our team <span>↗</span>
           </a>
         </div>
@@ -1208,11 +2561,17 @@ function Careers() {
           </div>
 
           {careerAreas.map((area, index) => (
-            <div className="career-row" key={area}>
-              <span className="career-row-number">0{index + 1}</span>
+            <button
+              type="button"
+              className="career-row"
+              key={area}
+              onClick={() => setSelectedCareer(area)}
+            >
+              <span className="career-row-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <span>{area}</span>
-              <a href="#contact" aria-label={`Enquire about ${area}`}>↗</a>
-            </div>
+            </button>
           ))}
 
           <p className="small-note">
@@ -1221,9 +2580,82 @@ function Careers() {
           </p>
         </div>
       </div>
+
+      {selectedCareer && activeCareer && (
+        <div
+          className="service-modal-backdrop"
+          onClick={() => setSelectedCareer(null)}
+        >
+          <div
+            className="service-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="career-detail-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="service-modal-close"
+              aria-label="Close career details"
+              onClick={() => setSelectedCareer(null)}
+            >
+              ×
+            </button>
+
+            <span className="eyebrow">{activeCareer.category}</span>
+            <h2 id="career-detail-title">{selectedCareer}</h2>
+            <p>{activeCareer.description}</p>
+
+            <h3>Skills</h3>
+            {activeCareer.skills.length > 0 ? (
+              <div className="service-tags">
+                {activeCareer.skills.map((skill) => (
+                  <span className="service-tag" key={skill}>
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p>Relevant skills depend on the role and its requirements.</p>
+            )}
+
+            <h3>Career Areas & Capabilities</h3>
+            <ul>
+              {activeCareer.capabilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <h3>Typical Responsibilities</h3>
+            <ul>
+              {activeCareer.responsibilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <p className="small-note">
+              This describes a career area, not a confirmed vacancy.
+            </p>
+
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() =>
+                handleContact(
+                  `Hello LOOPX Technologies! I would like to enquire about opportunities in ${selectedCareer}.`,
+                  `${selectedCareer} Enquiry`
+                )
+              }
+            >
+              Enquire about this career <span>↗</span>
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
+
 
 function Contact() {
   const [form, setForm] = useState({
@@ -1234,10 +2666,13 @@ function Contact() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const phone = "8867648189";
   const emailAddress = "info@loopxtechnologies.com";
   const instagramUrl = "https://www.instagram.com/loopx628/";
+
   const address =
     "Flat No. A104, 1st Floor, WQ2R+2GJ, Kuthaganahalli, Kamanahalli, Karnataka 562125";
 
@@ -1247,22 +2682,83 @@ function Contact() {
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setForm((previous) => ({ ...previous, [name]: value }));
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
     setSubmitted(false);
+    setSubmitError("");
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const message = [
-      "Hello LOOPX Technologies!",
-      "",
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Area of interest: ${form.interest}`,
-      `Message: ${form.message}`,
-    ].join("\\n");
-    handleContact(message, `Website enquiry: ${form.interest}`);
-    setSubmitted(true);
+
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubmitted(false);
+    setSubmitError("");
+
+    const interestMap = {
+      "Technology solutions": "software",
+      "Recruitment and staffing": "staffing",
+      "Payroll and workforce services": "other",
+      "Internship enquiry": "internship",
+      "Career enquiry": "staffing",
+      "Product enquiry": "product",
+      "Other business enquiry": "other",
+    };
+
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      interest: interestMap[form.interest] || "other",
+      message: form.message.trim(),
+    };
+
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/contact/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const details = Object.values(data)
+          .flat()
+          .join(" ");
+
+        throw new Error(
+          details || "Unable to submit your enquiry. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+
+      setForm({
+        name: "",
+        email: "",
+        interest: "Technology solutions",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitError(
+        error.message ||
+        "Could not connect to the server. Please check that Django is running."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -1322,27 +2818,23 @@ function Contact() {
               href={`mailto:${emailAddress}`}
             >
               <span className="contact-detail-icon">@</span>
-
               <span>
                 <small>EMAIL US</small>
                 <strong>{emailAddress}</strong>
               </span>
-
               <span className="contact-detail-arrow">↗</span>
             </a>
 
-            {/* MOBILE PHONE */}
+            {/* PHONE */}
             <a
               className="contact-detail"
               href={`tel:+91${phone}`}
             >
               <span className="contact-detail-icon">☎</span>
-
               <span>
                 <small>CALL US</small>
                 <strong>+91 {phone}</strong>
               </span>
-
               <span className="contact-detail-arrow">↗</span>
             </a>
 
@@ -1355,12 +2847,10 @@ function Contact() {
               aria-label="Contact LOOP X on WhatsApp"
             >
               <span className="contact-detail-icon">◉</span>
-
               <span>
                 <small>WHATSAPP</small>
                 <strong>Chat with our team</strong>
               </span>
-
               <span className="contact-detail-arrow">↗</span>
             </a>
 
@@ -1372,12 +2862,10 @@ function Contact() {
               rel="noopener noreferrer"
             >
               <span className="contact-detail-icon">⌖</span>
-
               <span>
                 <small>OFFICE ADDRESS</small>
                 <strong>{address}</strong>
               </span>
-
               <span className="contact-detail-arrow">↗</span>
             </a>
 
@@ -1389,12 +2877,10 @@ function Contact() {
               rel="noopener noreferrer"
             >
               <span className="contact-detail-icon">◎</span>
-
               <span>
                 <small>FOLLOW US ON INSTAGRAM</small>
                 <strong>@loopx628</strong>
               </span>
-
               <span className="contact-detail-arrow">↗</span>
             </a>
 
@@ -1406,12 +2892,10 @@ function Contact() {
               rel="noopener noreferrer"
             >
               <span className="contact-detail-icon">↗</span>
-
               <span>
                 <small>WEBSITE</small>
                 <strong>www.loopxtechnologies.com</strong>
               </span>
-
               <span className="contact-detail-arrow">↗</span>
             </a>
           </div>
@@ -1424,19 +2908,21 @@ function Contact() {
             <h3>Tell us about your requirement</h3>
 
             <p>
-              Fill in the details and your email application
-              will open with your enquiry prepared.
+              Share your requirements with our team. Your enquiry
+              will be submitted to our server.
             </p>
 
             <div className="form-row">
               <label>
                 Your name
                 <input
+                  type="text"
                   name="name"
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
                   autoComplete="name"
+                  maxLength={150}
                   required
                 />
               </label>
@@ -1480,6 +2966,7 @@ function Contact() {
                 onChange={handleChange}
                 placeholder="Tell us a little about your requirement..."
                 rows={4}
+                maxLength={5000}
                 required
               />
             </label>
@@ -1487,20 +2974,29 @@ function Contact() {
             <button
               className="button button-primary form-submit"
               type="submit"
+              disabled={submitting}
             >
-              Prepare email enquiry <span>↗</span>
+              {submitting ? "Submitting..." : "Submit enquiry"}
+              {!submitting && <span> ↗</span>}
             </button>
 
             {submitted && (
               <p className="form-feedback" role="status">
-                Your email application should open. Send the
-                prepared message to complete your enquiry.
+                Thank you! Your enquiry has been submitted
+                successfully. Our team can review it in the
+                admin panel.
+              </p>
+            )}
+
+            {submitError && (
+              <p className="form-feedback" role="alert">
+                {submitError}
               </p>
             )}
 
             <p className="form-privacy">
-              This form opens your email application. It does
-              not store or submit your details to a server.
+              Your enquiry is stored in our system so our team
+              can follow up with you.
             </p>
           </form>
         </div>
@@ -1508,7 +3004,6 @@ function Contact() {
     </section>
   );
 }
-
 
 
 
@@ -1600,22 +3095,101 @@ function Footer() {
 
 
 /* MAIN APP: the only default export */
+function HomePage() {
+  const [selectedService, setSelectedService] = useState(null);
+  const [quoteService, setQuoteService] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
-export default function App() {
+  function openService(service) {
+    setSelectedService(service);
+  }
+
+  function openQuote(service) {
+    setSelectedService(null);
+    setQuoteService(service);
+  }
+
+  function closeQuote() {
+    setQuoteService(null);
+  }
+
+  function openProduct(productName) {
+    setSelectedProduct(productName);
+
+    // Scroll to the Products section after the click.
+    requestAnimationFrame(() => {
+      const section = document.getElementById("products");
+      const header = document.querySelector(".site-header");
+
+      if (!section) {
+        console.warn('Products section with id="products" was not found.');
+        return;
+      }
+
+      const headerHeight = header
+        ? header.getBoundingClientRect().height
+        : 0;
+
+      const sectionTop =
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        headerHeight;
+
+      window.scrollTo({
+        top: Math.max(0, sectionTop),
+        behavior: "smooth",
+      });
+    });
+  }
+
   return (
     <>
-      <Header />
+      <Header
+        onOpenService={openService}
+        onOpenProduct={openProduct}
+      />
+
       <main>
         <Hero />
         <About />
-        <Products />
-        <Services />
+
+        <Products
+          selectedProductName={selectedProduct}
+          setSelectedProductName={setSelectedProduct}
+        />
+
+        <Services
+          selectedService={selectedService}
+          setSelectedService={setSelectedService}
+          onRequestQuote={openQuote}
+        />
+
         <WhyLoopX />
         <Internships />
         <Careers />
         <Contact />
       </main>
+
       <Footer />
+      <LoopXAI />
+
+      {quoteService && (
+        <QuoteWizard
+          initialService={quoteService}
+          onClose={closeQuote}
+        />
+      )}
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
