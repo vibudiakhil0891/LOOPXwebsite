@@ -16,29 +16,41 @@ class LoopXAdminSite(AdminSite):
     site_title = "LoopX Admin"
     index_title = "Business Overview"
 
-    # Custom dashboard templates
+    # Custom LoopX dashboard templates
     index_template = "admin/loopx_index.html"
     app_index_template = "admin/loopx_app_index.html"
 
     # Custom premium logout page
     logout_template = "admin/logged_out.html"
 
+    def login(self, request, extra_context=None):
+        """
+        After login, open the main LoopX dashboard
+        instead of the Applications page.
+        """
+        if request.method == "POST":
+            request.POST = request.POST.copy()
+            request.POST["next"] = "/admin/"
+        else:
+            request.GET = request.GET.copy()
+            request.GET["next"] = "/admin/"
+
+        return super().login(request, extra_context)
+
     def logout(self, request, extra_context=None):
-        """
-        Log out the current user and render the custom LoopX logout page.
-        """
+        """Log out and render the custom LoopX logout page."""
         from django.contrib.auth import logout as auth_logout
 
         auth_logout(request)
 
         context = {
-    **self.each_context(request),
-    "title": "Logged out",
-    "subtitle": None,
-    "has_permission": False,
-    "bodyclass": "logout",
-    **(extra_context or {}),
-}
+            **self.each_context(request),
+            "title": "Logged out",
+            "subtitle": None,
+            "has_permission": False,
+            "bodyclass": "logout",
+            **(extra_context or {}),
+        }
 
         request.current_app = self.name
 
@@ -49,6 +61,7 @@ class LoopXAdminSite(AdminSite):
         )
 
     def index(self, request, extra_context=None):
+        """Build the LoopX business dashboard."""
         context = dict(extra_context or {})
         today = timezone.localdate()
 
@@ -72,7 +85,7 @@ class LoopXAdminSite(AdminSite):
             and internship_admin.has_view_permission(request)
         )
 
-        # Only query records the current user is allowed to view.
+        # Query only records the user is allowed to view.
         contacts = (
             contact_admin.get_queryset(request)
             if can_view_contacts
@@ -91,12 +104,12 @@ class LoopXAdminSite(AdminSite):
             else InternshipApplication.objects.none()
         )
 
-        # Total records visible to this user.
+        # Total records
         contact_count = contacts.count()
         quote_count = quotes.count()
         internship_count = internships.count()
 
-        # Today's submissions.
+        # Today's submissions
         today_contacts = contacts.filter(
             created_at__date=today
         ).count()
@@ -109,7 +122,7 @@ class LoopXAdminSite(AdminSite):
             created_at__date=today
         ).count()
 
-        # Pending counts.
+        # Pending counts
         pending_contacts = contacts.filter(
             status__in=[
                 "new",
@@ -139,7 +152,7 @@ class LoopXAdminSite(AdminSite):
             ]
         ).count()
 
-        # Recent submissions.
+        # Recent submissions
         recent_contacts = list(
             contacts.order_by("-created_at")[:5]
         )
@@ -152,7 +165,7 @@ class LoopXAdminSite(AdminSite):
             internships.order_by("-created_at")[:5]
         )
 
-        # Combine records into one activity feed.
+        # Combine recent submissions into an activity feed.
         recent_activity = []
 
         for item in recent_contacts:
@@ -171,7 +184,9 @@ class LoopXAdminSite(AdminSite):
         for item in recent_quotes:
             recent_activity.append({
                 "type": "Project request",
-                "name": getattr(item, "full_name", "Unknown"),
+                "name": getattr(
+                    item, "full_name", "Unknown"
+                ),
                 "email": getattr(item, "email", ""),
                 "status": getattr(item, "status", ""),
                 "created_at": item.created_at,
@@ -184,12 +199,15 @@ class LoopXAdminSite(AdminSite):
         for item in recent_internships:
             recent_activity.append({
                 "type": "Internship application",
-                "name": getattr(item, "full_name", "Unknown"),
+                "name": getattr(
+                    item, "full_name", "Unknown"
+                ),
                 "email": getattr(item, "email", ""),
                 "status": getattr(item, "status", ""),
                 "created_at": item.created_at,
                 "admin_url": (
-                    f"/admin/applications/internshipapplication/"
+                    f"/admin/applications/"
+                    f"internshipapplication/"
                     f"{item.pk}/change/"
                 ),
             })
@@ -199,7 +217,7 @@ class LoopXAdminSite(AdminSite):
             reverse=True,
         )
 
-        # Dashboard context.
+        # Dashboard context
         context.update({
             "can_view_contacts": can_view_contacts,
             "can_view_quotes": can_view_quotes,

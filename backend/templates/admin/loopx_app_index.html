@@ -1,572 +1,839 @@
-{% extends "admin/app_index.html" %}
-{% load i18n %}
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Command Center | LoopX Technologies{% endblock %}
 
 {% block extrastyle %}
 {{ block.super }}
-
 <style>
-    /* =========================================================
-   LOOPX ADMIN — PREMIUM 3D APPLICATIONS EXPERIENCE
-   Django functionality and inherited page markup preserved
-   ========================================================= */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
     :root {
-        --lx-bg: #080d1a;
-        --lx-panel: rgba(16, 26, 45, .88);
-        --lx-panel-solid: #101a2d;
-        --lx-panel-hover: #17253b;
-        --lx-gold: #f5c84c;
-        --lx-gold-light: #ffe79a;
-        --lx-gold-dark: #b98b20;
-        --lx-text: #f3f6fc;
-        --lx-muted: #a3b1c8;
-        --lx-border: rgba(245, 200, 76, .17);
-        --lx-glow: rgba(245, 200, 76, .14);
-        --lx-radius: 18px;
-        --lx-shadow: 0 20px 50px rgba(0, 0, 0, .28);
+        --lx-bg: #070b14;
+        --lx-bg-2: #0b1221;
+        --lx-panel: rgba(17, 27, 46, .82);
+        --lx-panel-2: #111d31;
+        --lx-border: rgba(201, 169, 95, .19);
+        --lx-gold: #e9bd62;
+        --lx-gold-bright: #ffe4a0;
+        --lx-text: #f4f6fc;
+        --lx-muted: #96a4ba;
+        --lx-green: #56d6a0;
+        --lx-blue: #79a9ff;
+        --lx-purple: #c1a1ff;
     }
 
-    html {
-        min-height: 100%;
-        background: var(--lx-bg);
-        color-scheme: dark;
-    }
-
-    body {
-        min-height: 100vh;
-        color: var(--lx-text) !important;
-        background:
-            radial-gradient(ellipse at 12% 12%, rgba(38, 76, 132, .23), transparent 38%),
-            radial-gradient(ellipse at 88% 24%, rgba(245, 200, 76, .075), transparent 32%),
-            linear-gradient(145deg, #080d1a, #0a1222 55%, #080d1a) !important;
-        background-attachment: fixed !important;
-    }
-
-    /* Ambient light and subtle animated background */
-    body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background:
-            radial-gradient(circle at 20% 35%, rgba(245, 200, 76, .035), transparent 26%),
-            radial-gradient(circle at 78% 75%, rgba(64, 119, 190, .075), transparent 30%);
-        animation: lxAmbient 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes lxAmbient {
-        from {
-            opacity: .55;
-            transform: scale(1);
-        }
-
-        to {
-            opacity: 1;
-            transform: scale(1.045);
-        }
-    }
-
-    @keyframes lxRise {
-        from {
-            opacity: 0;
-            transform: translateY(16px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes lxGoldPulse {
-
-        0%,
-        100% {
-            box-shadow: 0 0 0 rgba(245, 200, 76, 0);
-        }
-
-        50% {
-            box-shadow: 0 0 24px rgba(245, 200, 76, .12);
-        }
-    }
-
-    @keyframes lxShimmer {
-        0% {
-            background-position: 180% 0;
-        }
-
-        100% {
-            background-position: -180% 0;
-        }
-    }
-
-    /* Django main layout */
-    #container,
-    #main,
     #content,
-    #content-main {
-        color: var(--lx-text) !important;
-        background: transparent !important;
-    }
-
-    #main {
-        min-width: 0;
+    #content-main,
+    #content-related {
+        float: none !important;
+        width: 100% !important;
+        max-width: none !important;
     }
 
     #content {
-        padding: 24px clamp(16px, 3vw, 36px) 42px !important;
-        max-width: 1600px;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        box-sizing: border-box;
-        animation: lxRise .55s ease both;
+        padding: 22px clamp(12px, 2.5vw, 34px) 45px !important;
+        background:
+            radial-gradient(ellipse at 8% 0%, rgba(44, 83, 139, .17), transparent 38%),
+            radial-gradient(ellipse at 95% 12%, rgba(220, 174, 77, .10), transparent 32%),
+            var(--lx-bg);
+        color: var(--lx-text);
+        min-height: 100vh;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    #content>h1,
+    #content h1:not(.lx-title) {
+        display: none;
     }
 
     #content-main {
-        min-width: 0;
+        display: block;
     }
 
-    #content h1,
-    #content h2,
-    #content h3,
-    #content h4,
-    #content p,
-    #content label,
-    #content caption {
-        color: var(--lx-text);
+    #content-main .module {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
     }
 
-    #content h1 {
-        font-size: clamp(25px, 3vw, 35px);
-        font-weight: 800;
-        letter-spacing: -.8px;
-        margin-bottom: 22px;
-        text-shadow: 0 0 26px rgba(245, 200, 76, .09);
+    .lx-dashboard,
+    .lx-dashboard * {
+        box-sizing: border-box;
     }
 
-    #content h2 {
-        font-size: 18px;
-        font-weight: 750;
-    }
-
-    #content a {
-        color: var(--lx-gold-light);
-        transition: color .22s ease, text-shadow .22s ease;
-    }
-
-    #content a:hover {
-        color: #fff;
-        text-shadow: 0 0 14px rgba(245, 200, 76, .35);
-    }
-
-    /* Breadcrumbs */
-    div.breadcrumbs {
-        padding: 13px clamp(16px, 3vw, 36px) !important;
-        color: var(--lx-muted) !important;
-        background: rgba(9, 16, 30, .75) !important;
-        border-bottom: 1px solid var(--lx-border);
-        backdrop-filter: blur(16px);
-    }
-
-    div.breadcrumbs a {
-        color: var(--lx-gold-light) !important;
-    }
-
-    /* Shared glass panel appearance */
-    #content .module,
-    #content .inline-group,
-    #content .submit-row,
-    #content .object-tools,
-    #content .paginator,
-    #content .filtered {
-        background: var(--lx-panel) !important;
-        color: var(--lx-text) !important;
-        border: 1px solid var(--lx-border) !important;
-        border-radius: var(--lx-radius) !important;
-        box-shadow:
-            0 18px 38px rgba(0, 0, 0, .20),
-            inset 0 1px 0 rgba(255, 255, 255, .035);
-        backdrop-filter: blur(14px);
-    }
-
-    /* 3D model panels */
-    #content .module {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        margin-bottom: 22px;
-        transform: perspective(1100px) rotateX(var(--lx-rx, 0deg)) rotateY(var(--lx-ry, 0deg)) translateY(var(--lx-lift, 0px));
-        transform-style: preserve-3d;
-        transition:
-            transform .24s ease,
-            border-color .25s ease,
-            box-shadow .25s ease,
-            background .25s ease;
-        will-change: transform;
-    }
-
-    /* Gold light that follows the pointer */
-    #content .module::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        opacity: var(--lx-light-opacity, .35);
-        background: radial-gradient(circle at var(--lx-mx, 50%) var(--lx-my, 0%),
-                rgba(245, 200, 76, .105),
-                transparent 52%);
-        transition: opacity .25s ease;
-    }
-
-    /* Top highlight */
-    #content .module::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 8%;
-        width: 84%;
-        height: 1px;
-        pointer-events: none;
-        background: linear-gradient(90deg,
-                transparent,
-                rgba(255, 231, 154, .55),
-                transparent);
-        opacity: .7;
-    }
-
-    #content .module:hover {
-        --lx-lift: -3px;
-        border-color: rgba(245, 200, 76, .38) !important;
-        background: rgba(19, 32, 53, .96) !important;
-        box-shadow:
-            0 28px 60px rgba(0, 0, 0, .34),
-            0 0 26px rgba(245, 200, 76, .07),
-            inset 0 1px 0 rgba(255, 255, 255, .055);
-    }
-
-    #content .module h2,
-    #content .module caption,
-    #content .module thead th {
-        background: linear-gradient(105deg, #182740, #111d31 60%, #15243b) !important;
-        color: var(--lx-gold-light) !important;
-        border-bottom: 1px solid var(--lx-border) !important;
-        letter-spacing: .2px;
-    }
-
-    #content .module h2 {
-        padding: 16px 20px !important;
-        font-size: 16px;
-        font-weight: 800;
-    }
-
-    #content .module caption {
-        padding: 15px 18px;
-        text-align: left;
-        font-size: 15px;
-        font-weight: 800;
-    }
-
-    #content .module table {
-        border-collapse: separate;
-        border-spacing: 0;
+    .lx-dashboard {
         width: 100%;
-        background: transparent !important;
+        max-width: 1650px;
+        margin: 0 auto;
+        color: var(--lx-text);
+        font-family: 'DM Sans', sans-serif;
     }
 
-    #content .module th,
-    #content .module td {
-        padding: 14px 17px;
-        color: var(--lx-text) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, .045);
-        background: transparent !important;
-        vertical-align: middle;
-    }
-
-    #content .module tr:last-child th,
-    #content .module tr:last-child td {
-        border-bottom: 0;
-    }
-
-    #content .module tbody tr {
-        transition: background .2s ease;
-    }
-
-    #content .module tbody tr:hover {
-        background: rgba(245, 200, 76, .055) !important;
-    }
-
-    #content .module tbody tr:hover th,
-    #content .module tbody tr:hover td {
-        background: transparent !important;
-    }
-
-    #content .module th a,
-    #content .module td a {
-        font-weight: 650;
+    .lx-dashboard a {
+        color: inherit;
         text-decoration: none;
     }
 
-    #content .module td a.addlink,
-    #content .module td a.changelink,
-    #content .module td a.viewlink {
-        display: inline-block;
-        padding: 5px 9px;
-        border: 1px solid rgba(245, 200, 76, .16);
-        border-radius: 7px;
-        background: rgba(245, 200, 76, .045);
+    .lx-dashboard a:focus-visible,
+    .lx-dashboard button:focus-visible {
+        outline: 2px solid var(--lx-gold-bright);
+        outline-offset: 4px;
     }
 
-    #content .module td a:hover {
-        border-color: rgba(245, 200, 76, .45);
-        background: rgba(245, 200, 76, .10);
+    .lx-dashboard button {
+        font: inherit;
     }
 
-    /* Counts and result metadata */
-    #content .paginator,
-    #content .small.quiet,
-    #content .help,
-    #content .helptext,
-    #content .quiet {
-        color: var(--lx-muted) !important;
+    .lx-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
     }
 
-    #content .paginator {
-        padding: 12px 16px;
+    .lx-brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
     }
 
-    /* Inputs retain normal Django behavior */
-    #content input:not([type="checkbox"]):not([type="radio"]),
-    #content select,
-    #content textarea,
-    #changelist-filter input,
-    #changelist-filter select {
-        box-sizing: border-box;
-        color: var(--lx-text) !important;
-        background: rgba(7, 13, 26, .88) !important;
-        border: 1px solid rgba(163, 177, 200, .22) !important;
-        border-radius: 9px !important;
-        padding: 9px 11px;
-        transition: border-color .2s ease, box-shadow .2s ease;
+    .lx-logo {
+        width: 49px;
+        height: 49px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 223, 150, .45);
+        border-radius: 16px;
+        background: linear-gradient(145deg, #f8dc96, #b88632 58%, #72501d);
+        color: #10121a;
+        font: 700 23px 'Space Grotesk', sans-serif;
+        box-shadow: 0 7px 30px rgba(220, 174, 77, .19),
+            inset 0 1px 0 rgba(255, 255, 255, .65);
     }
 
-    #content input:focus,
-    #content select:focus,
-    #content textarea:focus {
-        outline: none;
-        border-color: var(--lx-gold) !important;
-        box-shadow: 0 0 0 3px rgba(245, 200, 76, .11);
+    .lx-brand-name {
+        font: 700 18px 'Space Grotesk', sans-serif;
+        letter-spacing: .4px;
     }
 
-    #content input[type="checkbox"],
-    #content input[type="radio"] {
-        accent-color: var(--lx-gold);
-    }
-
-    #content option {
-        color: var(--lx-text);
-        background: var(--lx-panel-solid);
-    }
-
-    /* Django buttons: glowing gold primary, glass secondary */
-    #content .button,
-    #content input[type="submit"],
-    #content input[type="button"],
-    #content button,
-    #content .submit-row input,
-    #content a.button {
-        border-radius: 9px !important;
-        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-    }
-
-    #content input[type="submit"],
-    #content .submit-row input,
-    #content .button.default,
-    #content input.default {
-        color: #171307 !important;
-        font-weight: 800;
-        border: 1px solid var(--lx-gold-light) !important;
-        background: linear-gradient(135deg, var(--lx-gold-light), var(--lx-gold), #e6ad2f) !important;
-        box-shadow: 0 5px 18px rgba(245, 200, 76, .12);
-    }
-
-    #content input[type="submit"]:hover,
-    #content .submit-row input:hover,
-    #content .button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 9px 23px rgba(245, 200, 76, .19);
-        filter: brightness(1.04);
-    }
-
-    /* Filter panel — visible and usable */
-    #changelist-filter {
-        color: var(--lx-text) !important;
-        background: rgba(13, 23, 40, .94) !important;
-        border-left: 1px solid var(--lx-border) !important;
-    }
-
-    #changelist-filter h2,
-    #changelist-filter h3 {
-        color: var(--lx-gold-light) !important;
-        background: transparent !important;
-    }
-
-    #changelist-filter li {
-        border-bottom: 1px solid rgba(255, 255, 255, .045);
-    }
-
-    #changelist-filter a {
-        color: var(--lx-muted) !important;
-    }
-
-    #changelist-filter a:hover,
-    #changelist-filter li.selected a {
-        color: var(--lx-gold-light) !important;
-    }
-
-    /* Search and action rows */
-    #changelist-search,
-    #changelist-form .actions,
-    #toolbar,
-    #content .submit-row {
-        border-radius: 12px;
-    }
-
-    #changelist-form .actions {
+    .lx-brand-caption {
+        margin-top: 3px;
         color: var(--lx-muted);
-        background: rgba(16, 26, 45, .62);
-        border: 1px solid var(--lx-border);
-        padding: 10px;
-        margin-bottom: 14px;
+        font-size: 10px;
+        letter-spacing: 2.1px;
+        text-transform: uppercase;
     }
 
-    /* Messages and status notices */
-    #content .messagelist li {
-        border-radius: 10px;
-        padding: 12px 16px;
-        margin-bottom: 9px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    .lx-status {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+        border: 1px solid rgba(86, 214, 160, .22);
+        border-radius: 999px;
+        background: rgba(86, 214, 160, .06);
+        color: #a3edcd;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .6px;
     }
 
-    #content .errornote,
-    #content .errorlist {
-        color: #ffb4b4 !important;
+    .lx-status-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--lx-green);
+        border-radius: 50%;
+        box-shadow: 0 0 13px rgba(86, 214, 160, .8);
+        animation: lxPulse 2s infinite;
     }
 
-    #content .errornote,
-    #content .success,
-    #content .warning {
-        border-radius: 10px;
+    .lx-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
+        gap: 28px;
+        align-items: center;
+        padding: clamp(25px, 4vw, 49px);
+        min-height: 250px;
+        border: 1px solid rgba(226, 192, 117, .27);
+        border-radius: 25px;
+        background:
+            linear-gradient(115deg, rgba(23, 37, 60, .97), rgba(12, 20, 35, .94) 62%, rgba(39, 32, 24, .79)),
+            var(--lx-panel);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, .24),
+            inset 0 1px 0 rgba(255, 255, 255, .06);
+        transform-style: preserve-3d;
+        margin-bottom: 24px;
     }
 
-    /* Keep the Django navigation sidebar legible */
-    #nav-sidebar {
-        color: var(--lx-text) !important;
-        background: rgba(9, 16, 30, .96) !important;
-        border-right: 1px solid var(--lx-border);
+    .lx-hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 440px;
+        height: 440px;
+        top: -260px;
+        right: -40px;
+        border-radius: 50%;
+        border: 1px solid rgba(239, 197, 105, .18);
+        box-shadow: 0 0 0 35px rgba(239, 197, 105, .025),
+            0 0 0 75px rgba(239, 197, 105, .018),
+            inset 0 0 75px rgba(239, 197, 105, .08);
     }
 
-    #nav-sidebar a {
-        color: var(--lx-muted) !important;
+    .lx-hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 300px;
+        height: 300px;
+        right: 2%;
+        bottom: -250px;
+        background: var(--lx-gold);
+        filter: blur(110px);
+        opacity: .2;
     }
 
-    #nav-sidebar a:hover,
-    #nav-sidebar .current-app .section:link {
-        color: var(--lx-gold-light) !important;
+    .lx-hero-copy {
+        position: relative;
+        z-index: 1;
+        transform: translateZ(24px);
     }
 
-    #nav-sidebar .current-app>a,
-    #nav-sidebar .current-model {
-        color: var(--lx-gold-light) !important;
-        background: rgba(245, 200, 76, .065);
+    .lx-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        color: var(--lx-gold-bright);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
     }
 
-    #toggle-nav-sidebar {
-        color: var(--lx-gold-light) !important;
-    }
-
-    /* Selection and scrollbars */
-    ::selection {
-        color: #090e18;
+    .lx-eyebrow::before {
+        content: "";
+        width: 23px;
+        height: 1px;
         background: var(--lx-gold);
     }
 
-    * {
-        scrollbar-color: #35445c #0a1120;
-        scrollbar-width: thin;
+    .lx-title {
+        margin: 0;
+        color: #fff;
+        font: 700 clamp(30px, 4.2vw, 51px)/1.12 'Space Grotesk', sans-serif;
+        letter-spacing: -1.8px;
     }
 
-    ::-webkit-scrollbar {
-        width: 9px;
-        height: 9px;
+    .lx-title span {
+        display: block;
+        color: var(--lx-gold-bright);
+        background: linear-gradient(90deg, #fff0c5, #e7ba5b 55%, #bb8c39);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
 
-    ::-webkit-scrollbar-track {
-        background: #0a1120;
+    .lx-hero-description {
+        max-width: 550px;
+        margin: 17px 0 23px;
+        color: #aab7ca;
+        font-size: 13px;
+        line-height: 1.9;
     }
 
-    ::-webkit-scrollbar-thumb {
-        border-radius: 20px;
-        background: #35445c;
-        border: 2px solid #0a1120;
+    .lx-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    ::-webkit-scrollbar-thumb:hover {
-        background: var(--lx-gold-dark);
+    .lx-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 42px;
+        padding: 0 17px;
+        border: 1px solid rgba(232, 190, 98, .3);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, .035);
+        color: #f3f5fa !important;
+        font-size: 12px;
+        font-weight: 700;
+        transition: transform .25s ease, background .25s ease, border-color .25s ease;
     }
 
-    /* Responsive layout */
-    @media (max-width: 900px) {
+    .lx-btn:hover {
+        transform: translateY(-3px);
+        border-color: var(--lx-gold);
+        background: rgba(233, 189, 98, .10);
+    }
+
+    .lx-btn-primary {
+        background: linear-gradient(135deg, #f4d58c, #c3933d);
+        color: #16130c !important;
+        border-color: #f4d58c;
+        box-shadow: 0 8px 25px rgba(209, 163, 70, .16);
+    }
+
+    .lx-btn-primary:hover {
+        background: linear-gradient(135deg, #ffe7ad, #d4a54e);
+    }
+
+    .lx-orbit {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 180px;
+        perspective: 800px;
+    }
+
+    .lx-orbit-ring {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(238, 197, 111, .23);
+        border-radius: 50%;
+        transform: rotateX(65deg) rotateZ(-24deg);
+        animation: lxOrbit 15s linear infinite;
+    }
+
+    .lx-orbit-ring:nth-child(2) {
+        width: 145px;
+        height: 145px;
+        transform: rotateX(65deg) rotateZ(35deg);
+        border-color: rgba(125, 166, 235, .25);
+        animation-duration: 19s;
+        animation-direction: reverse;
+    }
+
+    .lx-orbit-core {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 92px;
+        height: 92px;
+        border: 1px solid rgba(255, 223, 150, .7);
+        border-radius: 27px;
+        background: linear-gradient(145deg, #f8dc96 0%, #c18d35 65%, #72501d 100%);
+        color: #15130e;
+        font: 700 35px 'Space Grotesk', sans-serif;
+        box-shadow: 0 0 50px rgba(222, 177, 84, .22),
+            inset 0 2px 0 rgba(255, 255, 255, .6);
+        transform: translateZ(45px) rotate(-8deg);
+        animation: lxFloat 5s ease-in-out infinite;
+    }
+
+    .lx-orbit-label {
+        position: absolute;
+        bottom: 0;
+        color: #9fadc0;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .lx-section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 30px 0 15px;
+    }
+
+    .lx-section-title {
+        margin: 0;
+        color: #f3f6fc;
+        font: 600 19px 'Space Grotesk', sans-serif;
+        letter-spacing: -.3px;
+    }
+
+    .lx-section-subtitle {
+        margin-top: 5px;
+        color: var(--lx-muted);
+        font-size: 11px;
+    }
+
+    .lx-section-tag {
+        color: #d7bd83;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .lx-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        perspective: 1000px;
+    }
+
+    .lx-metric {
+        --metric-accent: var(--lx-gold);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 160px;
+        padding: 21px;
+        border: 1px solid var(--lx-border);
+        border-radius: 19px;
+        background: linear-gradient(145deg, rgba(23, 36, 57, .94), rgba(12, 20, 34, .96));
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .035);
+        transform-style: preserve-3d;
+        transition: border-color .3s ease, box-shadow .3s ease, transform .18s ease;
+    }
+
+    .lx-metric::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 150px;
+        height: 150px;
+        right: -80px;
+        bottom: -95px;
+        border-radius: 50%;
+        background: var(--metric-accent);
+        filter: blur(65px);
+        opacity: .19;
+    }
+
+    .lx-metric:hover {
+        border-color: color-mix(in srgb, var(--metric-accent) 60%, transparent);
+        box-shadow: 0 24px 45px rgba(0, 0, 0, .25), 0 0 25px rgba(233, 189, 98, .04);
+    }
+
+    .lx-metric:nth-child(2) {
+        --metric-accent: var(--lx-blue);
+    }
+
+    .lx-metric:nth-child(3) {
+        --metric-accent: var(--lx-purple);
+    }
+
+    .lx-metric:nth-child(4) {
+        --metric-accent: var(--lx-green);
+    }
+
+    .lx-metric-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .lx-metric-label {
+        color: #a8b4c6;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .lx-metric-icon {
+        display: grid;
+        place-items: center;
+        width: 37px;
+        height: 37px;
+        border: 1px solid color-mix(in srgb, var(--metric-accent) 32%, transparent);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--metric-accent) 9%, transparent);
+        color: var(--metric-accent);
+        font-size: 17px;
+    }
+
+    .lx-metric-value {
+        margin-top: 19px;
+        color: #fff;
+        font: 700 35px/1 'Space Grotesk', sans-serif;
+        letter-spacing: -1px;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-metric-foot {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 11px;
+        color: #8797ad;
+        font-size: 10px;
+    }
+
+    .lx-metric-foot strong {
+        color: var(--metric-accent);
+        font-weight: 700;
+    }
+
+    .lx-content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(270px, .75fr);
+        gap: 17px;
+        align-items: start;
+    }
+
+    .lx-panel {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--lx-border);
+        border-radius: 19px;
+        background: linear-gradient(150deg, rgba(18, 29, 48, .94), rgba(10, 17, 29, .97));
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .13), inset 0 1px 0 rgba(255, 255, 255, .035);
+    }
+
+    .lx-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 21px;
+        border-bottom: 1px solid rgba(255, 255, 255, .055);
+    }
+
+    .lx-panel-title {
+        margin: 0;
+        color: #f5f6fb;
+        font: 600 14px 'Space Grotesk', sans-serif;
+    }
+
+    .lx-panel-caption {
+        margin-top: 5px;
+        color: #8c9bb1;
+        font-size: 10px;
+    }
+
+    .lx-view-all {
+        flex-shrink: 0;
+        color: var(--lx-gold-bright) !important;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .lx-view-all:hover {
+        text-decoration: underline !important;
+    }
+
+    .lx-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .lx-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 11px;
+    }
+
+    .lx-table th {
+        padding: 13px 18px;
+        background: rgba(255, 255, 255, .018);
+        color: #8494ab;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .lx-table td {
+        padding: 15px 18px;
+        border-top: 1px solid rgba(255, 255, 255, .045);
+        color: #d7deeb;
+        vertical-align: middle;
+    }
+
+    .lx-table tbody tr {
+        transition: background .2s ease;
+    }
+
+    .lx-table tbody tr:hover {
+        background: rgba(233, 189, 98, .045);
+    }
+
+    .lx-record-name {
+        display: block;
+        max-width: 230px;
+        overflow: hidden;
+        color: #f3f5fa !important;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .lx-record-name:hover {
+        color: var(--lx-gold-bright) !important;
+    }
+
+    .lx-record-meta {
+        display: block;
+        margin-top: 5px;
+        color: #8190a5;
+        font-size: 10px;
+    }
+
+    .lx-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        border: 1px solid rgba(233, 189, 98, .2);
+        border-radius: 999px;
+        background: rgba(233, 189, 98, .07);
+        color: #e9ce91;
+        font-size: 9px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .lx-pill::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .lx-quick-list {
+        display: grid;
+        gap: 9px;
+        padding: 16px;
+    }
+
+    .lx-quick-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px;
+        border: 1px solid rgba(255, 255, 255, .055);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, .025);
+        transition: transform .22s ease, background .22s ease, border-color .22s ease;
+    }
+
+    .lx-quick-link:hover {
+        transform: translateX(4px);
+        border-color: rgba(233, 189, 98, .25);
+        background: rgba(233, 189, 98, .055);
+    }
+
+    .lx-quick-icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        border: 1px solid rgba(233, 189, 98, .19);
+        border-radius: 12px;
+        background: rgba(233, 189, 98, .07);
+        color: var(--lx-gold-bright);
+        font-size: 16px;
+    }
+
+    .lx-quick-copy {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .lx-quick-title {
+        color: #f1f4fb;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .lx-quick-desc {
+        margin-top: 4px;
+        color: #8998ae;
+        font-size: 10px;
+    }
+
+    .lx-quick-arrow {
+        color: #9babc0;
+        font-size: 17px;
+    }
+
+    .lx-bottom-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 17px;
+    }
+
+    .lx-shortcut {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 17px;
+        border: 1px solid rgba(255, 255, 255, .065);
+        border-radius: 15px;
+        background: rgba(17, 27, 46, .62);
+        transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .lx-shortcut:hover {
+        transform: translateY(-4px);
+        border-color: rgba(233, 189, 98, .27);
+        background: rgba(27, 39, 60, .85);
+    }
+
+    .lx-shortcut-icon {
+        font-size: 22px;
+    }
+
+    .lx-shortcut-title {
+        color: #f3f5fb;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .lx-shortcut-subtitle {
+        margin-top: 4px;
+        color: #8c9bb0;
+        font-size: 10px;
+    }
+
+    .lx-empty {
+        padding: 30px 18px;
+        color: #8b9ab0;
+        text-align: center;
+        font-size: 11px;
+    }
+
+    .lx-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, .055);
+        color: #75849a;
+        font-size: 10px;
+    }
+
+    .lx-footer strong {
+        color: #c7a65f;
+        font-weight: 600;
+    }
+
+    @keyframes lxPulse {
+
+        0%,
+        100% {
+            opacity: 1;
+            box-shadow: 0 0 13px rgba(86, 214, 160, .8);
+        }
+
+        50% {
+            opacity: .55;
+            box-shadow: 0 0 4px rgba(86, 214, 160, .3);
+        }
+    }
+
+    @keyframes lxFloat {
+
+        0%,
+        100% {
+            transform: translateY(0) translateZ(45px) rotate(-8deg);
+        }
+
+        50% {
+            transform: translateY(-9px) translateZ(45px) rotate(2deg);
+        }
+    }
+
+    @keyframes lxOrbit {
+        from {
+            rotate: 0deg;
+        }
+
+        to {
+            rotate: 360deg;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .lx-metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lx-content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-quick-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 700px) {
         #content {
-            padding: 20px 16px 32px !important;
+            padding: 14px 10px 30px !important;
         }
 
-        #content .module {
-            transform: none !important;
+        .lx-hero {
+            grid-template-columns: 1fr;
+            padding: 25px 20px;
         }
 
-        #content .module th,
-        #content .module td {
-            padding: 12px 11px;
+        .lx-orbit {
+            min-height: 150px;
+        }
+
+        .lx-orbit-ring {
+            width: 145px;
+            height: 145px;
+        }
+
+        .lx-orbit-ring:nth-child(2) {
+            width: 118px;
+            height: 118px;
+        }
+
+        .lx-title {
+            font-size: 35px;
+        }
+
+        .lx-metrics {
+            gap: 10px;
+        }
+
+        .lx-metric {
+            min-height: 145px;
+            padding: 15px;
+        }
+
+        .lx-metric-value {
+            font-size: 29px;
+        }
+
+        .lx-quick-list {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-bottom-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-section-heading {
+            align-items: start;
+        }
+
+        .lx-table th,
+        .lx-table td {
+            padding: 12px;
         }
     }
 
-    @media (max-width: 600px) {
-        #content {
-            padding: 16px 10px 26px !important;
-        }
-
-        #content h1 {
-            font-size: 25px;
-        }
-
-        #content .module {
-            border-radius: 13px !important;
-            overflow-x: auto;
-        }
-
-        #content .module table {
-            min-width: 430px;
-        }
-
-        #content .module th,
-        #content .module td {
-            padding: 11px 9px;
-            font-size: 12px;
-        }
-
-        div.breadcrumbs {
-            font-size: 11px;
-        }
-    }
-
-    /* Respect reduced-motion accessibility settings */
     @media (prefers-reduced-motion: reduce) {
 
-        *,
-        *::before,
-        *::after {
+        .lx-dashboard *,
+        .lx-dashboard *::before,
+        .lx-dashboard *::after {
             animation-duration: .01ms !important;
             animation-iteration-count: 1 !important;
             scroll-behavior: auto !important;
@@ -576,65 +843,317 @@
 </style>
 {% endblock %}
 
+{% block content %}
+<div class="lx-dashboard">
 
-{% block extrajs %}
-{{ block.super }}
+    <header class="lx-topline">
+        <div class="lx-brand">
+            <div class="lx-logo" aria-hidden="true">LX</div>
+            <div>
+                <div class="lx-brand-name">LoopX Technologies</div>
+                <div class="lx-brand-caption">Intelligence · Innovation · Impact</div>
+            </div>
+        </div>
+        <div class="lx-status">
+            <span class="lx-status-dot"></span>
+            ADMIN COMMAND CENTER
+        </div>
+    </header>
+
+    <section class="lx-hero">
+        <div class="lx-hero-copy">
+            <div class="lx-eyebrow">Executive overview</div>
+            <h1 class="lx-title">
+                Your business.
+                <span>One command center.</span>
+            </h1>
+            <p class="lx-hero-description">
+                Monitor incoming opportunities, manage internship applications,
+                review project enquiries and keep your LoopX operations moving
+                from one unified workspace.
+            </p>
+            <div class="lx-actions">
+                <a class="lx-btn lx-btn-primary" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+                    <span>＋</span> View enquiries
+                </a>
+                <a class="lx-btn" href="{% url 'admin:applications_projectquote_changelist' %}">
+                    Project requests <span>↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="lx-orbit" aria-hidden="true">
+            <div class="lx-orbit-ring"></div>
+            <div class="lx-orbit-ring"></div>
+            <div class="lx-orbit-core">LX</div>
+            <div class="lx-orbit-label">Ideas into intelligent impact</div>
+        </div>
+    </section>
+
+    <div class="lx-section-heading">
+        <div>
+            <h2 class="lx-section-title">Business overview</h2>
+            <div class="lx-section-subtitle">A real-time snapshot of records in your admin database</div>
+        </div>
+        <div class="lx-section-tag">01 / Analytics</div>
+    </div>
+
+    <section class="lx-metrics" aria-label="Business statistics">
+
+        <a class="lx-metric" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+            <div class="lx-metric-top">
+                <span class="lx-metric-label">Contact enquiries</span>
+                <span class="lx-metric-icon">✉</span>
+            </div>
+            <div class="lx-metric-value" data-count="{{ total_contacts|default:0 }}">
+                {{ total_contacts|default:0 }}
+            </div>
+            <div class="lx-metric-foot"><strong>↗</strong> Total enquiries received</div>
+        </a>
+
+        <a class="lx-metric" href="{% url 'admin:applications_projectquote_changelist' %}">
+            <div class="lx-metric-top">
+                <span class="lx-metric-label">Project requests</span>
+                <span class="lx-metric-icon">◇</span>
+            </div>
+            <div class="lx-metric-value" data-count="{{ total_quotes|default:0 }}">
+                {{ total_quotes|default:0 }}
+            </div>
+            <div class="lx-metric-foot"><strong>↗</strong> Business opportunities</div>
+        </a>
+
+        <a class="lx-metric" href="{% url 'admin:applications_internshipapplication_changelist' %}">
+            <div class="lx-metric-top">
+                <span class="lx-metric-label">Internship applications</span>
+                <span class="lx-metric-icon">⌘</span>
+            </div>
+            <div class="lx-metric-value" data-count="{{ total_internships|default:0 }}">
+                {{ total_internships|default:0 }}
+            </div>
+            <div class="lx-metric-foot"><strong>↗</strong> Student applications</div>
+        </a>
+
+        <div class="lx-metric">
+            <div class="lx-metric-top">
+                <span class="lx-metric-label">Pending records</span>
+                <span class="lx-metric-icon">◷</span>
+            </div>
+            <div class="lx-metric-value" data-count="{{ pending_total|default:0 }}">
+                {{ pending_total|default:0 }}
+            </div>
+            <div class="lx-metric-foot"><strong>•</strong> Records requiring review</div>
+        </div>
+
+    </section>
+
+    <div class="lx-section-heading">
+        <div>
+            <h2 class="lx-section-title">Operations workspace</h2>
+            <div class="lx-section-subtitle">Recent activity and your most-used management tools</div>
+        </div>
+        <div class="lx-section-tag">02 / Operations</div>
+    </div>
+
+    <section class="lx-content-grid">
+
+        <div class="lx-panel">
+            <div class="lx-panel-header">
+                <div>
+                    <h3 class="lx-panel-title">Recent activity</h3>
+                    <div class="lx-panel-caption">Latest submissions across your business</div>
+                </div>
+                <a class="lx-view-all" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+                    Manage records ↗
+                </a>
+            </div>
+
+            <div class="lx-table-wrap">
+                <table class="lx-table">
+                    <thead>
+                        <tr>
+                            <th>Record</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in recent_activity %}
+                        <tr>
+                            <td>
+                                <a class="lx-record-name" href="{{ item.url }}">
+                                    {{ item.title|default:"New submission" }}
+                                </a>
+                                <span class="lx-record-meta">
+                                    {{ item.subtitle|default:"LoopX submission" }}
+                                </span>
+                            </td>
+                            <td><span class="lx-pill">{{ item.type|default:"Activity" }}</span></td>
+                            <td>
+                                {% if item.date %}
+                                {{ item.date|date:"d M Y" }}
+                                {% else %}
+                                —
+                                {% endif %}
+                            </td>
+                            <td><a class="lx-view-all" href="{{ item.url }}">Open ↗</a></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">
+                                <div class="lx-empty">
+                                    <div style="font-size:25px;margin-bottom:10px;">◇</div>
+                                    No recent activity to display yet.
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <aside class="lx-panel">
+            <div class="lx-panel-header">
+                <div>
+                    <h3 class="lx-panel-title">Quick access</h3>
+                    <div class="lx-panel-caption">Jump directly to a management area</div>
+                </div>
+            </div>
+
+            <div class="lx-quick-list">
+                <a class="lx-quick-link" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+                    <span class="lx-quick-icon">✉</span>
+                    <span class="lx-quick-copy">
+                        <span class="lx-quick-title">Contact enquiries</span>
+                        <span class="lx-quick-desc">Review customer messages</span>
+                    </span>
+                    <span class="lx-quick-arrow">›</span>
+                </a>
+
+                <a class="lx-quick-link" href="{% url 'admin:applications_projectquote_changelist' %}">
+                    <span class="lx-quick-icon">◇</span>
+                    <span class="lx-quick-copy">
+                        <span class="lx-quick-title">Project requests</span>
+                        <span class="lx-quick-desc">Review project requirements</span>
+                    </span>
+                    <span class="lx-quick-arrow">›</span>
+                </a>
+
+                <a class="lx-quick-link" href="{% url 'admin:applications_internshipapplication_changelist' %}">
+                    <span class="lx-quick-icon">⌘</span>
+                    <span class="lx-quick-copy">
+                        <span class="lx-quick-title">Internship applications</span>
+                        <span class="lx-quick-desc">Manage student applications</span>
+                    </span>
+                    <span class="lx-quick-arrow">›</span>
+                </a>
+
+                <a class="lx-quick-link" href="{% url 'admin:applications_contactenquiry_add' %}">
+                    <span class="lx-quick-icon">＋</span>
+                    <span class="lx-quick-copy">
+                        <span class="lx-quick-title">Create record</span>
+                        <span class="lx-quick-desc">Add a new enquiry manually</span>
+                    </span>
+                    <span class="lx-quick-arrow">›</span>
+                </a>
+            </div>
+        </aside>
+
+    </section>
+
+    <section class="lx-bottom-grid">
+        <a class="lx-shortcut" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+            <span class="lx-shortcut-icon">✉</span>
+            <span>
+                <span class="lx-shortcut-title">Customer pipeline</span>
+                <span class="lx-shortcut-subtitle">Track incoming enquiries</span>
+            </span>
+        </a>
+
+        <a class="lx-shortcut" href="{% url 'admin:applications_projectquote_changelist' %}">
+            <span class="lx-shortcut-icon">◈</span>
+            <span>
+                <span class="lx-shortcut-title">Project opportunities</span>
+                <span class="lx-shortcut-subtitle">Explore new business requests</span>
+            </span>
+        </a>
+
+        <a class="lx-shortcut" href="{% url 'admin:applications_internshipapplication_changelist' %}">
+            <span class="lx-shortcut-icon">⌘</span>
+            <span>
+                <span class="lx-shortcut-title">Student talent</span>
+                <span class="lx-shortcut-subtitle">Manage internship applicants</span>
+            </span>
+        </a>
+    </section>
+
+    <footer class="lx-footer">
+        <span><strong>LOOPX</strong> TECHNOLOGIES · ADMIN COMMAND CENTER</span>
+        <span>Ideas into intelligent impact.</span>
+    </footer>
+</div>
 
 <script>
     (function () {
         "use strict";
 
-        // Interactive 3D tilt and pointer lighting for Django model panels.
-        // Does not intercept clicks, forms, links, or admin actions.
-        const reduceMotion = window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const dashboard = document.querySelector(".lx-dashboard");
+        if (!dashboard) return;
 
-        if (reduceMotion || window.innerWidth < 901) return;
+        // Gentle 3D tilt for metric cards.
+        const cards = dashboard.querySelectorAll(".lx-metric");
 
-        const panels = document.querySelectorAll("#content .module");
-
-        panels.forEach(function (panel) {
-            let frame = null;
-
-            panel.addEventListener("pointermove", function (event) {
+        cards.forEach(function (card) {
+            card.addEventListener("pointermove", function (event) {
                 if (event.pointerType === "touch") return;
 
-                const rect = panel.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-
+                const rect = card.getBoundingClientRect();
                 const x = (event.clientX - rect.left) / rect.width;
                 const y = (event.clientY - rect.top) / rect.height;
 
-                const rotateY = (x - 0.5) * 3.2;
-                const rotateX = (0.5 - y) * 2.6;
+                const rotateY = (x - 0.5) * 7;
+                const rotateX = (0.5 - y) * 7;
 
-                if (frame) cancelAnimationFrame(frame);
-
-                frame = requestAnimationFrame(function () {
-                    panel.style.setProperty("--lx-ry", rotateY.toFixed(2) + "deg");
-                    panel.style.setProperty("--lx-rx", rotateX.toFixed(2) + "deg");
-                    panel.style.setProperty("--lx-mx", (x * 100).toFixed(1) + "%");
-                    panel.style.setProperty("--lx-my", (y * 100).toFixed(1) + "%");
-                    panel.style.setProperty("--lx-light-opacity", ".9");
-                });
+                card.style.transform =
+                    "perspective(900px) rotateX(" + rotateX + "deg) rotateY(" +
+                    rotateY + "deg) translateY(-3px)";
             });
 
-            panel.addEventListener("pointerleave", function () {
-                if (frame) cancelAnimationFrame(frame);
-                panel.style.setProperty("--lx-rx", "0deg");
-                panel.style.setProperty("--lx-ry", "0deg");
-                panel.style.setProperty("--lx-lift", "0px");
-                panel.style.setProperty("--lx-light-opacity", ".35");
-                panel.style.setProperty("--lx-mx", "50%");
-                panel.style.setProperty("--lx-my", "0%");
+            card.addEventListener("pointerleave", function () {
+                card.style.transform = "";
             });
         });
 
-        // Smooth entrance for model panels.
-        panels.forEach(function (panel, index) {
-            panel.style.animation = "lxRise .48s ease both";
-            panel.style.animationDelay = Math.min(index * 70, 350) + "ms";
-        });
+        // Count-up animation uses the real values rendered by Django.
+        const counters = dashboard.querySelectorAll("[data-count]");
+
+        function animateCounter(element) {
+            const target = Number(element.dataset.count);
+            if (!Number.isFinite(target) || target < 0) return;
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                element.textContent = target.toLocaleString();
+                return;
+            }
+
+            const duration = 750;
+            const startTime = performance.now();
+
+            function frame(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                element.textContent = Math.round(target * eased).toLocaleString();
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(frame);
+                }
+            }
+
+            window.requestAnimationFrame(frame);
+        }
+
+        counters.forEach(animateCounter);
     })();
 </script>
 {% endblock %}
