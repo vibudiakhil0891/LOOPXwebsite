@@ -5,313 +5,72 @@
 {{ block.super }}
 
 <style>
+    /* =========================================================
+   LOOPX ADMIN — PREMIUM 3D APPLICATIONS EXPERIENCE
+   Django functionality and inherited page markup preserved
+   ========================================================= */
+
     :root {
         --lx-bg: #080d1a;
-        --lx-surface: #101a2b;
-        --lx-surface-hover: #17253b;
-        --lx-border: rgba(167, 186, 216, .14);
+        --lx-panel: rgba(16, 26, 45, .88);
+        --lx-panel-solid: #101a2d;
+        --lx-panel-hover: #17253b;
         --lx-gold: #f5c84c;
-        --lx-gold-light: #ffe69a;
-        --lx-white: #f3f6fc;
-        --lx-muted: #a5b2c8;
-        --lx-shadow: 0 16px 34px rgba(0, 0, 0, .26);
+        --lx-gold-light: #ffe79a;
+        --lx-gold-dark: #b98b20;
+        --lx-text: #f3f6fc;
+        --lx-muted: #a3b1c8;
+        --lx-border: rgba(245, 200, 76, .17);
+        --lx-glow: rgba(245, 200, 76, .14);
+        --lx-radius: 18px;
+        --lx-shadow: 0 20px 50px rgba(0, 0, 0, .28);
     }
 
-    /* Main background */
-    html,
-    body,
-    #container,
-    #main,
-    #content,
-    #content-main {
-        background-color: var(--lx-bg) !important;
-        color: var(--lx-white) !important;
+    html {
+        min-height: 100%;
+        background: var(--lx-bg);
+        color-scheme: dark;
     }
 
     body {
-        background-image:
-            radial-gradient(ellipse at 85% 5%,
-                rgba(245, 200, 76, .07), transparent 35%),
-            radial-gradient(ellipse at 5% 90%,
-                rgba(51, 92, 150, .09), transparent 38%) !important;
-    }
-
-    #main {
-        background: transparent !important;
-    }
-
-    #content {
-        min-height: 0 !important;
-        padding-bottom: 24px !important;
-    }
-
-    /* App heading */
-    #content h1 {
-        color: var(--lx-white) !important;
-        font-weight: 900;
-        letter-spacing: -.6px;
-        animation: lx-enter .55s ease both;
-    }
-
-    #content-main {
-        margin-bottom: 0 !important;
-    }
-
-    /* Dynamic 3D model panels */
-    #content-main .module {
-        position: relative;
-        overflow: hidden;
-        isolation: isolate;
-
+        min-height: 100vh;
+        color: var(--lx-text) !important;
         background:
-            radial-gradient(ellipse at 100% 0%,
-                rgba(245, 200, 76, .065), transparent 45%),
-            linear-gradient(145deg,
-                #17263e 0%,
-                #101a2b 55%,
-                #0b1424 100%) !important;
-
-        border: 1px solid var(--lx-border) !important;
-        border-radius: 16px !important;
-
-        box-shadow:
-            0 18px 36px rgba(0, 0, 0, .28),
-            0 5px 12px rgba(0, 0, 0, .16),
-            inset 0 1px 0 rgba(255, 255, 255, .055),
-            inset 0 -2px 0 rgba(0, 0, 0, .15) !important;
-
-        transform: perspective(1000px) translateZ(0);
-        transform-origin: center;
-        transition:
-            transform .28s ease,
-            border-color .28s ease,
-            box-shadow .28s ease;
-
-        animation: lx-enter .55s ease both;
+            radial-gradient(ellipse at 12% 12%, rgba(38, 76, 132, .23), transparent 38%),
+            radial-gradient(ellipse at 88% 24%, rgba(245, 200, 76, .075), transparent 32%),
+            linear-gradient(145deg, #080d1a, #0a1222 55%, #080d1a) !important;
+        background-attachment: fixed !important;
     }
 
-    #content-main .module::before {
+    /* Ambient light and subtle animated background */
+    body::before {
         content: "";
-        position: absolute;
-        top: 0;
-        left: -120%;
-        width: 70%;
-        height: 1px;
-        background: linear-gradient(90deg,
-                transparent,
-                rgba(255, 230, 154, .9),
-                transparent);
+        position: fixed;
+        inset: 0;
+        z-index: -1;
         pointer-events: none;
-        z-index: 2;
-        animation: lx-shimmer 7s ease-in-out infinite;
+        background:
+            radial-gradient(circle at 20% 35%, rgba(245, 200, 76, .035), transparent 26%),
+            radial-gradient(circle at 78% 75%, rgba(64, 119, 190, .075), transparent 30%);
+        animation: lxAmbient 14s ease-in-out infinite alternate;
     }
 
-    #content-main .module:hover {
-        transform: perspective(1000px) translateY(-4px) rotateX(.5deg);
-        border-color: rgba(245, 200, 76, .38) !important;
+    @keyframes lxAmbient {
+        from {
+            opacity: .55;
+            transform: scale(1);
+        }
 
-        box-shadow:
-            0 26px 48px rgba(0, 0, 0, .36),
-            0 0 24px rgba(245, 200, 76, .065),
-            inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+        to {
+            opacity: 1;
+            transform: scale(1.045);
+        }
     }
 
-    /* Panel headings */
-    #content-main .module caption {
-        padding: 17px 19px !important;
-
-        background: linear-gradient(110deg,
-                #1c2d48,
-                #142138) !important;
-
-        color: var(--lx-gold) !important;
-        text-align: left;
-        font-weight: 850;
-        letter-spacing: .35px;
-
-        border-bottom: 1px solid rgba(245, 200, 76, .20) !important;
-
-        text-shadow: 0 0 14px rgba(245, 200, 76, .12);
-    }
-
-    /* Tables */
-    #content-main .module table,
-    #content-main .module thead,
-    #content-main .module tbody,
-    #content-main .module tr,
-    #content-main .module th,
-    #content-main .module td {
-        background-color: transparent !important;
-        color: var(--lx-white) !important;
-        border-color: var(--lx-border) !important;
-        box-shadow: none !important;
-    }
-
-    #content-main .module th,
-    #content-main .module td {
-        padding: 15px 18px !important;
-    }
-
-    #content-main .module tbody tr {
-        transition: background-color .22s ease;
-    }
-
-    #content-main .module tbody tr:hover>th,
-    #content-main .module tbody tr:hover>td {
-        background: rgba(245, 200, 76, .07) !important;
-    }
-
-    #content-main .module tbody tr:last-child>th,
-    #content-main .module tbody tr:last-child>td {
-        border-bottom: none !important;
-    }
-
-    /* Links */
-    #content-main .module a {
-        position: relative;
-        color: var(--lx-gold) !important;
-        text-decoration: none !important;
-        transition: color .2s ease, text-shadow .2s ease;
-    }
-
-    #content-main .module a:hover {
-        color: var(--lx-gold-light) !important;
-        text-shadow: 0 0 12px rgba(245, 200, 76, .22);
-    }
-
-    #content-main .module .addlink,
-    #content-main .module .changelink,
-    #content-main .module .viewlink {
-        background: transparent !important;
-        color: var(--lx-gold) !important;
-        box-shadow: none !important;
-    }
-
-    /* Django navigation sidebar */
-    #nav-sidebar {
-        background: linear-gradient(180deg,
-                #101a2b,
-                #0c1423) !important;
-
-        border-right: 1px solid var(--lx-border) !important;
-        box-shadow: 8px 0 25px rgba(0, 0, 0, .12);
-
-        scrollbar-color: #34445e var(--lx-surface);
-        scrollbar-width: thin;
-    }
-
-    #nav-sidebar .module,
-    #nav-sidebar table,
-    #nav-sidebar tbody,
-    #nav-sidebar tr,
-    #nav-sidebar th,
-    #nav-sidebar td {
-        background: transparent !important;
-        color: var(--lx-white) !important;
-        border-color: var(--lx-border) !important;
-        box-shadow: none !important;
-    }
-
-    #nav-sidebar a {
-        color: var(--lx-white) !important;
-        border-radius: 7px;
-        transition: background-color .2s ease, color .2s ease;
-    }
-
-    #nav-sidebar a:hover,
-    #nav-sidebar .current-app>a,
-    #nav-sidebar .current-model>a {
-        background: linear-gradient(100deg,
-                rgba(245, 200, 76, .13),
-                rgba(245, 200, 76, .035)) !important;
-
-        color: var(--lx-gold-light) !important;
-    }
-
-    #nav-sidebar .addlink,
-    #content-main .addlink {
-        background: transparent !important;
-        color: var(--lx-gold) !important;
-        box-shadow: none !important;
-    }
-
-    #nav-sidebar .addlink::before,
-    #nav-sidebar .addlink::after,
-    #content-main .addlink::before,
-    #content-main .addlink::after {
-        background-color: transparent !important;
-        box-shadow: none !important;
-    }
-
-    #nav-sidebar svg,
-    #nav-sidebar img {
-        background-color: transparent !important;
-    }
-
-    /* Sidebar toggle */
-    .toggle-nav-sidebar {
-        background: var(--lx-surface) !important;
-        color: var(--lx-gold) !important;
-        border-color: var(--lx-border) !important;
-        border-radius: 6px;
-    }
-
-    .toggle-nav-sidebar:hover {
-        background: var(--lx-surface-hover) !important;
-        color: var(--lx-gold-light) !important;
-    }
-
-    /* Top header */
-    #header {
-        background: rgba(8, 13, 26, .98) !important;
-        color: var(--lx-white) !important;
-        border-bottom: 1px solid var(--lx-border);
-        box-shadow: 0 5px 20px rgba(0, 0, 0, .12);
-    }
-
-    #header a {
-        color: var(--lx-white) !important;
-    }
-
-    #header a:hover {
-        color: var(--lx-gold-light) !important;
-    }
-
-    /* Breadcrumbs */
-    .breadcrumbs {
-        background: linear-gradient(90deg,
-                #101a2b,
-                #121e32) !important;
-
-        color: var(--lx-muted) !important;
-        border-bottom: 1px solid var(--lx-border) !important;
-    }
-
-    .breadcrumbs a {
-        color: var(--lx-gold) !important;
-        transition: color .2s ease;
-    }
-
-    .breadcrumbs a:hover {
-        color: var(--lx-gold-light) !important;
-    }
-
-    /* Footer */
-    #footer {
-        background: var(--lx-bg) !important;
-        color: var(--lx-muted) !important;
-        border-top: 1px solid var(--lx-border);
-    }
-
-    #content-main> :last-child {
-        margin-bottom: 0 !important;
-    }
-
-    /* Animations */
-    @keyframes lx-enter {
+    @keyframes lxRise {
         from {
             opacity: 0;
-            transform: translateY(9px);
+            transform: translateY(16px);
         }
 
         to {
@@ -320,55 +79,562 @@
         }
     }
 
-    @keyframes lx-shimmer {
+    @keyframes lxGoldPulse {
 
         0%,
-        70%,
         100% {
-            left: -120%;
+            box-shadow: 0 0 0 rgba(245, 200, 76, 0);
         }
 
-        35% {
-            left: 150%;
+        50% {
+            box-shadow: 0 0 24px rgba(245, 200, 76, .12);
         }
+    }
+
+    @keyframes lxShimmer {
+        0% {
+            background-position: 180% 0;
+        }
+
+        100% {
+            background-position: -180% 0;
+        }
+    }
+
+    /* Django main layout */
+    #container,
+    #main,
+    #content,
+    #content-main {
+        color: var(--lx-text) !important;
+        background: transparent !important;
+    }
+
+    #main {
+        min-width: 0;
+    }
+
+    #content {
+        padding: 24px clamp(16px, 3vw, 36px) 42px !important;
+        max-width: 1600px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box;
+        animation: lxRise .55s ease both;
+    }
+
+    #content-main {
+        min-width: 0;
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content p,
+    #content label,
+    #content caption {
+        color: var(--lx-text);
+    }
+
+    #content h1 {
+        font-size: clamp(25px, 3vw, 35px);
+        font-weight: 800;
+        letter-spacing: -.8px;
+        margin-bottom: 22px;
+        text-shadow: 0 0 26px rgba(245, 200, 76, .09);
+    }
+
+    #content h2 {
+        font-size: 18px;
+        font-weight: 750;
+    }
+
+    #content a {
+        color: var(--lx-gold-light);
+        transition: color .22s ease, text-shadow .22s ease;
+    }
+
+    #content a:hover {
+        color: #fff;
+        text-shadow: 0 0 14px rgba(245, 200, 76, .35);
+    }
+
+    /* Breadcrumbs */
+    div.breadcrumbs {
+        padding: 13px clamp(16px, 3vw, 36px) !important;
+        color: var(--lx-muted) !important;
+        background: rgba(9, 16, 30, .75) !important;
+        border-bottom: 1px solid var(--lx-border);
+        backdrop-filter: blur(16px);
+    }
+
+    div.breadcrumbs a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* Shared glass panel appearance */
+    #content .module,
+    #content .inline-group,
+    #content .submit-row,
+    #content .object-tools,
+    #content .paginator,
+    #content .filtered {
+        background: var(--lx-panel) !important;
+        color: var(--lx-text) !important;
+        border: 1px solid var(--lx-border) !important;
+        border-radius: var(--lx-radius) !important;
+        box-shadow:
+            0 18px 38px rgba(0, 0, 0, .20),
+            inset 0 1px 0 rgba(255, 255, 255, .035);
+        backdrop-filter: blur(14px);
+    }
+
+    /* 3D model panels */
+    #content .module {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        margin-bottom: 22px;
+        transform: perspective(1100px) rotateX(var(--lx-rx, 0deg)) rotateY(var(--lx-ry, 0deg)) translateY(var(--lx-lift, 0px));
+        transform-style: preserve-3d;
+        transition:
+            transform .24s ease,
+            border-color .25s ease,
+            box-shadow .25s ease,
+            background .25s ease;
+        will-change: transform;
+    }
+
+    /* Gold light that follows the pointer */
+    #content .module::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: var(--lx-light-opacity, .35);
+        background: radial-gradient(circle at var(--lx-mx, 50%) var(--lx-my, 0%),
+                rgba(245, 200, 76, .105),
+                transparent 52%);
+        transition: opacity .25s ease;
+    }
+
+    /* Top highlight */
+    #content .module::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 8%;
+        width: 84%;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 231, 154, .55),
+                transparent);
+        opacity: .7;
+    }
+
+    #content .module:hover {
+        --lx-lift: -3px;
+        border-color: rgba(245, 200, 76, .38) !important;
+        background: rgba(19, 32, 53, .96) !important;
+        box-shadow:
+            0 28px 60px rgba(0, 0, 0, .34),
+            0 0 26px rgba(245, 200, 76, .07),
+            inset 0 1px 0 rgba(255, 255, 255, .055);
+    }
+
+    #content .module h2,
+    #content .module caption,
+    #content .module thead th {
+        background: linear-gradient(105deg, #182740, #111d31 60%, #15243b) !important;
+        color: var(--lx-gold-light) !important;
+        border-bottom: 1px solid var(--lx-border) !important;
+        letter-spacing: .2px;
+    }
+
+    #content .module h2 {
+        padding: 16px 20px !important;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    #content .module caption {
+        padding: 15px 18px;
+        text-align: left;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    #content .module table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        background: transparent !important;
+    }
+
+    #content .module th,
+    #content .module td {
+        padding: 14px 17px;
+        color: var(--lx-text) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .045);
+        background: transparent !important;
+        vertical-align: middle;
+    }
+
+    #content .module tr:last-child th,
+    #content .module tr:last-child td {
+        border-bottom: 0;
+    }
+
+    #content .module tbody tr {
+        transition: background .2s ease;
+    }
+
+    #content .module tbody tr:hover {
+        background: rgba(245, 200, 76, .055) !important;
+    }
+
+    #content .module tbody tr:hover th,
+    #content .module tbody tr:hover td {
+        background: transparent !important;
+    }
+
+    #content .module th a,
+    #content .module td a {
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    #content .module td a.addlink,
+    #content .module td a.changelink,
+    #content .module td a.viewlink {
+        display: inline-block;
+        padding: 5px 9px;
+        border: 1px solid rgba(245, 200, 76, .16);
+        border-radius: 7px;
+        background: rgba(245, 200, 76, .045);
+    }
+
+    #content .module td a:hover {
+        border-color: rgba(245, 200, 76, .45);
+        background: rgba(245, 200, 76, .10);
+    }
+
+    /* Counts and result metadata */
+    #content .paginator,
+    #content .small.quiet,
+    #content .help,
+    #content .helptext,
+    #content .quiet {
+        color: var(--lx-muted) !important;
+    }
+
+    #content .paginator {
+        padding: 12px 16px;
+    }
+
+    /* Inputs retain normal Django behavior */
+    #content input:not([type="checkbox"]):not([type="radio"]),
+    #content select,
+    #content textarea,
+    #changelist-filter input,
+    #changelist-filter select {
+        box-sizing: border-box;
+        color: var(--lx-text) !important;
+        background: rgba(7, 13, 26, .88) !important;
+        border: 1px solid rgba(163, 177, 200, .22) !important;
+        border-radius: 9px !important;
+        padding: 9px 11px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    #content input:focus,
+    #content select:focus,
+    #content textarea:focus {
+        outline: none;
+        border-color: var(--lx-gold) !important;
+        box-shadow: 0 0 0 3px rgba(245, 200, 76, .11);
+    }
+
+    #content input[type="checkbox"],
+    #content input[type="radio"] {
+        accent-color: var(--lx-gold);
+    }
+
+    #content option {
+        color: var(--lx-text);
+        background: var(--lx-panel-solid);
+    }
+
+    /* Django buttons: glowing gold primary, glass secondary */
+    #content .button,
+    #content input[type="submit"],
+    #content input[type="button"],
+    #content button,
+    #content .submit-row input,
+    #content a.button {
+        border-radius: 9px !important;
+        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    #content input[type="submit"],
+    #content .submit-row input,
+    #content .button.default,
+    #content input.default {
+        color: #171307 !important;
+        font-weight: 800;
+        border: 1px solid var(--lx-gold-light) !important;
+        background: linear-gradient(135deg, var(--lx-gold-light), var(--lx-gold), #e6ad2f) !important;
+        box-shadow: 0 5px 18px rgba(245, 200, 76, .12);
+    }
+
+    #content input[type="submit"]:hover,
+    #content .submit-row input:hover,
+    #content .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 23px rgba(245, 200, 76, .19);
+        filter: brightness(1.04);
+    }
+
+    /* Filter panel — visible and usable */
+    #changelist-filter {
+        color: var(--lx-text) !important;
+        background: rgba(13, 23, 40, .94) !important;
+        border-left: 1px solid var(--lx-border) !important;
+    }
+
+    #changelist-filter h2,
+    #changelist-filter h3 {
+        color: var(--lx-gold-light) !important;
+        background: transparent !important;
+    }
+
+    #changelist-filter li {
+        border-bottom: 1px solid rgba(255, 255, 255, .045);
+    }
+
+    #changelist-filter a {
+        color: var(--lx-muted) !important;
+    }
+
+    #changelist-filter a:hover,
+    #changelist-filter li.selected a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* Search and action rows */
+    #changelist-search,
+    #changelist-form .actions,
+    #toolbar,
+    #content .submit-row {
+        border-radius: 12px;
+    }
+
+    #changelist-form .actions {
+        color: var(--lx-muted);
+        background: rgba(16, 26, 45, .62);
+        border: 1px solid var(--lx-border);
+        padding: 10px;
+        margin-bottom: 14px;
+    }
+
+    /* Messages and status notices */
+    #content .messagelist li {
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 9px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    #content .errornote,
+    #content .errorlist {
+        color: #ffb4b4 !important;
+    }
+
+    #content .errornote,
+    #content .success,
+    #content .warning {
+        border-radius: 10px;
+    }
+
+    /* Keep the Django navigation sidebar legible */
+    #nav-sidebar {
+        color: var(--lx-text) !important;
+        background: rgba(9, 16, 30, .96) !important;
+        border-right: 1px solid var(--lx-border);
+    }
+
+    #nav-sidebar a {
+        color: var(--lx-muted) !important;
+    }
+
+    #nav-sidebar a:hover,
+    #nav-sidebar .current-app .section:link {
+        color: var(--lx-gold-light) !important;
+    }
+
+    #nav-sidebar .current-app>a,
+    #nav-sidebar .current-model {
+        color: var(--lx-gold-light) !important;
+        background: rgba(245, 200, 76, .065);
+    }
+
+    #toggle-nav-sidebar {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* Selection and scrollbars */
+    ::selection {
+        color: #090e18;
+        background: var(--lx-gold);
+    }
+
+    * {
+        scrollbar-color: #35445c #0a1120;
+        scrollbar-width: thin;
+    }
+
+    ::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #0a1120;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 20px;
+        background: #35445c;
+        border: 2px solid #0a1120;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--lx-gold-dark);
     }
 
     /* Responsive layout */
-    @media (max-width: 767px) {
+    @media (max-width: 900px) {
         #content {
-            padding: 16px 12px !important;
+            padding: 20px 16px 32px !important;
         }
 
-        #content-main .module {
-            border-radius: 11px !important;
+        #content .module {
+            transform: none !important;
         }
 
-        #content-main .module th,
-        #content-main .module td {
-            padding: 12px !important;
-        }
-
-        #content-main .module:hover {
-            transform: none;
+        #content .module th,
+        #content .module td {
+            padding: 12px 11px;
         }
     }
 
-    /* Accessibility */
-    @media (prefers-reduced-motion: reduce) {
-
-        #content-main .module,
-        #content-main .module::before,
-        #content-main .module tbody tr,
-        #content-main .module a,
-        #nav-sidebar a,
-        #content h1 {
-            animation: none !important;
-            transition: none !important;
+    @media (max-width: 600px) {
+        #content {
+            padding: 16px 10px 26px !important;
         }
 
-        #content-main .module:hover {
-            transform: none;
+        #content h1 {
+            font-size: 25px;
+        }
+
+        #content .module {
+            border-radius: 13px !important;
+            overflow-x: auto;
+        }
+
+        #content .module table {
+            min-width: 430px;
+        }
+
+        #content .module th,
+        #content .module td {
+            padding: 11px 9px;
+            font-size: 12px;
+        }
+
+        div.breadcrumbs {
+            font-size: 11px;
+        }
+    }
+
+    /* Respect reduced-motion accessibility settings */
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
         }
     }
 </style>
+{% endblock %}
+
+
+{% block extrajs %}
+{{ block.super }}
+
+<script>
+    (function () {
+        "use strict";
+
+        // Interactive 3D tilt and pointer lighting for Django model panels.
+        // Does not intercept clicks, forms, links, or admin actions.
+        const reduceMotion = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reduceMotion || window.innerWidth < 901) return;
+
+        const panels = document.querySelectorAll("#content .module");
+
+        panels.forEach(function (panel) {
+            let frame = null;
+
+            panel.addEventListener("pointermove", function (event) {
+                if (event.pointerType === "touch") return;
+
+                const rect = panel.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+
+                const rotateY = (x - 0.5) * 3.2;
+                const rotateX = (0.5 - y) * 2.6;
+
+                if (frame) cancelAnimationFrame(frame);
+
+                frame = requestAnimationFrame(function () {
+                    panel.style.setProperty("--lx-ry", rotateY.toFixed(2) + "deg");
+                    panel.style.setProperty("--lx-rx", rotateX.toFixed(2) + "deg");
+                    panel.style.setProperty("--lx-mx", (x * 100).toFixed(1) + "%");
+                    panel.style.setProperty("--lx-my", (y * 100).toFixed(1) + "%");
+                    panel.style.setProperty("--lx-light-opacity", ".9");
+                });
+            });
+
+            panel.addEventListener("pointerleave", function () {
+                if (frame) cancelAnimationFrame(frame);
+                panel.style.setProperty("--lx-rx", "0deg");
+                panel.style.setProperty("--lx-ry", "0deg");
+                panel.style.setProperty("--lx-lift", "0px");
+                panel.style.setProperty("--lx-light-opacity", ".35");
+                panel.style.setProperty("--lx-mx", "50%");
+                panel.style.setProperty("--lx-my", "0%");
+            });
+        });
+
+        // Smooth entrance for model panels.
+        panels.forEach(function (panel, index) {
+            panel.style.animation = "lxRise .48s ease both";
+            panel.style.animationDelay = Math.min(index * 70, 350) + "ms";
+        });
+    })();
+</script>
 {% endblock %}
