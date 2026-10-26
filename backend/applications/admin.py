@@ -1,5 +1,6 @@
 
 from django.contrib import admin
+
 from .models import (
     ContactEnquiry,
     ProjectQuote,
@@ -10,15 +11,15 @@ from .models import (
 @admin.register(ContactEnquiry)
 class ContactEnquiryAdmin(admin.ModelAdmin):
     list_display = (
+        "id",
         "name",
         "email",
         "interest",
         "status",
         "created_at",
     )
-    list_filter = ("status", "interest", "created_at")
     search_fields = ("name", "email", "message")
-    readonly_fields = ("created_at",)
+    ordering = ("-created_at",)
 
 
 @admin.register(ProjectQuote)
@@ -55,14 +56,7 @@ class InternshipApplicationAdmin(admin.ModelAdmin):
         "status",
         "created_at",
     )
-
-    list_filter = (
-        "status",
-        "domain",
-        "duration",
-        "created_at",
-    )
-
+    list_filter = ("status", "domain", "duration", "created_at")
     search_fields = (
         "full_name",
         "email",
@@ -70,7 +64,6 @@ class InternshipApplicationAdmin(admin.ModelAdmin):
         "college",
         "degree",
     )
-
     readonly_fields = ("created_at",)
     list_editable = ("status",)
     date_hierarchy = "created_at"
