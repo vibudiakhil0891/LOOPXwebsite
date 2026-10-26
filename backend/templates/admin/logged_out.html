@@ -1,7 +1,9 @@
+```django
 {% extends "admin/base_site.html" %}
 {% load static %}
 
-{% block title %}Logged Out | LoopX Technologies Innovation Private Limited{% endblock %}
+{% block title %}Logged Out | LoopX Technologies{% endblock %}
+{% block bodyclass %}logout{% endblock %}
 
 {% block extrastyle %}
 {{ block.super }}
@@ -9,32 +11,36 @@
 <style>
     :root {
         --bg: #080d1a;
-        --panel: #101a2d;
         --gold: #f5c84c;
         --gold-light: #ffe28a;
         --text: #f3f6fc;
         --muted: #aebbd0;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
         box-sizing: border-box;
     }
 
     html,
+    body,
     body.logout {
-        min-height: 100%;
-        margin: 0;
+        width: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
         background: var(--bg) !important;
         color: var(--text);
         font-family: Inter, "Segoe UI", Arial, sans-serif;
     }
 
-    /* Remove default Django admin interface */
+    /* Remove Django's default navigation and interface */
     body.logout #header,
     body.logout #nav-sidebar,
+    body.logout #nav-filter,
     body.logout .breadcrumbs,
     body.logout #footer,
-    body.logout #nav-filter,
     body.logout .toggle-nav-sidebar,
     body.logout #content-related,
     body.logout .object-tools,
@@ -42,24 +48,33 @@
     body.logout .changelist-search,
     body.logout .filtered,
     body.logout .filter,
-    body.logout .search-bar,
-    body.logout .app-index-notice {
+    body.logout .search-bar {
         display: none !important;
     }
 
+    /* Remove default Django layout restrictions */
     body.logout #container,
     body.logout #content,
     body.logout #content-main,
     body.logout .main {
         width: 100% !important;
         max-width: none !important;
-        min-height: 100vh;
+        min-width: 0 !important;
+        min-height: 100vh !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
-        border: 0 !important;
         float: none !important;
+        border: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
+    }
+
+    body.logout #content {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden;
     }
 
     /* Full-screen animated background */
@@ -71,6 +86,7 @@
         justify-content: center;
         width: 100%;
         min-height: 100vh;
+        margin: 0;
         padding: 35px 20px;
         overflow: hidden;
         background: var(--bg);
@@ -82,11 +98,13 @@
         z-index: -2;
         inset: -30px;
         background:
-            linear-gradient(120deg, rgba(5, 10, 22, .92), rgba(8, 13, 26, .69)),
+            linear-gradient(120deg,
+                rgba(5, 10, 22, .92),
+                rgba(8, 13, 26, .69)),
             url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
         filter: blur(11px);
         transform: scale(1.05);
-        animation: lx-logout-background 24s ease-in-out infinite alternate;
+        animation: lx-background 24s ease-in-out infinite alternate;
     }
 
     .lx-logout-page::after {
@@ -96,25 +114,22 @@
         inset: 0;
         pointer-events: none;
         background:
-            radial-gradient(circle at 15% 18%, rgba(245, 200, 76, .13), transparent 34%),
-            radial-gradient(circle at 85% 80%, rgba(46, 91, 150, .20), transparent 40%);
+            radial-gradient(circle at 15% 18%,
+                rgba(245, 200, 76, .13),
+                transparent 34%),
+            radial-gradient(circle at 85% 80%,
+                rgba(46, 91, 150, .20),
+                transparent 40%);
     }
 
-    @keyframes lx-logout-background {
-        from {
-            transform: scale(1.05) translate3d(0, 0, 0);
-        }
-
-        to {
-            transform: scale(1.13) translate3d(-10px, 6px, 0);
-        }
-    }
-
-    /* Premium logout card */
+    /* Centered logout card */
     .lx-logout-card {
         position: relative;
+        z-index: 1;
+        flex: 0 1 510px;
         width: 100%;
         max-width: 510px;
+        margin: auto;
         padding: clamp(30px, 5vw, 48px);
         text-align: center;
         border: 1px solid rgba(255, 255, 255, .14);
@@ -127,7 +142,7 @@
             inset 0 1px 0 rgba(255, 255, 255, .05);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
-        animation: lx-logout-card-in .8s cubic-bezier(.2, .75, .3, 1) both;
+        animation: lx-card-in .8s cubic-bezier(.2, .75, .3, 1) both;
     }
 
     .lx-logout-logo {
@@ -155,7 +170,6 @@
         overflow-wrap: anywhere;
     }
 
-    /* Animated success icon */
     .lx-logout-icon {
         display: flex;
         align-items: center;
@@ -190,7 +204,6 @@
         line-height: 1.95;
     }
 
-    /* Login again button */
     .lx-login-again {
         display: inline-flex;
         align-items: center;
@@ -200,14 +213,19 @@
         padding: 0 26px;
         border: 1px solid rgba(255, 255, 255, .17);
         border-radius: 11px;
-        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        background: linear-gradient(135deg,
+                var(--gold-light),
+                var(--gold));
         color: #080d1a !important;
         text-decoration: none !important;
         font-family: inherit;
         font-size: 13px;
         font-weight: 850;
         box-shadow: 0 8px 25px rgba(245, 200, 76, .10);
-        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease,
+            filter .2s ease;
     }
 
     .lx-login-again:hover {
@@ -231,7 +249,6 @@
         transform: translateX(3px);
     }
 
-    /* Secure session status */
     .lx-session-status {
         display: flex;
         align-items: center;
@@ -273,7 +290,17 @@
         font-weight: 700;
     }
 
-    @keyframes lx-logout-card-in {
+    @keyframes lx-background {
+        from {
+            transform: scale(1.05) translate3d(0, 0, 0);
+        }
+
+        to {
+            transform: scale(1.13) translate3d(-10px, 6px, 0);
+        }
+    }
+
+    @keyframes lx-card-in {
         from {
             opacity: 0;
             transform: translateY(20px) scale(.985);
@@ -297,7 +324,6 @@
         }
     }
 
-    /* Mobile layout */
     @media (max-width: 480px) {
         .lx-logout-page {
             padding: 20px 14px;
@@ -343,12 +369,29 @@
             transition: none !important;
         }
     }
+
+    /* Hide Django's default logout heading and message */
+    body.logout #content>h1,
+    body.logout #content-main>h1,
+    body.logout #content>p,
+    body.logout #content-main>p {
+        display: none !important;
+    }
+
+    /* Hide Django's default page headings and messages */
+    body.login #content>h1,
+    body.login #content-main>h1,
+    body.logout #content>h1,
+    body.logout #content-main>h1,
+    body.logout #content>p,
+    body.logout #content-main>p {
+        display: none !important;
+    }
 </style>
 {% endblock %}
 
 {% block content %}
 <main class="lx-logout-page">
-
     <section class="lx-logout-card">
 
         <img src="https://www.loopxtechnologies.com/loopx-logo.png" alt="LoopX Technologies logo"
@@ -386,6 +429,6 @@
         </div>
 
     </section>
-
 </main>
 {% endblock %}
+```

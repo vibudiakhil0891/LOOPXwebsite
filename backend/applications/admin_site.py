@@ -32,12 +32,13 @@ class LoopXAdminSite(AdminSite):
         auth_logout(request)
 
         context = {
-            **self.each_context(request),
-            "title": "Logged out",
-            "subtitle": None,
-            "has_permission": False,
-            **(extra_context or {}),
-        }
+    **self.each_context(request),
+    "title": "Logged out",
+    "subtitle": None,
+    "has_permission": False,
+    "bodyclass": "logout",
+    **(extra_context or {}),
+}
 
         request.current_app = self.name
 

@@ -2,6 +2,7 @@
 {% load static %}
 
 {% block title %}Admin Login | LoopX Technologies Innovation Private Limited{% endblock %}
+{% block bodyclass %}login{% endblock %}
 
 {% block extrastyle %}
 {{ block.super }}
@@ -10,12 +11,10 @@
     :root {
         --bg: #080d1a;
         --panel: #101a2d;
-        --panel-light: #17243a;
         --gold: #f5c84c;
         --gold-light: #ffe28a;
         --text: #f3f6fc;
         --muted: #9ba9bf;
-        --border: rgba(255, 255, 255, .12);
     }
 
     * {
@@ -24,21 +23,39 @@
 
     html,
     body.login {
+        width: 100%;
         min-height: 100%;
-        margin: 0;
+        margin: 0 !important;
+        padding: 0 !important;
         background: var(--bg) !important;
         color: var(--text);
         font-family: Inter, "Segoe UI", Arial, sans-serif;
     }
 
+    /* Remove Django's default layout restrictions */
+    body.login #header,
+    body.login #nav-sidebar,
+    body.login #nav-filter,
+    body.login .toggle-nav-sidebar,
+    body.login .breadcrumbs,
+    body.login #footer,
+    body.login #content-related,
+    body.login .object-tools,
+    body.login .paginator,
+    body.login .changelist-search,
+    body.login .filtered,
+    body.login .filter,
+    body.login .search-bar {
+        display: none !important;
+    }
+
     body.login #container,
     body.login #content,
     body.login #content-main,
-    body.login .main,
-    body.login main {
+    body.login .main {
         width: 100% !important;
         max-width: none !important;
-        min-height: 100vh;
+        min-height: 100vh !important;
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
@@ -47,43 +64,38 @@
         box-shadow: none !important;
     }
 
-    /* Hide Django's default navigation and admin controls on login */
-    body.login #header,
-    body.login #nav-sidebar,
-    body.login .breadcrumbs,
-    body.login #footer,
-    body.login #nav-filter,
-    body.login .toggle-nav-sidebar,
-    body.login #content-related,
-    body.login .object-tools,
-    body.login .paginator,
-    body.login .changelist-search,
-    body.login .filtered,
-    body.login .filter,
-    body.login .search-bar,
-    body.login .submit-row,
-    body.login .app-index-notice {
-        display: none !important;
+    body.login #content {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 
-    /* Animated background */
+    /* Full-screen page */
     .lx-page {
         position: relative;
         isolation: isolate;
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        justify-items: center;
+        gap: clamp(20px, 4vw, 60px);
+        width: 100%;
         min-height: 100vh;
+        padding: 40px clamp(20px, 5vw, 75px);
         overflow: hidden;
         background: var(--bg);
     }
 
+    /* Animated background */
     .lx-page::before {
         content: "";
         position: fixed;
         z-index: -2;
         inset: -30px;
         background:
-            linear-gradient(115deg, rgba(5, 10, 22, .94), rgba(8, 13, 26, .72)),
+            linear-gradient(115deg,
+                rgba(5, 10, 22, .94),
+                rgba(8, 13, 26, .72)),
             url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
         filter: blur(10px);
         transform: scale(1.05);
@@ -97,8 +109,12 @@
         inset: 0;
         pointer-events: none;
         background:
-            radial-gradient(ellipse at 12% 15%, rgba(245, 200, 76, .12), transparent 34%),
-            radial-gradient(ellipse at 82% 80%, rgba(42, 100, 190, .20), transparent 40%);
+            radial-gradient(ellipse at 12% 15%,
+                rgba(245, 200, 76, .12),
+                transparent 34%),
+            radial-gradient(ellipse at 82% 80%,
+                rgba(42, 100, 190, .20),
+                transparent 40%);
     }
 
     @keyframes lx-background {
@@ -115,14 +131,13 @@
     .lx-brand-side {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 560px;
         min-width: 0;
-        min-height: 100vh;
-        padding: 42px clamp(25px, 4.5vw, 68px);
-        border-right: 1px solid rgba(255, 255, 255, .09);
-        background: rgba(8, 13, 26, .25);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        padding: 30px 0;
+        background: transparent;
         animation: lx-fade-in .8s ease both;
     }
 
@@ -147,11 +162,11 @@
     }
 
     .lx-brand-name {
-        max-width: 290px;
+        max-width: 320px;
         color: #fff;
         font-size: 16px;
         font-weight: 800;
-        line-height: 1.45;
+        line-height: 1.5;
         letter-spacing: -.2px;
         overflow-wrap: anywhere;
     }
@@ -166,9 +181,10 @@
     }
 
     .lx-promo {
+        width: 100%;
         max-width: 500px;
-        margin: auto 0;
-        padding: 55px 0;
+        margin: 55px 0;
+        padding: 0;
     }
 
     .lx-tag {
@@ -247,20 +263,23 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        width: 100%;
         min-width: 0;
-        min-height: 100vh;
-        padding: 35px;
-        background: rgba(5, 10, 22, .17);
+        padding: 20px;
+        background: transparent;
         animation: lx-fade-in 1s ease both;
     }
 
     .lx-login-card {
         width: 100%;
         max-width: 420px;
+        margin: auto;
         padding: clamp(28px, 3.5vw, 43px);
         border: 1px solid rgba(255, 255, 255, .14);
         border-radius: 23px;
-        background: linear-gradient(145deg, rgba(20, 31, 52, .91), rgba(10, 18, 34, .91));
+        background: linear-gradient(145deg,
+                rgba(20, 31, 52, .94),
+                rgba(10, 18, 34, .94));
         box-shadow:
             0 35px 100px rgba(0, 0, 0, .40),
             inset 0 1px 0 rgba(255, 255, 255, .05);
@@ -386,7 +405,9 @@
         padding: 14px 18px;
         border: 1px solid rgba(255, 255, 255, .18);
         border-radius: 11px;
-        background: linear-gradient(135deg, var(--gold-light), var(--gold) 75%);
+        background: linear-gradient(135deg,
+                var(--gold-light),
+                var(--gold) 75%);
         color: #080d1a;
         font-family: inherit;
         font-size: 13px;
@@ -460,6 +481,9 @@
     @media (max-width: 900px) {
         .lx-page {
             grid-template-columns: 1fr;
+            justify-items: center;
+            gap: 0;
+            padding: 24px 16px;
         }
 
         .lx-brand-side {
@@ -467,8 +491,9 @@
         }
 
         .lx-form-side {
-            min-height: 100vh;
-            padding: 28px 20px;
+            width: 100%;
+            min-height: calc(100vh - 48px);
+            padding: 16px 0;
         }
 
         .lx-login-card {
@@ -489,8 +514,12 @@
     }
 
     @media (max-width: 480px) {
-        .lx-form-side {
+        .lx-page {
             padding: 18px 14px;
+        }
+
+        .lx-form-side {
+            padding: 10px 0;
         }
 
         .lx-login-card {
@@ -507,6 +536,10 @@
             height: 49px;
             flex-basis: 49px;
         }
+
+        .lx-mobile-brand {
+            margin-bottom: 28px;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -517,6 +550,83 @@
             animation: none !important;
             transition: none !important;
         }
+
+        /* Hide Django's navigation filter but preserve navigation links */
+        #nav-filter,
+        #nav-sidebar .nav-filter,
+        .toggle-nav-sidebar {
+            display: none !important;
+        }
+
+        /* Hide Django's default empty-permissions message */
+        body.dashboard #content-main>p {
+            display: none !important;
+        }
+
+        /* Center the custom login page */
+        body.login #content {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            min-height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        body.login .lx-page {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0 auto;
+        }
+    }
+
+    /* Hide only the Django sidebar filter */
+    #nav-filter,
+    input#nav-filter,
+    .toggle-nav-sidebar {
+        display: none !important;
+    }
+
+    /* Keep the custom dashboard content centered */
+    body.dashboard #content,
+    body.dashboard #content-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Hide only the Django sidebar filter */
+    #nav-filter,
+    input#nav-filter,
+    .toggle-nav-sidebar {
+        display: none !important;
+    }
+
+    /* Keep the custom dashboard content centered */
+    body.dashboard #content,
+    body.dashboard #content-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Hide Django's default login heading */
+    body.login #content>h1,
+    body.login #content-main>h1 {
+        display: none !important;
+    }
+
+    /* Hide Django's default page headings and messages */
+    body.login #content>h1,
+    body.login #content-main>h1,
+    body.logout #content>h1,
+    body.logout #content-main>h1,
+    body.logout #content>p,
+    body.logout #content-main>p {
+        display: none !important;
     }
 </style>
 {% endblock %}
@@ -524,6 +634,7 @@
 {% block content %}
 <main class="lx-page">
 
+    <!-- Left branding section -->
     <section class="lx-brand-side">
         <div class="lx-brand">
             <img class="lx-logo" src="https://www.loopxtechnologies.com/loopx-logo.png" alt="LoopX Technologies logo">
@@ -562,9 +673,11 @@
         </div>
     </section>
 
+    <!-- Centered login card -->
     <section class="lx-form-side">
         <div class="lx-login-card">
 
+            <!-- Brand shown on smaller screens -->
             <div class="lx-mobile-brand">
                 <img class="lx-logo" src="https://www.loopxtechnologies.com/loopx-logo.png"
                     alt="LoopX Technologies logo">
@@ -577,7 +690,9 @@
                 </div>
             </div>
 
-            <div class="lx-card-label">Secure Administrator Access</div>
+            <div class="lx-card-label">
+                Secure Administrator Access
+            </div>
 
             <h2 class="lx-login-title">Welcome back</h2>
 
