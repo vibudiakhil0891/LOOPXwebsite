@@ -1,0 +1,364 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}LoopX Technologies Innovation Private Limited | Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    :root {
+        --lx-bg: #080d1a;
+        --lx-surface: #101a2b;
+        --lx-border: rgba(167, 186, 216, .14);
+        --lx-gold: #f5c84c;
+        --lx-gold-light: #ffe69a;
+        --lx-white: #f3f6fc;
+        --lx-muted: #a5b2c8;
+    }
+
+    /* =====================================
+       GLOBAL ADMIN HEADER
+    ===================================== */
+
+    #header {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 24px !important;
+
+        background: linear-gradient(110deg,
+                #080d1a 0%,
+                #101a2b 55%,
+                #111d30 100%) !important;
+
+        color: var(--lx-white) !important;
+        border-bottom: 1px solid rgba(245, 200, 76, .22);
+
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, .24),
+            inset 0 -1px 0 rgba(255, 255, 255, .025);
+    }
+
+    #header a {
+        color: var(--lx-white) !important;
+    }
+
+    #header a:hover {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* =====================================
+       BRAND CONTAINER
+    ===================================== */
+
+    #branding {
+        display: flex !important;
+        align-items: center;
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #branding a.lx-header-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 5px 8px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+
+        background: transparent !important;
+        text-decoration: none !important;
+
+        transition:
+            background .25s ease,
+            border-color .25s ease,
+            transform .25s ease;
+    }
+
+    #branding a.lx-header-brand:hover {
+        background: rgba(245, 200, 76, .045) !important;
+        border-color: rgba(245, 200, 76, .15);
+        transform: translateY(-1px);
+    }
+
+    /* =====================================
+       CSS-ONLY LX 3D LOGO
+    ===================================== */
+
+    .lx-header-mark {
+        position: relative;
+        isolation: isolate;
+
+        display: grid;
+        place-items: center;
+        flex: 0 0 49px;
+        width: 49px;
+        height: 49px;
+        overflow: hidden;
+
+        border: 1px solid rgba(255, 230, 154, .8);
+        border-radius: 13px;
+
+        background: linear-gradient(145deg,
+                #fff2b8 0%,
+                #f5c84c 42%,
+                #d49a25 75%,
+                #a87217 100%);
+
+        color: #101827;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 19px;
+        font-weight: 1000;
+        letter-spacing: -1.2px;
+        line-height: 1;
+
+        text-shadow:
+            0 1px 0 rgba(255, 255, 255, .5),
+            0 -1px 0 rgba(105, 70, 8, .15);
+
+        box-shadow:
+            0 4px 0 #805b17,
+            0 8px 17px rgba(245, 200, 76, .17),
+            inset 0 1px 1px rgba(255, 255, 255, .78),
+            inset 0 -3px 5px rgba(111, 70, 8, .13);
+
+        transition:
+            transform .25s ease,
+            box-shadow .25s ease;
+    }
+
+    /* Glossy shine */
+    .lx-header-mark::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 1px 1px auto;
+        height: 45%;
+        border-radius: 11px 11px 50% 50%;
+
+        background: linear-gradient(180deg,
+                rgba(255, 255, 255, .38),
+                rgba(255, 255, 255, 0));
+
+        pointer-events: none;
+    }
+
+    /* Animated reflection */
+    .lx-header-mark::after {
+        content: "";
+        position: absolute;
+        top: -20%;
+        left: -120%;
+        width: 60%;
+        height: 145%;
+        transform: skewX(-22deg);
+
+        background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, .45),
+                transparent);
+
+        animation: lx-logo-shine 6s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    #branding a.lx-header-brand:hover .lx-header-mark {
+        transform: translateY(-2px) rotate(-3deg);
+
+        box-shadow:
+            0 6px 0 #805b17,
+            0 12px 22px rgba(245, 200, 76, .24),
+            inset 0 1px 1px rgba(255, 255, 255, .78);
+    }
+
+    /* =====================================
+       COMPANY WORDMARK
+    ===================================== */
+
+    .lx-header-wordmark {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .lx-header-name {
+        color: var(--lx-white);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 22px;
+        font-weight: 950;
+        letter-spacing: -.7px;
+        line-height: 1.05;
+        white-space: nowrap;
+    }
+
+    .lx-header-name .lx-name-x {
+        color: var(--lx-gold);
+        text-shadow: 0 0 13px rgba(245, 200, 76, .18);
+    }
+
+    .lx-header-subtitle {
+        color: var(--lx-gold-light);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        font-weight: 850;
+        letter-spacing: 1.65px;
+        line-height: 1.5;
+        white-space: normal;
+        max-width: 440px;
+    }
+
+    /* =====================================
+       DJANGO USER TOOLS
+    ===================================== */
+
+    #user-tools {
+        flex-shrink: 0;
+        margin-left: auto !important;
+        color: var(--lx-muted) !important;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    #user-tools a {
+        color: var(--lx-gold-light) !important;
+        text-decoration: none;
+    }
+
+    #user-tools a:hover {
+        color: #ffffff !important;
+    }
+
+    /* =====================================
+       ANIMATIONS
+    ===================================== */
+
+    @keyframes lx-logo-shine {
+
+        0%,
+        72%,
+        100% {
+            left: -120%;
+        }
+
+        35% {
+            left: 160%;
+        }
+    }
+
+    /* =====================================
+       RESPONSIVE HEADER
+    ===================================== */
+
+    @media (max-width: 767px) {
+        #header {
+            padding: 10px 12px !important;
+            gap: 8px;
+        }
+
+        #branding a.lx-header-brand {
+            gap: 10px;
+            padding: 4px;
+        }
+
+        .lx-header-mark {
+            flex-basis: 42px;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            font-size: 17px;
+        }
+
+        .lx-header-name {
+            font-size: 18px;
+        }
+
+        .lx-header-subtitle {
+            max-width: 290px;
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        #user-tools {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #header {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        #branding {
+            flex: 1 1 100%;
+        }
+
+        #branding a.lx-header-brand {
+            max-width: 100%;
+        }
+
+        .lx-header-wordmark {
+            flex: 1;
+        }
+
+        .lx-header-name {
+            font-size: 19px;
+        }
+
+        .lx-header-subtitle {
+            max-width: 100%;
+            font-size: 8px;
+            letter-spacing: .8px;
+        }
+
+        #user-tools {
+            width: 100%;
+            margin-left: 4px !important;
+        }
+    }
+
+    /* =====================================
+       ACCESSIBILITY
+    ===================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        #branding a.lx-header-brand,
+        .lx-header-mark {
+            transition: none !important;
+        }
+
+        .lx-header-mark::after {
+            animation: none !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="branding">
+    <a href="{% url 'admin:index' %}" class="lx-header-brand"
+        aria-label="LoopX Technologies Innovation Private Limited — Admin Home">
+        <span class="lx-header-mark" aria-hidden="true">LX</span>
+
+        <span class="lx-header-wordmark">
+            <span class="lx-header-name">
+                Loop<span class="lx-name-x">X</span>
+            </span>
+
+            <span class="lx-header-subtitle">
+                TECHNOLOGIES INNOVATION PRIVATE LIMITED
+            </span>
+        </span>
+    </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

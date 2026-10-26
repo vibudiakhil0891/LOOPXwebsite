@@ -1,0 +1,651 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Admin Login | LoopX Technologies Innovation Private Limited{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    :root {
+        --bg: #080d1a;
+        --panel: #101a2d;
+        --panel-light: #17243a;
+        --gold: #f5c84c;
+        --gold-light: #ffe28a;
+        --text: #f3f6fc;
+        --muted: #9ba9bf;
+        --border: rgba(255, 255, 255, .12);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body.login {
+        min-height: 100%;
+        margin: 0;
+        background: var(--bg) !important;
+        color: var(--text);
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    body.login #container,
+    body.login #content,
+    body.login #content-main,
+    body.login .main,
+    body.login main {
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 100vh;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        float: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Hide Django's default navigation and admin controls on login */
+    body.login #header,
+    body.login #nav-sidebar,
+    body.login .breadcrumbs,
+    body.login #footer,
+    body.login #nav-filter,
+    body.login .toggle-nav-sidebar,
+    body.login #content-related,
+    body.login .object-tools,
+    body.login .paginator,
+    body.login .changelist-search,
+    body.login .filtered,
+    body.login .filter,
+    body.login .search-bar,
+    body.login .submit-row,
+    body.login .app-index-notice {
+        display: none !important;
+    }
+
+    /* Animated background */
+    .lx-page {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        min-height: 100vh;
+        overflow: hidden;
+        background: var(--bg);
+    }
+
+    .lx-page::before {
+        content: "";
+        position: fixed;
+        z-index: -2;
+        inset: -30px;
+        background:
+            linear-gradient(115deg, rgba(5, 10, 22, .94), rgba(8, 13, 26, .72)),
+            url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
+        filter: blur(10px);
+        transform: scale(1.05);
+        animation: lx-background 24s ease-in-out infinite alternate;
+    }
+
+    .lx-page::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 12% 15%, rgba(245, 200, 76, .12), transparent 34%),
+            radial-gradient(ellipse at 82% 80%, rgba(42, 100, 190, .20), transparent 40%);
+    }
+
+    @keyframes lx-background {
+        from {
+            transform: scale(1.05) translate3d(0, 0, 0);
+        }
+
+        to {
+            transform: scale(1.13) translate3d(-12px, 7px, 0);
+        }
+    }
+
+    /* Left branding section */
+    .lx-brand-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        min-height: 100vh;
+        padding: 42px clamp(25px, 4.5vw, 68px);
+        border-right: 1px solid rgba(255, 255, 255, .09);
+        background: rgba(8, 13, 26, .25);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        animation: lx-fade-in .8s ease both;
+    }
+
+    .lx-brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    .lx-logo {
+        display: block;
+        width: 58px;
+        height: 58px;
+        flex: 0 0 58px;
+        object-fit: contain;
+        padding: 5px;
+        border: 1px solid rgba(245, 200, 76, .28);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, .06);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .22);
+    }
+
+    .lx-brand-name {
+        max-width: 290px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.45;
+        letter-spacing: -.2px;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-brand-subtitle {
+        margin-top: 6px;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+    }
+
+    .lx-promo {
+        max-width: 500px;
+        margin: auto 0;
+        padding: 55px 0;
+    }
+
+    .lx-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 27px;
+        padding: 11px 15px;
+        border: 1px solid rgba(245, 200, 76, .30);
+        border-radius: 30px;
+        background: rgba(245, 200, 76, .07);
+        color: var(--gold-light);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        backdrop-filter: blur(12px);
+    }
+
+    .lx-tag::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 13px rgba(245, 200, 76, .7);
+    }
+
+    .lx-promo h1 {
+        margin: 0 0 23px;
+        color: #fff;
+        font-size: clamp(37px, 4.1vw, 62px);
+        font-weight: 850;
+        line-height: 1.12;
+        letter-spacing: -2px;
+    }
+
+    .lx-promo h1 span {
+        color: var(--gold);
+    }
+
+    .lx-promo p {
+        max-width: 420px;
+        margin: 0;
+        color: #bac6d8;
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .lx-feature-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 29px;
+    }
+
+    .lx-feature {
+        padding: 9px 12px;
+        border: 1px solid rgba(255, 255, 255, .10);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, .035);
+        color: #c5cede;
+        font-size: 11px;
+    }
+
+    .lx-brand-footer {
+        color: #8390a5;
+        font-size: 11px;
+        line-height: 1.8;
+        letter-spacing: .3px;
+    }
+
+    /* Right login section */
+    .lx-form-side {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 100vh;
+        padding: 35px;
+        background: rgba(5, 10, 22, .17);
+        animation: lx-fade-in 1s ease both;
+    }
+
+    .lx-login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: clamp(28px, 3.5vw, 43px);
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 23px;
+        background: linear-gradient(145deg, rgba(20, 31, 52, .91), rgba(10, 18, 34, .91));
+        box-shadow:
+            0 35px 100px rgba(0, 0, 0, .40),
+            inset 0 1px 0 rgba(255, 255, 255, .05);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        animation: lx-card-in .8s cubic-bezier(.2, .75, .3, 1) both;
+    }
+
+    .lx-card-label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 16px;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2.6px;
+        text-transform: uppercase;
+    }
+
+    .lx-card-label::before {
+        content: "";
+        width: 23px;
+        height: 2px;
+        border-radius: 5px;
+        background: var(--gold);
+    }
+
+    .lx-login-title {
+        margin: 0 0 10px;
+        color: #fff;
+        font-size: 33px;
+        font-weight: 850;
+        letter-spacing: -1px;
+    }
+
+    .lx-login-description {
+        margin: 0 0 30px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .lx-login-form {
+        width: 100%;
+    }
+
+    .lx-login-form .form-row {
+        display: flex;
+        flex-direction: column;
+        margin: 0 0 22px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .lx-login-form label {
+        margin: 0 0 9px;
+        color: #e6ebf4;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .lx-login-form input[type="text"],
+    .lx-login-form input[type="password"],
+    .lx-login-form input[type="email"] {
+        display: block;
+        width: 100%;
+        min-height: 51px;
+        margin: 0;
+        padding: 14px 15px;
+        border: 1px solid #2a3850;
+        border-radius: 11px;
+        outline: none;
+        background: rgba(5, 11, 23, .78) !important;
+        color: #fff !important;
+        font-family: inherit;
+        font-size: 14px;
+        box-shadow: none;
+        transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    .lx-login-form input:focus {
+        border-color: var(--gold);
+        background: rgba(5, 11, 23, .95) !important;
+        box-shadow: 0 0 0 4px rgba(245, 200, 76, .10);
+    }
+
+    .lx-login-form input::placeholder {
+        color: #718099;
+    }
+
+    .lx-login-form .errorlist {
+        margin: 8px 0 0;
+        padding: 0;
+        color: #ffaaaa;
+        font-size: 12px;
+        line-height: 1.7;
+        list-style: none;
+    }
+
+    .lx-login-form ul.errorlist,
+    .lx-login-form .errorlist li {
+        list-style: none;
+    }
+
+    .lx-error {
+        margin: 0 0 20px;
+        padding: 13px 14px;
+        border: 1px solid rgba(255, 100, 100, .28);
+        border-radius: 10px;
+        background: rgba(255, 70, 70, .09);
+        color: #ffbaba;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .lx-submit {
+        display: block;
+        width: 100%;
+        min-height: 51px;
+        margin-top: 9px;
+        padding: 14px 18px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold) 75%);
+        color: #080d1a;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 850;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(245, 200, 76, .10);
+        transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+
+    .lx-submit:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+        box-shadow: 0 13px 32px rgba(245, 200, 76, .20);
+    }
+
+    .lx-submit:active {
+        transform: translateY(0);
+    }
+
+    .lx-submit:focus-visible {
+        outline: 2px solid var(--gold-light);
+        outline-offset: 4px;
+    }
+
+    .lx-secure-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 25px;
+        color: #8997ad;
+        font-size: 11px;
+    }
+
+    .lx-secure-dot {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: #68d6a3;
+        box-shadow: 0 0 12px rgba(104, 214, 163, .45);
+    }
+
+    .lx-mobile-brand {
+        display: none;
+    }
+
+    @keyframes lx-fade-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes lx-card-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Tablet and mobile */
+    @media (max-width: 900px) {
+        .lx-page {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-brand-side {
+            display: none;
+        }
+
+        .lx-form-side {
+            min-height: 100vh;
+            padding: 28px 20px;
+        }
+
+        .lx-login-card {
+            max-width: 430px;
+        }
+
+        .lx-mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 34px;
+        }
+
+        .lx-mobile-brand .lx-brand-name {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .lx-form-side {
+            padding: 18px 14px;
+        }
+
+        .lx-login-card {
+            padding: 26px 21px;
+            border-radius: 18px;
+        }
+
+        .lx-login-title {
+            font-size: 29px;
+        }
+
+        .lx-logo {
+            width: 49px;
+            height: 49px;
+            flex-basis: 49px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="lx-page">
+
+    <section class="lx-brand-side">
+        <div class="lx-brand">
+            <img class="lx-logo" src="https://www.loopxtechnologies.com/loopx-logo.png" alt="LoopX Technologies logo">
+
+            <div>
+                <div class="lx-brand-name">
+                    LoopX Technologies Innovation Private Limited
+                </div>
+                <div class="lx-brand-subtitle">Admin Portal</div>
+            </div>
+        </div>
+
+        <div class="lx-promo">
+            <div class="lx-tag">Ideas into Intelligent Impact</div>
+
+            <h1>
+                Manage smarter.<br>
+                Build <span>what's next.</span>
+            </h1>
+
+            <p>
+                Your secure workspace for managing enquiries, project requests,
+                internship applications, and business operations.
+            </p>
+
+            <div class="lx-feature-list">
+                <span class="lx-feature">Project Management</span>
+                <span class="lx-feature">Internship Applications</span>
+                <span class="lx-feature">Client Enquiries</span>
+            </div>
+        </div>
+
+        <div class="lx-brand-footer">
+            © {% now "Y" %} LoopX Technologies Innovation Private Limited<br>
+            All rights reserved.
+        </div>
+    </section>
+
+    <section class="lx-form-side">
+        <div class="lx-login-card">
+
+            <div class="lx-mobile-brand">
+                <img class="lx-logo" src="https://www.loopxtechnologies.com/loopx-logo.png"
+                    alt="LoopX Technologies logo">
+
+                <div>
+                    <div class="lx-brand-name">
+                        LoopX Technologies Innovation Private Limited
+                    </div>
+                    <div class="lx-brand-subtitle">Admin Portal</div>
+                </div>
+            </div>
+
+            <div class="lx-card-label">Secure Administrator Access</div>
+
+            <h2 class="lx-login-title">Welcome back</h2>
+
+            <p class="lx-login-description">
+                Sign in with your administrator credentials to access
+                your LoopX management dashboard.
+            </p>
+
+            {% if form.errors %}
+            <div class="lx-error" role="alert">
+                Your username or password may be incorrect.
+                Please check your details and try again.
+            </div>
+            {% endif %}
+
+            {% if next and user.is_authenticated %}
+            <div class="lx-error" role="alert">
+                Your account does not have permission to access this page.
+                Please contact your administrator.
+            </div>
+            {% endif %}
+
+            <form action="{{ app_path }}" method="post" id="login-form" class="lx-login-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="form-row">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </div>
+
+                {{ form.non_field_errors }}
+
+                <button type="submit" class="lx-submit">
+                    Sign in to Dashboard &rarr;
+                </button>
+            </form>
+
+            <div class="lx-secure-note">
+                <span class="lx-secure-dot"></span>
+                Secure administrator sign-in
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const username = document.getElementById(
+            "{{ form.username.id_for_label }}"
+        );
+
+        if (username) {
+            username.focus();
+        }
+    });
+</script>
+{% endblock %}

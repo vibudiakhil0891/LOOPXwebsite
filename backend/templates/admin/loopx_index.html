@@ -1,0 +1,1364 @@
+```html
+{% extends "admin/index.html" %}
+{% load static %}
+{% load tz %}
+
+{% block title %}LoopX Command Center | Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --lx-bg: #080d1a;
+        --lx-card: #111d31;
+        --lx-card-hover: #172944;
+        --lx-gold: #f5c84c;
+        --lx-gold-light: #ffe69a;
+        --lx-white: #f3f6fc;
+        --lx-muted: #91a1ba;
+        --lx-blue: #8bb8ff;
+        --lx-green: #65ddb0;
+        --lx-border: rgba(167, 186, 216, .15);
+    }
+
+    #main,
+    #content,
+    #content-main,
+    #container {
+        box-sizing: border-box !important;
+        max-width: none !important;
+    }
+
+    #main {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        background:
+            radial-gradient(ellipse at 12% 0%, rgba(35, 67, 116, .28), transparent 43%),
+            radial-gradient(ellipse at 90% 12%, rgba(245, 200, 76, .07), transparent 35%),
+            var(--lx-bg) !important;
+    }
+
+    #content {
+        flex: 1 1 0% !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 26px clamp(14px, 3vw, 42px) 0 !important;
+        color: var(--lx-white) !important;
+        background: transparent !important;
+    }
+
+    #content-main {
+        float: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #content>h1,
+    #content-main>h1,
+    #content-main>p {
+        display: none !important;
+    }
+
+    .lx-app,
+    .lx-app * {
+        box-sizing: border-box;
+    }
+
+    .lx-app {
+        width: 100%;
+        max-width: 1600px;
+        margin: auto;
+        color: var(--lx-white);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .lx-app a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .lx-muted {
+        color: var(--lx-muted);
+    }
+
+    /* Header */
+
+    .lx-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .lx-brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    .lx-logo-wrap {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        padding: 5px;
+        overflow: hidden;
+        border: 1px solid rgba(245, 200, 76, .35);
+        border-radius: 15px;
+        background: linear-gradient(145deg, #182944, #0d1728);
+        box-shadow: 0 0 24px rgba(245, 200, 76, .09);
+    }
+
+    .lx-logo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .lx-brand-name {
+        color: #fff;
+        font-size: 15px;
+        font-weight: 850;
+        letter-spacing: 1.5px;
+    }
+
+    .lx-brand-caption {
+        margin-top: 5px;
+        color: var(--lx-muted);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .lx-header-right {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .lx-breadcrumb {
+        color: var(--lx-muted);
+        font-size: 12px;
+    }
+
+    .lx-breadcrumb strong {
+        color: var(--lx-white);
+    }
+
+    .lx-secure {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border: 1px solid var(--lx-border);
+        border-radius: 999px;
+        color: #c5d2e5;
+        background: rgba(16, 26, 43, .8);
+        font-size: 11px;
+    }
+
+    .lx-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: var(--lx-green);
+        box-shadow: 0 0 10px rgba(101, 221, 176, .5);
+    }
+
+    /* Hero */
+
+    .lx-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 275px;
+        overflow: hidden;
+        isolation: isolate;
+        padding: clamp(25px, 4vw, 44px);
+        border: 1px solid rgba(245, 200, 76, .24);
+        border-radius: 25px;
+        background:
+            radial-gradient(ellipse at 90% 20%, rgba(245, 200, 76, .14), transparent 38%),
+            linear-gradient(120deg, #172b4b, #111d31 55%, #101827);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, .22);
+    }
+
+    .lx-hero::after {
+        content: "LX";
+        position: absolute;
+        z-index: -1;
+        top: -44px;
+        right: 22px;
+        color: rgba(245, 200, 76, .045);
+        font-size: clamp(140px, 20vw, 240px);
+        font-weight: 900;
+        letter-spacing: -15px;
+        pointer-events: none;
+    }
+
+    .lx-hero-copy,
+    .lx-hero-action {
+        position: relative;
+        z-index: 2;
+    }
+
+    .lx-hero-copy {
+        max-width: 650px;
+    }
+
+    .lx-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 17px;
+        color: var(--lx-gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .lx-eyebrow::before {
+        content: "";
+        width: 23px;
+        height: 2px;
+        background: var(--lx-gold);
+    }
+
+    .lx-hero h1 {
+        margin: 0 0 14px !important;
+        color: #fff !important;
+        font-size: clamp(29px, 3.6vw, 47px) !important;
+        font-weight: 850 !important;
+        line-height: 1.12 !important;
+        letter-spacing: -1.6px;
+    }
+
+    .lx-hero p {
+        max-width: 570px;
+        margin: 0 !important;
+        color: #b8c7dd !important;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .lx-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none !important;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .lx-button-primary {
+        color: #171b24 !important;
+        background: linear-gradient(135deg, var(--lx-gold-light), var(--lx-gold));
+        box-shadow: 0 8px 25px rgba(245, 200, 76, .16);
+    }
+
+    .lx-button-primary:hover {
+        color: #111827 !important;
+        transform: translateY(-3px);
+        box-shadow: 0 13px 30px rgba(245, 200, 76, .25);
+    }
+
+    /* Orbit animation */
+
+    .lx-orbit {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        right: 10%;
+        width: 200px;
+        height: 200px;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .lx-ring {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(245, 200, 76, .42);
+        border-radius: 50%;
+        transform: rotateX(65deg) rotateZ(-25deg);
+        animation: lx-spin 18s linear infinite;
+    }
+
+    .lx-ring:nth-child(2) {
+        inset: -3px;
+        border-color: rgba(139, 184, 255, .42);
+        animation-duration: 24s;
+        animation-direction: reverse;
+    }
+
+    .lx-ring:nth-child(3) {
+        inset: 25px -12px;
+        border-color: rgba(245, 200, 76, .24);
+        animation-duration: 27s;
+    }
+
+    .lx-core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 70px;
+        height: 70px;
+        border: 1px solid rgba(255, 231, 160, .8);
+        border-radius: 23px;
+        background: linear-gradient(145deg, #ffe69a, #e7aa28 55%, #80551a);
+        box-shadow: inset -8px -10px 20px #5d3c1d55,
+            inset 4px 4px 12px #ffffff88,
+            0 0 40px #f5c84c55;
+        transform: translate(-50%, -50%) rotate(-25deg);
+        animation: lx-float 4s ease-in-out infinite;
+    }
+
+    @keyframes lx-spin {
+        to {
+            rotate: 360deg;
+        }
+    }
+
+    @keyframes lx-float {
+
+        0%,
+        100% {
+            translate: 0 0;
+        }
+
+        50% {
+            translate: 0 -10px;
+        }
+    }
+
+    /* Section headings */
+
+    .lx-section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 32px 0 17px;
+    }
+
+    .lx-section-title {
+        margin: 0 !important;
+        color: var(--lx-white) !important;
+        font-size: 16px !important;
+        font-weight: 780 !important;
+    }
+
+    .lx-section-subtitle {
+        margin-top: 6px;
+        color: var(--lx-muted);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .lx-period {
+        color: var(--lx-muted);
+        font-size: 11px;
+    }
+
+    /* Statistics */
+
+    .lx-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .lx-stat {
+        position: relative;
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        padding: 22px;
+        border: 1px solid var(--lx-border);
+        border-radius: 19px;
+        color: inherit;
+        background: linear-gradient(145deg, rgba(22, 36, 59, .96), rgba(12, 21, 36, .97));
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+
+    .lx-stat:hover {
+        transform: translateY(-4px);
+        border-color: rgba(245, 200, 76, .4);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, .23);
+    }
+
+    .lx-stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .lx-stat-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        border: 1px solid #f5c84c25;
+        border-radius: 14px;
+        color: var(--lx-gold);
+        background: #f5c84c12;
+        font-size: 20px;
+    }
+
+    .lx-stat-tag {
+        padding: 6px 9px;
+        border: 1px solid #65ddb025;
+        border-radius: 999px;
+        color: var(--lx-green);
+        background: #65ddb00c;
+        font-size: 10px;
+        font-weight: 750;
+    }
+
+    .lx-stat-number {
+        margin: 24px 0 6px;
+        color: #fff;
+        font-size: clamp(30px, 3vw, 40px);
+        font-weight: 850;
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .lx-stat-label {
+        color: #c0cce0;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.6;
+    }
+
+    .lx-stat-footer {
+        margin-top: 18px;
+        padding-top: 13px;
+        border-top: 1px solid #ffffff10;
+        color: var(--lx-muted);
+        font-size: 11px;
+    }
+
+    .lx-stat-footer strong {
+        color: var(--lx-gold-light);
+    }
+
+    .lx-pending-card {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+
+    .lx-pending-card .lx-stat-tag {
+        color: var(--lx-gold-light);
+        border-color: #f5c84c30;
+        background: #f5c84c0d;
+    }
+
+    .lx-pending-card:hover .lx-stat-number {
+        color: var(--lx-gold-light);
+    }
+
+    /* Panels and charts */
+
+    .lx-lower,
+    .lx-analytics-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    .lx-panel {
+        min-width: 0;
+        padding: 22px;
+        border: 1px solid var(--lx-border);
+        border-radius: 19px;
+        background: linear-gradient(145deg, rgba(17, 29, 49, .97), rgba(12, 21, 36, .97));
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+    }
+
+    .lx-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 19px;
+    }
+
+    .lx-panel-title {
+        margin: 0 !important;
+        color: var(--lx-white) !important;
+        font-size: 14px !important;
+        font-weight: 780 !important;
+    }
+
+    .lx-panel-caption {
+        margin-top: 5px;
+        color: var(--lx-muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .lx-mini-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 9px;
+        border-radius: 8px;
+        color: var(--lx-gold-light);
+        background: #f5c84c12;
+        font-size: 10px;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .lx-chart-wrap {
+        position: relative;
+        width: 100%;
+        height: 260px;
+    }
+
+    .lx-chart-note {
+        margin-top: 12px;
+        color: var(--lx-muted);
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    /* Activity feed */
+
+    .lx-activity-list,
+    .lx-quick-links {
+        display: grid;
+        gap: 10px;
+    }
+
+    .lx-activity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid #ffffff0c;
+        border-radius: 13px;
+        background: #ffffff05;
+        transition: background .2s, border-color .2s;
+    }
+
+    .lx-activity:hover {
+        border-color: #f5c84c30;
+        background: #f5c84c08;
+    }
+
+    .lx-activity-icon,
+    .lx-quick-icon {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        flex: 0 0 39px;
+        border-radius: 11px;
+        color: var(--lx-blue);
+        background: #8bb8ff12;
+        font-size: 17px;
+    }
+
+    .lx-activity-icon.project {
+        color: var(--lx-gold);
+        background: #f5c84c12;
+    }
+
+    .lx-activity-icon.internship {
+        color: var(--lx-green);
+        background: #65ddb012;
+    }
+
+    .lx-activity-copy,
+    .lx-quick-copy {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .lx-activity-copy strong,
+    .lx-quick-copy strong {
+        display: block;
+        color: #edf2fa;
+        font-size: 12px;
+        font-weight: 720;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-activity-copy span,
+    .lx-quick-copy span {
+        display: block;
+        margin-top: 5px;
+        color: var(--lx-muted);
+        font-size: 11px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-activity-link {
+        flex: 0 0 auto;
+        color: var(--lx-gold) !important;
+        font-size: 18px;
+        text-decoration: none !important;
+    }
+
+    .lx-status {
+        display: inline-block !important;
+        width: fit-content;
+        max-width: 100%;
+        margin-top: 7px !important;
+        padding: 4px 7px;
+        border: 1px solid var(--lx-border);
+        border-radius: 7px;
+        color: #d5deed !important;
+        font-size: 10px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-empty {
+        padding: 22px 14px;
+        border: 1px dashed var(--lx-border);
+        border-radius: 12px;
+        color: var(--lx-muted);
+        font-size: 12px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    /* Quick links */
+
+    .lx-quick-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid var(--lx-border);
+        border-radius: 13px;
+        color: var(--lx-white) !important;
+        background: #ffffff04;
+        text-decoration: none !important;
+        transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .lx-quick-link:hover {
+        transform: translateX(3px);
+        border-color: #f5c84c55;
+        background: #f5c84c08;
+    }
+
+    .lx-quick-icon {
+        color: var(--lx-gold);
+        background: #f5c84c12;
+    }
+
+    .lx-quick-arrow {
+        color: #8293ad;
+        font-size: 17px;
+    }
+
+    /* Footer and reveal animation */
+
+    .lx-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+        padding: 18px 2px 12px;
+        border-top: 1px solid #ffffff10;
+        color: #71839e;
+        font-size: 10px;
+        letter-spacing: .3px;
+    }
+
+    .lx-bottom strong {
+        color: #b8c7dd;
+    }
+
+    .lx-reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .lx-reveal.lx-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .lx-pending-card:focus-visible,
+    .lx-quick-link:focus-visible,
+    .lx-activity-link:focus-visible,
+    .lx-button:focus-visible {
+        outline: 2px solid var(--lx-gold);
+        outline-offset: 4px;
+    }
+
+    @media(max-width:1100px) {
+
+        .lx-lower,
+        .lx-analytics-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width:800px) {
+        .lx-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lx-hero {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .lx-orbit {
+            right: 1%;
+            opacity: .35;
+        }
+    }
+
+    @media(max-width:520px) {
+        #content {
+            padding: 15px 15px 0 !important;
+        }
+
+        .lx-header {
+            align-items: flex-start;
+        }
+
+        .lx-header-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .lx-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-hero {
+            padding: 24px;
+            border-radius: 19px;
+        }
+
+        .lx-orbit {
+            right: -90px;
+            opacity: .22;
+        }
+
+        .lx-hero h1 {
+            font-size: 31px !important;
+        }
+
+        .lx-panel {
+            padding: 16px;
+        }
+
+        .lx-chart-wrap {
+            height: 225px;
+        }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+        .lx-app *,
+        .lx-app *::before,
+        .lx-app *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .lx-reveal {
+            opacity: 1;
+            transform: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lx-app">
+
+    <!-- HEADER -->
+    <header class="lx-header lx-reveal">
+        <div class="lx-brand">
+            <div class="lx-logo-wrap">
+                <img class="lx-logo" src="{% static 'images/loopx-logo.png' %}" alt="LoopX Technologies logo"
+                    onerror="this.style.display='none';">
+            </div>
+
+            <div>
+                <div class="lx-brand-name">LOOPX</div>
+                <div class="lx-brand-caption">Technologies · Admin Console</div>
+            </div>
+        </div>
+
+        <div class="lx-header-right">
+            <div class="lx-breadcrumb">
+                Workspace / <strong>Overview</strong>
+            </div>
+
+            <div class="lx-secure">
+                <span class="lx-dot"></span>
+                Secure admin workspace
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="lx-hero lx-reveal">
+        <div class="lx-hero-copy">
+            <div class="lx-eyebrow">Your LoopX command center</div>
+
+            <h1>Ideas into<br>intelligent impact.</h1>
+
+            <p>
+                Manage client enquiries, project opportunities and internship
+                applications from one intelligent workspace. Monitor incoming
+                requests and keep your business operations organized.
+            </p>
+        </div>
+
+        <div class="lx-orbit" aria-hidden="true">
+            <div class="lx-ring"></div>
+            <div class="lx-ring"></div>
+            <div class="lx-ring"></div>
+            <div class="lx-core"></div>
+        </div>
+
+        {% if can_view_contacts %}
+        <div class="lx-hero-action">
+            <a class="lx-button lx-button-primary" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+                Review enquiries ↗
+            </a>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- BUSINESS TOTALS -->
+    <div class="lx-section-head lx-reveal">
+        <div>
+            <h2 class="lx-section-title">Business at a glance</h2>
+            <div class="lx-section-subtitle">
+                Actual records stored in your Django database
+            </div>
+        </div>
+        <div class="lx-period">Database totals</div>
+    </div>
+
+    <section class="lx-stats">
+        {% if can_view_contacts %}
+        <article class="lx-stat lx-reveal">
+            <div class="lx-stat-top">
+                <div class="lx-stat-icon" aria-hidden="true">✉</div>
+                <span class="lx-stat-tag">ENQUIRIES</span>
+            </div>
+
+            <div class="lx-stat-number">{{ contact_count|default:0 }}</div>
+            <div class="lx-stat-label">Contact enquiries</div>
+
+            <div class="lx-stat-footer">
+                <strong>{{ today_contacts|default:0 }}</strong>
+                received today
+            </div>
+        </article>
+        {% endif %}
+
+        {% if can_view_quotes %}
+        <article class="lx-stat lx-reveal">
+            <div class="lx-stat-top">
+                <div class="lx-stat-icon" aria-hidden="true">⌘</div>
+                <span class="lx-stat-tag">PROJECTS</span>
+            </div>
+
+            <div class="lx-stat-number">{{ quote_count|default:0 }}</div>
+            <div class="lx-stat-label">Project requests</div>
+
+            <div class="lx-stat-footer">
+                <strong>{{ today_quotes|default:0 }}</strong>
+                received today
+            </div>
+        </article>
+        {% endif %}
+
+        {% if can_view_internships %}
+        <article class="lx-stat lx-reveal">
+            <div class="lx-stat-top">
+                <div class="lx-stat-icon" aria-hidden="true">♧</div>
+                <span class="lx-stat-tag">TALENT</span>
+            </div>
+
+            <div class="lx-stat-number">{{ internship_count|default:0 }}</div>
+            <div class="lx-stat-label">Internship applications</div>
+
+            <div class="lx-stat-footer">
+                <strong>{{ today_internships|default:0 }}</strong>
+                received today
+            </div>
+        </article>
+        {% endif %}
+    </section>
+
+    <!-- PENDING WORK -->
+    <div class="lx-section-head lx-reveal">
+        <div>
+            <h2 class="lx-section-title">Pending work</h2>
+            <div class="lx-section-subtitle">
+                Requests that may need your attention
+            </div>
+        </div>
+        <div class="lx-period">Based on configured statuses</div>
+    </div>
+
+    <section class="lx-stats">
+        {% if can_view_contacts %}
+        <a class="lx-stat lx-pending-card lx-reveal" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+            <div class="lx-stat-top">
+                <div class="lx-stat-icon" aria-hidden="true">✉</div>
+                <span class="lx-stat-tag">ACTION NEEDED</span>
+            </div>
+
+            <div class="lx-stat-number">{{ pending_contacts|default:0 }}</div>
+            <div class="lx-stat-label">Pending contact enquiries</div>
+            <div class="lx-stat-footer"><strong>Review enquiries ↗</strong></div>
+        </a>
+        {% endif %}
+
+        {% if can_view_quotes %}
+        <a class="lx-stat lx-pending-card lx-reveal" href="{% url 'admin:applications_projectquote_changelist' %}">
+            <div class="lx-stat-top">
+                <div class="lx-stat-icon" aria-hidden="true">⌘</div>
+                <span class="lx-stat-tag">ACTION NEEDED</span>
+            </div>
+
+            <div class="lx-stat-number">{{ pending_quotes|default:0 }}</div>
+            <div class="lx-stat-label">Pending project requests</div>
+            <div class="lx-stat-footer"><strong>Review requests ↗</strong></div>
+        </a>
+        {% endif %}
+
+        {% if can_view_internships %}
+        <a class="lx-stat lx-pending-card lx-reveal"
+            href="{% url 'admin:applications_internshipapplication_changelist' %}">
+            <div class="lx-stat-top">
+                <div class="lx-stat-icon" aria-hidden="true">♧</div>
+                <span class="lx-stat-tag">ACTION NEEDED</span>
+            </div>
+
+            <div class="lx-stat-number">{{ pending_internships|default:0 }}</div>
+            <div class="lx-stat-label">Pending internship applications</div>
+            <div class="lx-stat-footer"><strong>Review applicants ↗</strong></div>
+        </a>
+        {% endif %}
+    </section>
+
+    <!-- ANALYTICS -->
+    {% if can_view_contacts and can_view_quotes and can_view_internships %}
+    <div class="lx-section-head lx-reveal">
+        <div>
+            <h2 class="lx-section-title">Analytics overview</h2>
+            <div class="lx-section-subtitle">
+                A snapshot of records in your database
+            </div>
+        </div>
+        <div class="lx-period">Refreshes when the page loads</div>
+    </div>
+
+    <section class="lx-analytics-grid">
+        <div class="lx-panel lx-reveal">
+            <div class="lx-panel-head">
+                <div>
+                    <h3 class="lx-panel-title">Business activity</h3>
+                    <div class="lx-panel-caption">
+                        Total records compared with records created today
+                    </div>
+                </div>
+                <span class="lx-mini-badge">OVERVIEW</span>
+            </div>
+
+            <div class="lx-chart-wrap">
+                <canvas id="lxActivityChart" role="img"
+                    aria-label="Bar chart comparing total records and records created today"></canvas>
+            </div>
+
+            <div class="lx-chart-note">
+                Counts come from your Django database. They do not represent revenue.
+            </div>
+        </div>
+
+        <div class="lx-panel lx-reveal">
+            <div class="lx-panel-head">
+                <div>
+                    <h3 class="lx-panel-title">Record distribution</h3>
+                    <div class="lx-panel-caption">
+                        Records grouped by category
+                    </div>
+                </div>
+                <span class="lx-mini-badge">BREAKDOWN</span>
+            </div>
+
+            <div class="lx-chart-wrap">
+                <canvas id="lxDistributionChart" role="img"
+                    aria-label="Doughnut chart of enquiries, projects and internship applications"></canvas>
+            </div>
+
+            <div class="lx-chart-note">
+                Distribution reflects record counts, not conversion rates.
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function () {
+            function initLoopXCharts() {
+                if (typeof Chart === "undefined") return;
+
+                const activityCanvas =
+                    document.getElementById("lxActivityChart");
+                const distributionCanvas =
+                    document.getElementById("lxDistributionChart");
+
+                if (!activityCanvas || !distributionCanvas) return;
+
+                const labels = [
+                    "Enquiries",
+                    "Projects",
+                    "Internships"
+                ];
+
+                const totals = [
+                    Number("{{ contact_count|default:0 }}"),
+                    Number("{{ quote_count|default:0 }}"),
+                    Number("{{ internship_count|default:0 }}")
+                ];
+
+                const today = [
+                    Number("{{ today_contacts|default:0 }}"),
+                    Number("{{ today_quotes|default:0 }}"),
+                    Number("{{ today_internships|default:0 }}")
+                ];
+
+                Chart.defaults.color = "#aebdd2";
+                Chart.defaults.font.family =
+                    'Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+
+                new Chart(activityCanvas, {
+                    type: "bar",
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: "Total records",
+                                data: totals,
+                                backgroundColor: "rgba(245,200,76,.8)",
+                                borderColor: "#f5c84c",
+                                borderWidth: 1,
+                                borderRadius: 7,
+                                maxBarThickness: 36
+                            },
+                            {
+                                label: "Created today",
+                                data: today,
+                                backgroundColor: "rgba(139,184,255,.8)",
+                                borderColor: "#8bb8ff",
+                                borderWidth: 1,
+                                borderRadius: 7,
+                                maxBarThickness: 36
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: { duration: 800 },
+                        interaction: {
+                            mode: "index",
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    padding: 18
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                border: { display: false }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 },
+                                grid: {
+                                    color: "rgba(167,186,216,.1)"
+                                },
+                                border: { display: false }
+                            }
+                        }
+                    }
+                });
+
+                new Chart(distributionCanvas, {
+                    type: "doughnut",
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: totals,
+                            backgroundColor: [
+                                "#f5c84c",
+                                "#8bb8ff",
+                                "#65ddb0"
+                            ],
+                            borderColor: "#101a2b",
+                            borderWidth: 4,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "68%",
+                        animation: { duration: 900 },
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    padding: 18
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return " " + context.label + ": " +
+                                            context.parsed.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener(
+                    "DOMContentLoaded",
+                    initLoopXCharts
+                );
+            } else {
+                initLoopXCharts();
+            }
+        })();
+    </script>
+    {% endif %}
+
+    <!-- WORKSPACE -->
+    <div class="lx-section-head lx-reveal">
+        <div>
+            <h2 class="lx-section-title">Your workspace</h2>
+            <div class="lx-section-subtitle">
+                Shortcuts and recent submissions
+            </div>
+        </div>
+    </div>
+
+    <section class="lx-lower">
+
+        <!-- MANAGEMENT LINKS -->
+        <div class="lx-panel lx-reveal">
+            <div class="lx-panel-head">
+                <div>
+                    <h3 class="lx-panel-title">Management center</h3>
+                    <div class="lx-panel-caption">
+                        Go directly to a workflow
+                    </div>
+                </div>
+                <span class="lx-mini-badge">QUICK ACCESS</span>
+            </div>
+
+            <div class="lx-quick-links">
+                {% if can_view_contacts %}
+                <a class="lx-quick-link" href="{% url 'admin:applications_contactenquiry_changelist' %}">
+                    <span class="lx-quick-icon" aria-hidden="true">✉</span>
+                    <span class="lx-quick-copy">
+                        <strong>Contact enquiries</strong>
+                        <span>Review messages from prospective clients</span>
+                    </span>
+                    <span class="lx-quick-arrow" aria-hidden="true">↗</span>
+                </a>
+                {% endif %}
+
+                {% if can_view_quotes %}
+                <a class="lx-quick-link" href="{% url 'admin:applications_projectquote_changelist' %}">
+                    <span class="lx-quick-icon" aria-hidden="true">⌘</span>
+                    <span class="lx-quick-copy">
+                        <strong>Project requests</strong>
+                        <span>Review project requirements and proposed budgets</span>
+                    </span>
+                    <span class="lx-quick-arrow" aria-hidden="true">↗</span>
+                </a>
+                {% endif %}
+
+                {% if can_view_internships %}
+                <a class="lx-quick-link" href="{% url 'admin:applications_internshipapplication_changelist' %}">
+                    <span class="lx-quick-icon" aria-hidden="true">♧</span>
+                    <span class="lx-quick-copy">
+                        <strong>Internship applications</strong>
+                        <span>Review applicants and submitted resumes</span>
+                    </span>
+                    <span class="lx-quick-arrow" aria-hidden="true">↗</span>
+                </a>
+                {% endif %}
+
+                <a class="lx-quick-link" href="{% url 'admin:password_change' %}">
+                    <span class="lx-quick-icon" aria-hidden="true">⌑</span>
+                    <span class="lx-quick-copy">
+                        <strong>Account security</strong>
+                        <span>Update your administrator password</span>
+                    </span>
+                    <span class="lx-quick-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="lx-panel lx-reveal">
+            <div class="lx-panel-head">
+                <div>
+                    <h3 class="lx-panel-title">Recent submissions</h3>
+                    <div class="lx-panel-caption">
+                        Latest enquiries, project requests and applications
+                    </div>
+                </div>
+                <span class="lx-mini-badge">
+                    <span class="lx-dot"></span>
+                    LIVE DATA
+                </span>
+            </div>
+
+            <div class="lx-activity-list">
+                {% for item in recent_activity %}
+                <div class="lx-activity">
+                    {% if item.type == "Project request" %}
+                    <div class="lx-activity-icon project" aria-hidden="true">⌘</div>
+                    {% elif item.type == "Internship application" %}
+                    <div class="lx-activity-icon internship" aria-hidden="true">♧</div>
+                    {% else %}
+                    <div class="lx-activity-icon" aria-hidden="true">✉</div>
+                    {% endif %}
+
+                    <div class="lx-activity-copy">
+                        <strong>{{ item.name }}</strong>
+
+                        <span>
+                            {{ item.type }}
+                            {% if item.email %} · {{ item.email }}{% endif %}
+                        </span>
+
+                        {% if item.status %}
+                        <span class="lx-status">
+                            Status: {{ item.status }}
+                        </span>
+                        {% endif %}
+
+                        <span>
+                            {% localtime on %}
+                            {{ item.created_at|date:"M j, Y · g:i A" }}
+                            {% endlocaltime %}
+                        </span>
+                    </div>
+
+                    <a class="lx-activity-link" href="{{ item.admin_url }}" aria-label="Open {{ item.type }}"
+                        title="Open record">↗</a>
+                </div>
+                {% empty %}
+                <div class="lx-empty">
+                    No submissions are available to display yet.
+                    New records will appear here when they are received.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="lx-bottom">
+        <span><strong>LOOPX</strong> TECHNOLOGIES · ADMIN CONSOLE</span>
+        <span>Designed for clarity. Built for productivity.</span>
+    </footer>
+</div>
+
+<script>
+    (function () {
+        const elements = document.querySelectorAll(".lx-reveal");
+
+        if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            elements.forEach(function (element) {
+                element.classList.add("lx-visible");
+            });
+            return;
+        }
+
+        if (!("IntersectionObserver" in window)) {
+            elements.forEach(function (element) {
+                element.classList.add("lx-visible");
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("lx-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        elements.forEach(function (element) {
+            observer.observe(element);
+        });
+    })();
+</script>
+{% endblock %}
+```

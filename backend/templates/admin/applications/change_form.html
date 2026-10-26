@@ -1,0 +1,653 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --lx-bg: #080d1a;
+        --lx-panel: #101a2d;
+        --lx-panel-light: #142138;
+        --lx-hover: #17253b;
+        --lx-gold: #f5c84c;
+        --lx-gold-light: #ffe69a;
+        --lx-text: #f3f6fc;
+        --lx-muted: #a6b2c7;
+        --lx-border: #26344b;
+        --lx-green: #65ddb0;
+        --lx-red: #ff9b9b;
+    }
+
+    /* Base layout */
+    #content {
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 24px !important;
+        color: var(--lx-text) !important;
+        background:
+            radial-gradient(ellipse at top left, rgba(35, 67, 116, .2), transparent 45%),
+            var(--lx-bg) !important;
+    }
+
+    #content h1,
+    #content h2,
+    #content h3 {
+        color: var(--lx-text);
+    }
+
+    #content-main {
+        float: none !important;
+        width: 100% !important;
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    #content-related {
+        display: none !important;
+    }
+
+    .lx-detail-layout,
+    .lx-detail-layout * {
+        box-sizing: border-box;
+    }
+
+    .lx-detail-layout {
+        display: grid;
+        grid-template-columns: 225px minmax(0, 1fr);
+        gap: 22px;
+        width: 100%;
+        max-width: 1800px;
+        margin: 0 auto;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* Sidebar */
+    .lx-detail-sidebar {
+        position: sticky;
+        top: 18px;
+        align-self: start;
+        padding: 18px 12px;
+        border: 1px solid var(--lx-border);
+        border-radius: 16px;
+        background: linear-gradient(160deg, #101a2d, #0c1525);
+        box-shadow:
+            0 15px 32px rgba(0, 0, 0, .22),
+            inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+
+    .lx-detail-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 5px 7px 18px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--lx-border);
+    }
+
+    .lx-detail-logo {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 13px;
+        color: var(--lx-bg);
+        background: linear-gradient(135deg, var(--lx-gold-light), var(--lx-gold));
+        font-size: 21px;
+        font-weight: 900;
+        box-shadow: 0 6px 0 #98751f, 0 12px 20px rgba(245, 200, 76, .12);
+    }
+
+    .lx-detail-brand strong {
+        display: block;
+        color: var(--lx-text);
+        font-size: 15px;
+        font-weight: 850;
+    }
+
+    .lx-detail-brand small {
+        display: block;
+        margin-top: 4px;
+        color: var(--lx-muted);
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .lx-detail-nav-label {
+        padding: 12px 10px 7px;
+        color: #7486a1;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+    }
+
+    .lx-detail-sidebar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .lx-detail-sidebar nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 10px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: var(--lx-muted) !important;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none !important;
+        transition: color .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .lx-detail-sidebar nav a:hover,
+    .lx-detail-sidebar nav a.is-active {
+        border-color: rgba(245, 200, 76, .2);
+        color: var(--lx-gold-light) !important;
+        background: var(--lx-hover);
+    }
+
+    .lx-detail-sidebar nav a.is-active {
+        box-shadow: inset 3px 0 var(--lx-gold);
+    }
+
+    .lx-nav-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        flex: 0 0 22px;
+        color: var(--lx-gold);
+        font-size: 16px;
+    }
+
+    .lx-detail-sidebar a:focus-visible,
+    .lx-detail-main a:focus-visible,
+    .lx-detail-main button:focus-visible,
+    .lx-detail-main input:focus-visible {
+        outline: 2px solid var(--lx-gold);
+        outline-offset: 3px;
+    }
+
+    /* Main heading */
+    .lx-detail-main {
+        min-width: 0;
+    }
+
+    .lx-detail-heading {
+        padding: 5px 0 22px;
+    }
+
+    .lx-detail-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 10px;
+        color: var(--lx-gold);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .lx-detail-eyebrow::before {
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--lx-gold);
+        content: "";
+    }
+
+    .lx-detail-heading h1 {
+        margin: 0 !important;
+        color: #fff !important;
+        font-size: clamp(23px, 3vw, 31px) !important;
+        font-weight: 850 !important;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-detail-heading p {
+        margin: 8px 0 0;
+        color: var(--lx-muted);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* Django messages */
+    .lx-detail-main .messagelist {
+        margin: 0 0 18px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lx-detail-main .messagelist li {
+        padding: 12px 15px;
+        margin-bottom: 8px;
+        border: 1px solid var(--lx-border);
+        border-radius: 9px;
+        color: var(--lx-text);
+        background: var(--lx-panel-light);
+    }
+
+    .lx-detail-main .messagelist li.success {
+        border-color: rgba(101, 221, 176, .25);
+        color: var(--lx-green);
+        background: rgba(101, 221, 176, .06);
+    }
+
+    .lx-detail-main .messagelist li.error {
+        border-color: rgba(255, 155, 155, .25);
+        color: var(--lx-red);
+        background: rgba(255, 100, 100, .06);
+    }
+
+    /* Django form card */
+    .lx-detail-main #content-main>form {
+        min-width: 0;
+        padding: 22px;
+        overflow: visible;
+        border: 1px solid var(--lx-border);
+        border-radius: 16px;
+        background: linear-gradient(150deg, #101a2d, #0d1727);
+        box-shadow:
+            0 18px 38px rgba(0, 0, 0, .22),
+            inset 0 1px 0 rgba(255, 255, 255, .04);
+    }
+
+    .lx-detail-main fieldset {
+        min-width: 0;
+        padding: 18px !important;
+        margin: 0 0 20px !important;
+        border: 1px solid var(--lx-border) !important;
+        border-radius: 12px;
+        background: rgba(8, 13, 26, .28);
+    }
+
+    .lx-detail-main fieldset h2,
+    .lx-detail-main fieldset .fieldset-heading {
+        padding: 0 0 13px !important;
+        margin: 0 0 17px !important;
+        border-bottom: 1px solid var(--lx-border);
+        color: var(--lx-gold) !important;
+        background: transparent !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+    }
+
+    .lx-detail-main .form-row {
+        min-width: 0;
+        padding: 13px 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .045) !important;
+    }
+
+    .lx-detail-main .form-row:last-child {
+        border-bottom: 0 !important;
+    }
+
+    .lx-detail-main label {
+        color: #c4cfe0 !important;
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+    .lx-detail-main .required label::after {
+        color: var(--lx-gold);
+    }
+
+    /* Form fields */
+    .lx-detail-main input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+    .lx-detail-main select,
+    .lx-detail-main textarea {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-height: 38px;
+        padding: 9px 11px !important;
+        border: 1px solid var(--lx-border) !important;
+        border-radius: 8px !important;
+        color: var(--lx-text) !important;
+        background-color: #0b1424 !important;
+        font-size: 12px;
+        transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .lx-detail-main input[type="file"] {
+        width: 100%;
+        padding: 10px !important;
+    }
+
+    .lx-detail-main textarea {
+        min-height: 100px;
+        line-height: 1.7;
+        resize: vertical;
+    }
+
+    .lx-detail-main input:focus,
+    .lx-detail-main select:focus,
+    .lx-detail-main textarea:focus {
+        border-color: var(--lx-gold) !important;
+        outline: none !important;
+        box-shadow: 0 0 0 3px rgba(245, 200, 76, .1);
+    }
+
+    .lx-detail-main input[type="checkbox"],
+    .lx-detail-main input[type="radio"] {
+        accent-color: var(--lx-gold);
+    }
+
+    .lx-detail-main select option {
+        color: var(--lx-text);
+        background: var(--lx-panel);
+    }
+
+    .lx-detail-main .help,
+    .lx-detail-main .helptext,
+    .lx-detail-main .quiet,
+    .lx-detail-main .form-row .help {
+        color: var(--lx-muted) !important;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .lx-detail-main .readonly {
+        color: #d5deec !important;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-detail-main a {
+        color: var(--lx-gold-light);
+    }
+
+    .lx-detail-main a:hover {
+        color: var(--lx-gold);
+    }
+
+    /* Related widgets and multi-select fields */
+    .lx-detail-main .related-widget-wrapper {
+        max-width: 100%;
+    }
+
+    .lx-detail-main .selector {
+        max-width: 100%;
+        border-color: var(--lx-border);
+    }
+
+    .lx-detail-main .selector-available h2,
+    .lx-detail-main .selector-chosen h2 {
+        color: var(--lx-gold) !important;
+        background: var(--lx-panel-light) !important;
+    }
+
+    .lx-detail-main .selector select {
+        width: 100%;
+    }
+
+    /* Validation errors */
+    .lx-detail-main .errorlist {
+        padding: 10px 12px;
+        margin: 8px 0;
+        border: 1px solid rgba(255, 155, 155, .2);
+        border-radius: 8px;
+        color: var(--lx-red) !important;
+        background: rgba(255, 100, 100, .06);
+        font-size: 11px;
+        list-style-position: inside;
+    }
+
+    .lx-detail-main .errornote {
+        padding: 12px 15px;
+        border: 1px solid rgba(255, 155, 155, .22);
+        border-radius: 10px;
+        color: var(--lx-red) !important;
+        background: rgba(255, 100, 100, .06);
+    }
+
+    /* Save buttons */
+    .lx-detail-main .submit-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px !important;
+        margin: 18px 0 0 !important;
+        border: 1px solid var(--lx-border);
+        border-radius: 11px;
+        background: #0c1526 !important;
+    }
+
+    .lx-detail-main .submit-row input,
+    .lx-detail-main .submit-row a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 39px;
+        padding: 10px 15px !important;
+        border: 1px solid var(--lx-border) !important;
+        border-radius: 8px !important;
+        font-size: 11px !important;
+        font-weight: 750 !important;
+        text-decoration: none !important;
+        cursor: pointer;
+        transition: transform .18s ease, filter .18s ease;
+    }
+
+    .lx-detail-main .submit-row input:hover,
+    .lx-detail-main .submit-row a:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+    }
+
+    .lx-detail-main .submit-row input.default {
+        border-color: var(--lx-gold) !important;
+        color: #111827 !important;
+        background: linear-gradient(145deg, #ffe28a, #e6b83f) !important;
+        box-shadow: 0 3px 0 #8e671c;
+    }
+
+    .lx-detail-main .submit-row input:not(.default),
+    .lx-detail-main .submit-row a {
+        color: var(--lx-text) !important;
+        background: var(--lx-hover) !important;
+    }
+
+    .lx-detail-main .deletelink {
+        color: var(--lx-red) !important;
+    }
+
+    /* Inline related records */
+    .lx-detail-main .inline-group {
+        min-width: 0;
+        margin-top: 20px;
+        overflow: hidden;
+        border: 1px solid var(--lx-border);
+        border-radius: 12px;
+    }
+
+    .lx-detail-main .inline-group h2 {
+        padding: 14px 16px !important;
+        color: var(--lx-gold) !important;
+        background: var(--lx-panel-light) !important;
+    }
+
+    .lx-detail-main .inline-related {
+        padding: 14px;
+        background: var(--lx-panel);
+    }
+
+    .lx-detail-main .add-row a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* Footer */
+    .lx-detail-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+        padding: 15px 2px 2px;
+        border-top: 1px solid rgba(255, 255, 255, .07);
+        color: #7486a1;
+        font-size: 10px;
+        letter-spacing: .3px;
+    }
+
+    .lx-detail-footer strong {
+        color: #b5c3d8;
+    }
+
+    /* Responsive */
+    @media (max-width: 1050px) {
+        .lx-detail-layout {
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 15px;
+        }
+
+        .lx-detail-main #content-main>form {
+            padding: 16px;
+        }
+    }
+
+    @media (max-width: 760px) {
+        #content {
+            padding: 14px !important;
+        }
+
+        .lx-detail-layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        .lx-detail-sidebar {
+            position: static;
+        }
+
+        .lx-detail-sidebar nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lx-detail-main #content-main>form {
+            padding: 12px;
+        }
+
+        .lx-detail-main fieldset {
+            padding: 12px !important;
+        }
+
+        .lx-detail-main .form-row {
+            overflow-wrap: anywhere;
+        }
+
+        .lx-detail-main .submit-row {
+            padding: 10px !important;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .lx-detail-sidebar nav {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .lx-detail-heading h1 {
+            font-size: 23px !important;
+        }
+
+        .lx-detail-main .submit-row input,
+        .lx-detail-main .submit-row a {
+            width: 100%;
+            margin: 0 !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .lx-detail-layout *,
+        .lx-detail-layout *::before,
+        .lx-detail-layout *::after {
+            transition: none !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lx-detail-layout">
+
+    <aside class="lx-detail-sidebar">
+        <div class="lx-detail-brand">
+            <div class="lx-detail-logo">L</div>
+            <div>
+                <strong>LoopX</strong>
+                <small>TECHNOLOGIES</small>
+            </div>
+        </div>
+
+        <div class="lx-detail-nav-label">Workspace</div>
+
+        <nav aria-label="LoopX administration">
+            <a href="{% url 'admin:index' %}">
+                <span class="lx-nav-icon" aria-hidden="true">⌂</span>
+                Admin Home
+            </a>
+
+            <a href="{% url 'admin:applications_contactenquiry_changelist' %}"
+                class="{% if opts.model_name == 'contactenquiry' %}is-active{% endif %}">
+                <span class="lx-nav-icon" aria-hidden="true">✉</span>
+                Contact Enquiries
+            </a>
+
+            <a href="{% url 'admin:applications_projectquote_changelist' %}"
+                class="{% if opts.model_name == 'projectquote' %}is-active{% endif %}">
+                <span class="lx-nav-icon" aria-hidden="true">◇</span>
+                Project Requests
+            </a>
+
+            <a href="{% url 'admin:applications_internshipapplication_changelist' %}"
+                class="{% if opts.model_name == 'internshipapplication' %}is-active{% endif %}">
+                <span class="lx-nav-icon" aria-hidden="true">♙</span>
+                Internship Applications
+            </a>
+        </nav>
+
+        <div class="lx-detail-nav-label">Account</div>
+
+        <nav aria-label="Account settings">
+            <a href="{% url 'admin:password_change' %}">
+                <span class="lx-nav-icon" aria-hidden="true">⌑</span>
+                Change Password
+            </a>
+        </nav>
+    </aside>
+
+    <main class="lx-detail-main">
+        <header class="lx-detail-heading">
+            <div class="lx-detail-eyebrow">
+                LoopX / Record Management
+            </div>
+
+            <h1>
+                {% if add %}
+                Add {{ opts.verbose_name|capfirst }}
+                {% elif original %}
+                {{ original|truncatechars:80 }}
+                {% else %}
+                {{ opts.verbose_name|capfirst }}
+                {% endif %}
+            </h1>
+
+            <p>
+                Review the record, update its details or status, and save your changes.
+            </p>
+        </header>
+
+        {# Django renders the original form, messages, fieldsets, inlines and save controls here. #}
+        {{ block.super }}
+
+        <footer class="lx-detail-footer">
+            <span><strong>LOOPX</strong> TECHNOLOGIES · ADMIN CONSOLE</span>
+            <span>Record management</span>
+        </footer>
+    </main>
+</div>
+{% endblock %}

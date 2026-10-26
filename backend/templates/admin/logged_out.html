@@ -1,0 +1,391 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Logged Out | LoopX Technologies Innovation Private Limited{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    :root {
+        --bg: #080d1a;
+        --panel: #101a2d;
+        --gold: #f5c84c;
+        --gold-light: #ffe28a;
+        --text: #f3f6fc;
+        --muted: #aebbd0;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body.logout {
+        min-height: 100%;
+        margin: 0;
+        background: var(--bg) !important;
+        color: var(--text);
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    /* Remove default Django admin interface */
+    body.logout #header,
+    body.logout #nav-sidebar,
+    body.logout .breadcrumbs,
+    body.logout #footer,
+    body.logout #nav-filter,
+    body.logout .toggle-nav-sidebar,
+    body.logout #content-related,
+    body.logout .object-tools,
+    body.logout .paginator,
+    body.logout .changelist-search,
+    body.logout .filtered,
+    body.logout .filter,
+    body.logout .search-bar,
+    body.logout .app-index-notice {
+        display: none !important;
+    }
+
+    body.logout #container,
+    body.logout #content,
+    body.logout #content-main,
+    body.logout .main {
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 100vh;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        float: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Full-screen animated background */
+    .lx-logout-page {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 100vh;
+        padding: 35px 20px;
+        overflow: hidden;
+        background: var(--bg);
+    }
+
+    .lx-logout-page::before {
+        content: "";
+        position: fixed;
+        z-index: -2;
+        inset: -30px;
+        background:
+            linear-gradient(120deg, rgba(5, 10, 22, .92), rgba(8, 13, 26, .69)),
+            url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
+        filter: blur(11px);
+        transform: scale(1.05);
+        animation: lx-logout-background 24s ease-in-out infinite alternate;
+    }
+
+    .lx-logout-page::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(circle at 15% 18%, rgba(245, 200, 76, .13), transparent 34%),
+            radial-gradient(circle at 85% 80%, rgba(46, 91, 150, .20), transparent 40%);
+    }
+
+    @keyframes lx-logout-background {
+        from {
+            transform: scale(1.05) translate3d(0, 0, 0);
+        }
+
+        to {
+            transform: scale(1.13) translate3d(-10px, 6px, 0);
+        }
+    }
+
+    /* Premium logout card */
+    .lx-logout-card {
+        position: relative;
+        width: 100%;
+        max-width: 510px;
+        padding: clamp(30px, 5vw, 48px);
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 25px;
+        background: linear-gradient(145deg,
+                rgba(20, 31, 52, .94),
+                rgba(10, 18, 34, .94));
+        box-shadow:
+            0 35px 100px rgba(0, 0, 0, .42),
+            inset 0 1px 0 rgba(255, 255, 255, .05);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        animation: lx-logout-card-in .8s cubic-bezier(.2, .75, .3, 1) both;
+    }
+
+    .lx-logout-logo {
+        display: block;
+        width: 78px;
+        height: 78px;
+        margin: 0 auto 20px;
+        padding: 5px;
+        object-fit: contain;
+        border: 1px solid rgba(245, 200, 76, .3);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .05);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, .24);
+    }
+
+    .lx-logout-brand {
+        max-width: 360px;
+        margin: 0 auto 27px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.8;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+    }
+
+    /* Animated success icon */
+    .lx-logout-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 25px;
+        border: 1px solid rgba(104, 214, 163, .35);
+        border-radius: 50%;
+        background: rgba(104, 214, 163, .08);
+        color: #7be0b1;
+        font-size: 34px;
+        font-weight: 700;
+        box-shadow: 0 0 35px rgba(104, 214, 163, .08);
+        animation: lx-success-pulse 2.8s ease-in-out infinite;
+    }
+
+    .lx-logout-card h1 {
+        margin: 0 0 15px;
+        color: #fff;
+        font-size: clamp(27px, 5vw, 35px);
+        font-weight: 850;
+        line-height: 1.25;
+        letter-spacing: -.8px;
+    }
+
+    .lx-logout-card p {
+        max-width: 390px;
+        margin: 0 auto 30px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.95;
+    }
+
+    /* Login again button */
+    .lx-login-again {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        min-height: 51px;
+        padding: 0 26px;
+        border: 1px solid rgba(255, 255, 255, .17);
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        color: #080d1a !important;
+        text-decoration: none !important;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 850;
+        box-shadow: 0 8px 25px rgba(245, 200, 76, .10);
+        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .lx-login-again:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+        box-shadow: 0 13px 32px rgba(245, 200, 76, .20);
+    }
+
+    .lx-login-again:focus-visible {
+        outline: 2px solid var(--gold-light);
+        outline-offset: 4px;
+    }
+
+    .lx-login-arrow {
+        font-size: 18px;
+        line-height: 1;
+        transition: transform .2s ease;
+    }
+
+    .lx-login-again:hover .lx-login-arrow {
+        transform: translateX(3px);
+    }
+
+    /* Secure session status */
+    .lx-session-status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 26px;
+        color: #8e9bb0;
+        font-size: 11px;
+    }
+
+    .lx-session-dot {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: #68d6a3;
+        box-shadow: 0 0 12px rgba(104, 214, 163, .45);
+    }
+
+    .lx-logout-divider {
+        width: 100%;
+        height: 1px;
+        margin: 27px 0 20px;
+        background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, .13),
+                transparent);
+    }
+
+    .lx-logout-footer {
+        color: #8491a6;
+        font-size: 11px;
+        line-height: 1.9;
+        letter-spacing: .5px;
+    }
+
+    .lx-logout-footer strong {
+        color: #c4cede;
+        font-weight: 700;
+    }
+
+    @keyframes lx-logout-card-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(.985);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes lx-success-pulse {
+
+        0%,
+        100% {
+            box-shadow: 0 0 20px rgba(104, 214, 163, .05);
+        }
+
+        50% {
+            box-shadow: 0 0 34px rgba(104, 214, 163, .16);
+        }
+    }
+
+    /* Mobile layout */
+    @media (max-width: 480px) {
+        .lx-logout-page {
+            padding: 20px 14px;
+        }
+
+        .lx-logout-card {
+            padding: 30px 22px;
+            border-radius: 20px;
+        }
+
+        .lx-logout-logo {
+            width: 68px;
+            height: 68px;
+        }
+
+        .lx-logout-brand {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .lx-logout-icon {
+            width: 66px;
+            height: 66px;
+            font-size: 30px;
+        }
+
+        .lx-logout-card p {
+            font-size: 13px;
+        }
+
+        .lx-login-again {
+            width: 100%;
+            padding: 0 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="lx-logout-page">
+
+    <section class="lx-logout-card">
+
+        <img src="https://www.loopxtechnologies.com/loopx-logo.png" alt="LoopX Technologies logo"
+            class="lx-logout-logo">
+
+        <div class="lx-logout-brand">
+            LoopX Technologies Innovation Private Limited
+        </div>
+
+        <div class="lx-logout-icon" aria-hidden="true">✓</div>
+
+        <h1>Successfully Logged Out</h1>
+
+        <p>
+            Thank you for your time with the LoopX admin dashboard.
+            Your session has ended. You can safely close this page
+            or sign in again whenever you need access.
+        </p>
+
+        <a href="{% url 'admin:login' %}" class="lx-login-again">
+            Log in again
+            <span class="lx-login-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="lx-session-status">
+            <span class="lx-session-dot"></span>
+            Administrator session ended
+        </div>
+
+        <div class="lx-logout-divider"></div>
+
+        <div class="lx-logout-footer">
+            <strong>Ideas into Intelligent Impact</strong><br>
+            © {% now "Y" %} LoopX Technologies Innovation Private Limited
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

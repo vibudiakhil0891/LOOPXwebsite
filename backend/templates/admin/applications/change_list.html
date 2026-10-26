@@ -1,0 +1,830 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --lx-bg: #080d1a;
+        --lx-panel: #101a2d;
+        --lx-panel-alt: #132038;
+        --lx-hover: #1a2940;
+        --lx-gold: #f5c84c;
+        --lx-gold-light: #ffe28a;
+        --lx-text: #f3f6fc;
+        --lx-muted: #a5b2c8;
+        --lx-border: rgba(255, 255, 255, .10);
+        --lx-green: #4ade80;
+    }
+
+    /* Base layout */
+    body,
+    #container,
+    #main,
+    #content,
+    #content-main {
+        background: var(--lx-bg) !important;
+        color: var(--lx-text) !important;
+    }
+
+    #content {
+        max-width: 1900px;
+        margin: 0 auto;
+        padding: 24px !important;
+    }
+
+    #content h1 {
+        color: var(--lx-text) !important;
+    }
+
+    #header {
+        background: #080d1a !important;
+        color: var(--lx-text) !important;
+        border-bottom: 1px solid rgba(245, 200, 76, .25);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+    }
+
+    #header a:link,
+    #header a:visited,
+    #user-tools a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    div.breadcrumbs {
+        background: #101a2d !important;
+        color: var(--lx-muted) !important;
+    }
+
+    div.breadcrumbs a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* Workspace */
+    .lx-workspace {
+        display: grid;
+        grid-template-columns: 235px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+    }
+
+    /* Custom sidebar */
+    .lx-sidebar {
+        position: sticky;
+        top: 18px;
+        min-width: 0;
+        padding: 21px 14px;
+        border: 1px solid var(--lx-border);
+        border-radius: 18px;
+        background: linear-gradient(155deg, #14223a, #0d1526 75%) !important;
+        box-shadow:
+            0 18px 35px rgba(0, 0, 0, .28),
+            inset 0 1px 0 rgba(255, 255, 255, .07);
+    }
+
+    .lx-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 7px 21px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--lx-border);
+    }
+
+    .lx-brand-mark {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: linear-gradient(145deg, #ffe28a, #d99a19);
+        color: #111827;
+        font-size: 24px;
+        font-weight: 950;
+        box-shadow:
+            0 7px 0 #8e671c,
+            0 12px 20px rgba(245, 200, 76, .17);
+    }
+
+    .lx-brand-name {
+        color: var(--lx-text);
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: .5px;
+    }
+
+    .lx-brand-subtitle {
+        margin-top: 4px;
+        color: var(--lx-muted);
+        font-size: 9px;
+        letter-spacing: 2.2px;
+    }
+
+    .lx-nav-label {
+        margin: 18px 10px 10px;
+        color: #8291aa;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+    }
+
+    .lx-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .lx-nav a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        background: transparent !important;
+        color: var(--lx-muted) !important;
+        text-decoration: none !important;
+        font-size: 12px;
+        font-weight: 700;
+        transition: transform .2s, background .2s, color .2s;
+    }
+
+    .lx-nav a:hover {
+        transform: translateX(3px);
+        background: var(--lx-hover) !important;
+        color: var(--lx-text) !important;
+    }
+
+    .lx-nav a.is-active {
+        background: rgba(245, 200, 76, .10) !important;
+        border-color: rgba(245, 200, 76, .25);
+        color: var(--lx-gold-light) !important;
+        box-shadow: inset 3px 0 var(--lx-gold);
+    }
+
+    .lx-nav-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 23px;
+        flex: 0 0 23px;
+        font-size: 17px;
+    }
+
+    .lx-sidebar-note {
+        margin-top: 26px;
+        padding: 14px;
+        border: 1px solid var(--lx-border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .025);
+    }
+
+    .lx-sidebar-note strong {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--lx-gold-light);
+        font-size: 12px;
+    }
+
+    .lx-sidebar-note span {
+        color: var(--lx-muted);
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .lx-main {
+        min-width: 0;
+    }
+
+    /* Heading */
+    .lx-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .lx-eyebrow {
+        margin-bottom: 8px;
+        color: var(--lx-gold);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 2px;
+    }
+
+    .lx-heading h2 {
+        margin: 0 0 8px;
+        color: var(--lx-text) !important;
+        font-size: 27px;
+        font-weight: 900;
+        overflow-wrap: anywhere;
+    }
+
+    .lx-heading p {
+        margin: 0;
+        color: var(--lx-muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .lx-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 13px;
+        border: 1px solid rgba(74, 222, 128, .2);
+        border-radius: 999px;
+        background: rgba(74, 222, 128, .07);
+        color: var(--lx-green);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .lx-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--lx-green);
+        box-shadow: 0 0 10px rgba(74, 222, 128, .5);
+    }
+
+    /* 3D statistic cards */
+    .lx-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 23px;
+    }
+
+    .lx-stat-card {
+        position: relative;
+        overflow: hidden;
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid var(--lx-border);
+        border-radius: 16px;
+        background:
+            radial-gradient(ellipse at 100% 0%, rgba(245, 200, 76, .07), transparent 48%),
+            linear-gradient(145deg, #17253b, #101a2d 70%);
+        box-shadow:
+            0 12px 22px rgba(0, 0, 0, .23),
+            inset 0 1px 0 rgba(255, 255, 255, .07),
+            inset 0 -2px 0 rgba(0, 0, 0, .18);
+        transition: transform .22s, box-shadow .22s;
+    }
+
+    .lx-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+            0 20px 30px rgba(0, 0, 0, .32),
+            0 0 18px rgba(245, 200, 76, .06),
+            inset 0 1px 0 rgba(255, 255, 255, .1);
+    }
+
+    .lx-stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .lx-stat-label {
+        color: var(--lx-muted);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    .lx-stat-icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(245, 200, 76, .18);
+        border-radius: 11px;
+        background: linear-gradient(145deg, rgba(245, 200, 76, .16), rgba(245, 200, 76, .04));
+        color: var(--lx-gold);
+        font-size: 17px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, .18);
+    }
+
+    .lx-stat-value {
+        overflow-wrap: anywhere;
+        color: var(--lx-text);
+        font-size: 28px;
+        font-weight: 900;
+        line-height: 1.2;
+    }
+
+    .lx-stat-caption {
+        margin-top: 9px;
+        color: #8291aa;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* Records panel */
+    .lx-table-panel {
+        min-width: 0;
+        overflow: hidden;
+        padding: 19px;
+        border: 1px solid var(--lx-border);
+        border-radius: 17px;
+        background: linear-gradient(145deg, #111d31, #0d1525);
+        box-shadow:
+            0 15px 30px rgba(0, 0, 0, .23),
+            inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+
+    .lx-table-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .lx-table-heading h3 {
+        margin: 0;
+        color: var(--lx-text);
+        font-size: 16px;
+        font-weight: 850;
+    }
+
+    .lx-table-heading p {
+        margin: 5px 0 0;
+        color: var(--lx-muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* Search and filters */
+    #changelist {
+        min-width: 0;
+        background: transparent !important;
+    }
+
+    #changelist-search,
+    #toolbar,
+    #changelist .actions {
+        padding: 12px !important;
+        margin-bottom: 14px;
+        border: 1px solid var(--lx-border) !important;
+        border-radius: 10px !important;
+        background: var(--lx-panel) !important;
+        color: var(--lx-text) !important;
+    }
+
+    #changelist-search label,
+    #toolbar label,
+    #changelist .actions label,
+    #changelist .actions span {
+        color: var(--lx-muted) !important;
+    }
+
+    #changelist-filter {
+        padding: 15px !important;
+        border: 1px solid #293750 !important;
+        border-radius: 12px !important;
+        background: #101a2d !important;
+        color: var(--lx-text) !important;
+        box-shadow: none !important;
+    }
+
+    #changelist-filter h2,
+    #changelist-filter h3 {
+        background: #101a2d !important;
+        color: var(--lx-gold-light) !important;
+        border-color: var(--lx-border) !important;
+    }
+
+    #changelist-filter ul,
+    #changelist-filter li {
+        background: transparent !important;
+        color: var(--lx-muted) !important;
+    }
+
+    #changelist-filter a {
+        color: #cbd5e1 !important;
+    }
+
+    #changelist-filter li.selected a {
+        color: var(--lx-gold-light) !important;
+        font-weight: 800;
+    }
+
+    /* Django results table */
+    #changelist .results {
+        max-width: 100%;
+        overflow-x: auto;
+        background: transparent !important;
+    }
+
+    #changelist table {
+        width: 100%;
+        border: 1px solid var(--lx-border);
+        border-collapse: separate !important;
+        border-spacing: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #0d1728 !important;
+    }
+
+    #changelist table thead th {
+        padding: 13px 12px !important;
+        border-bottom: 1px solid #34435a !important;
+        background: #17243a !important;
+        color: #cbd5e1 !important;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    #changelist table thead th a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    #changelist table tbody tr,
+    #changelist table tbody td,
+    #changelist table tbody th {
+        background: #0d1728 !important;
+        color: #dce5f3 !important;
+    }
+
+    #changelist table tbody tr:nth-child(even),
+    #changelist table tbody tr:nth-child(even) td,
+    #changelist table tbody tr:nth-child(even) th {
+        background: #132038 !important;
+    }
+
+    #changelist table tbody tr:hover td,
+    #changelist table tbody tr:hover th {
+        background: var(--lx-hover) !important;
+    }
+
+    #changelist table tbody td,
+    #changelist table tbody th {
+        padding: 13px 12px !important;
+        border-bottom: 1px solid var(--lx-border) !important;
+        color: #dce5f3 !important;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    #changelist table a,
+    #changelist .paginator a {
+        color: var(--lx-gold-light) !important;
+    }
+
+    /* Inputs */
+    #changelist input[type="text"],
+    #changelist input[type="search"],
+    #changelist input[type="number"],
+    #changelist select,
+    #changelist textarea,
+    #toolbar input,
+    #toolbar select,
+    #changelist .paginator input {
+        max-width: 100%;
+        padding: 9px 11px !important;
+        border: 1px solid #35445c !important;
+        border-radius: 7px !important;
+        background: #0b1424 !important;
+        color: var(--lx-text) !important;
+    }
+
+    #changelist input[type="submit"],
+    #changelist button,
+    #changelist .button {
+        padding: 9px 13px !important;
+        border: 1px solid #35445c !important;
+        border-radius: 8px !important;
+        background: #19273d !important;
+        color: var(--lx-text) !important;
+        cursor: pointer;
+    }
+
+    #changelist input[type="submit"]:hover,
+    #changelist button:hover,
+    #changelist .button:hover {
+        border-color: var(--lx-gold) !important;
+    }
+
+    /* Add record button */
+    #changelist .object-tools {
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    #changelist .object-tools a {
+        padding: 9px 13px !important;
+        border-radius: 8px !important;
+        background: linear-gradient(145deg, #ffe28a, #dcae35) !important;
+        color: #111827 !important;
+        font-weight: 850;
+        box-shadow: 0 4px 0 #8e671c;
+    }
+
+    #changelist .object-tools a:hover {
+        background: var(--lx-gold-light) !important;
+        transform: translateY(-1px);
+    }
+
+    #changelist .paginator {
+        padding-top: 16px !important;
+        background: var(--lx-panel) !important;
+        color: var(--lx-muted) !important;
+        border: 0 !important;
+    }
+
+    #changelist .help,
+    #changelist .quiet,
+    #changelist .small {
+        color: var(--lx-muted) !important;
+    }
+
+    /* Django built-in sidebar */
+    #nav-sidebar,
+    #nav-sidebar .module,
+    #nav-sidebar table,
+    #nav-sidebar tbody,
+    #nav-sidebar tr,
+    #nav-sidebar th,
+    #nav-sidebar td {
+        background: #101a2d !important;
+        color: var(--lx-text) !important;
+        border-color: var(--lx-border) !important;
+    }
+
+    #nav-sidebar a {
+        color: var(--lx-text) !important;
+    }
+
+    #nav-sidebar a:hover,
+    #nav-sidebar .current-app>a,
+    #nav-sidebar .current-model {
+        background: var(--lx-hover) !important;
+        color: var(--lx-gold-light) !important;
+    }
+
+    #nav-sidebar .addlink {
+        background: transparent !important;
+        color: var(--lx-gold) !important;
+    }
+
+    #nav-sidebar img,
+    #nav-sidebar svg {
+        background: transparent !important;
+    }
+
+    #nav-sidebar,
+    .lx-sidebar {
+        scrollbar-color: #34445e #101a2d;
+        scrollbar-width: thin;
+    }
+
+    #nav-sidebar::-webkit-scrollbar,
+    .lx-sidebar::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    #nav-sidebar::-webkit-scrollbar-track,
+    .lx-sidebar::-webkit-scrollbar-track {
+        background: #101a2d;
+    }
+
+    #nav-sidebar::-webkit-scrollbar-thumb,
+    .lx-sidebar::-webkit-scrollbar-thumb {
+        background: #34445e;
+        border-radius: 10px;
+    }
+
+    #nav-sidebar::-webkit-scrollbar-thumb:hover,
+    .lx-sidebar::-webkit-scrollbar-thumb:hover {
+        background: var(--lx-gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 1250px) {
+        .lx-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lx-workspace {
+            grid-template-columns: 205px minmax(0, 1fr);
+            gap: 15px;
+        }
+    }
+
+    @media (max-width: 850px) {
+        #content {
+            padding: 14px !important;
+        }
+
+        .lx-workspace {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-sidebar {
+            position: static;
+        }
+
+        .lx-nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lx-sidebar-note {
+            display: none;
+        }
+
+        .lx-table-panel {
+            padding: 12px;
+        }
+
+        #changelist-filter {
+            float: none !important;
+            width: auto !important;
+            margin: 15px 0 0 !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .lx-stats {
+            gap: 9px;
+        }
+
+        .lx-stat-card {
+            padding: 13px;
+        }
+
+        .lx-stat-value {
+            font-size: 22px;
+        }
+
+        .lx-nav {
+            grid-template-columns: 1fr;
+        }
+
+        .lx-heading h2 {
+            font-size: 22px;
+        }
+
+        .lx-table-panel {
+            padding: 9px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .lx-stat-card,
+        .lx-nav a {
+            transition: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lx-workspace">
+
+    <aside class="lx-sidebar">
+        <div class="lx-brand">
+            <div class="lx-brand-mark">L</div>
+            <div>
+                <div class="lx-brand-name">LoopX</div>
+                <div class="lx-brand-subtitle">TECHNOLOGIES</div>
+            </div>
+        </div>
+
+        <div class="lx-nav-label">Workspace</div>
+
+        <nav class="lx-nav">
+            <a href="{% url 'admin:index' %}">
+                <span class="lx-nav-icon">⌂</span>
+                <span>Admin Home</span>
+            </a>
+
+            <a href="{% url 'admin:applications_contactenquiry_changelist' %}"
+                class="{% if cl.opts.model_name == 'contactenquiry' %}is-active{% endif %}">
+                <span class="lx-nav-icon">✉</span>
+                <span>Contact Enquiries</span>
+            </a>
+
+            <a href="{% url 'admin:applications_projectquote_changelist' %}"
+                class="{% if cl.opts.model_name == 'projectquote' %}is-active{% endif %}">
+                <span class="lx-nav-icon">◇</span>
+                <span>Project Requests</span>
+            </a>
+
+            <a href="{% url 'admin:applications_internshipapplication_changelist' %}"
+                class="{% if cl.opts.model_name == 'internshipapplication' %}is-active{% endif %}">
+                <span class="lx-nav-icon">♙</span>
+                <span>Internship Applications</span>
+            </a>
+        </nav>
+
+        <div class="lx-sidebar-note">
+            <strong>LoopX Workspace</strong>
+            <span>
+                Manage enquiries, project requests and internship
+                applications in one place.
+            </span>
+        </div>
+    </aside>
+
+    <main class="lx-main">
+
+        <div class="lx-heading">
+            <div>
+                <div class="lx-eyebrow">LOOPX MANAGEMENT WORKSPACE</div>
+                <h2>{{ cl.opts.verbose_name_plural|capfirst }}</h2>
+                <p>Review, search and manage submitted records.</p>
+            </div>
+
+            <div class="lx-status-pill">
+                <span class="lx-status-dot"></span>
+                Admin Workspace
+            </div>
+        </div>
+
+        <!-- Statistics based on the current Django model list -->
+        <section class="lx-stats">
+
+            <div class="lx-stat-card">
+                <div class="lx-stat-top">
+                    <span class="lx-stat-label">Matching Records</span>
+                    <span class="lx-stat-icon">▤</span>
+                </div>
+                <div class="lx-stat-value">
+                    {{ cl.result_count|default:"0" }}
+                </div>
+                <div class="lx-stat-caption">
+                    Records matching the current filters
+                </div>
+            </div>
+
+            <div class="lx-stat-card">
+                <div class="lx-stat-top">
+                    <span class="lx-stat-label">Current Page</span>
+                    <span class="lx-stat-icon">▦</span>
+                </div>
+                <div class="lx-stat-value">
+                    {{ cl.page_num|default:1 }}
+                </div>
+                <div class="lx-stat-caption">
+                    Page in the results list
+                </div>
+            </div>
+
+            <div class="lx-stat-card">
+                <div class="lx-stat-top">
+                    <span class="lx-stat-label">Records Per Page</span>
+                    <span class="lx-stat-icon">☷</span>
+                </div>
+                <div class="lx-stat-value">
+                    {{ cl.list_per_page }}
+                </div>
+                <div class="lx-stat-caption">
+                    Configured page size
+                </div>
+            </div>
+
+            <div class="lx-stat-card">
+                <div class="lx-stat-top">
+                    <span class="lx-stat-label">Management Section</span>
+                    <span class="lx-stat-icon">◈</span>
+                </div>
+                <div class="lx-stat-value" style="font-size:19px">
+                    {{ cl.opts.verbose_name|capfirst }}
+                </div>
+                <div class="lx-stat-caption">
+                    Current record category
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Django's original search, filters, table and actions -->
+        <section class="lx-table-panel">
+            <div class="lx-table-heading">
+                <div>
+                    <h3>Manage Records</h3>
+                    <p>
+                        Use Django's search, filters, sorting,
+                        pagination and record actions below.
+                    </p>
+                </div>
+            </div>
+
+            {{ block.super }}
+        </section>
+
+    </main>
+</div>
+{% endblock %}

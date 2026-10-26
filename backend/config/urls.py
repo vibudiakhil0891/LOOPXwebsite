@@ -16,9 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from applications.admin_site import loopx_admin_site
+
+
+from django.urls import path, include
+
+from applications.admin_site import loopx_admin_site
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-     path("api/", include("applications.urls")),
-
+    path("admin/", loopx_admin_site.urls),
+    path("api/", include("applications.urls")),
 ]
+
