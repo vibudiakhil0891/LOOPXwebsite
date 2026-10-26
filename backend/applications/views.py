@@ -2,17 +2,19 @@
 import logging
 import os
 
-from django.conf import settings
+from django.db import connection
 from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.generics import CreateAPIView
 from rest_framework.parsers import FormParser, MultiPartParser
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework.generics import CreateAPIView
 
 from google import genai
 from google.genai import types
 
+from .models import ContactEnquiry
 from .serializers import (
     ContactEnquirySerializer,
     ProjectQuoteSerializer,
@@ -31,6 +33,44 @@ logger = logging.getLogger(__name__)
 class ContactEnquiryCreateView(CreateAPIView):
     serializer_class = ContactEnquirySerializer
     permission_classes = [AllowAny]
+
+
+# ============================================================
+# TEMPORARY CONTACT DATABASE DIAGNOSTIC
+# GET /api/contact-diagnostic/
+#
+# Requires an authenticated Django staff/admin user.
+# Remove this endpoint after troubleshooting.
+# ============================================================
+
+@api_view(["GET"])
+@permission_classes([IsAdminUser])
+def contact_diagnostic(request):
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            database_test = cursor.fetchone()[0]
+
+        latest_contacts = list(
+            ContactEnquiry.objects
+            .order_by("-id")
+            .values("id", "name", "email")[:10]
+        )
+
+        return Response({
+            "database_engine": connection.vendor,
+            "database_connection_ok": database_test == 1,
+            "contact_count": ContactEnquiry.objects.count(),
+            "latest_contacts": latest_contacts,
+        })
+
+    except Exception:
+        logger.exception("Contact database diagnostic failed.")
+
+        return Response(
+            {"error": "Database diagnostic failed. Check server logs."},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
 
 
 # ============================================================
@@ -64,10 +104,7 @@ class LoopXAIChatView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        # ----------------------------------------------------
         # 1. Validate incoming message
-        # ----------------------------------------------------
-
         message = request.data.get("message", "")
 
         if not isinstance(message, str) or not message.strip():
@@ -80,23 +117,21 @@ class LoopXAIChatView(APIView):
 
         if len(message) > 2000:
             return Response(
-                {"error": "Your message must be 2000 characters or fewer."},
+                {
+                    "error": (
+                        "Your message must be 2000 characters or fewer."
+                    )
+                },
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        # ----------------------------------------------------
         # 2. Validate conversation history
-        # ----------------------------------------------------
-
         history = request.data.get("history", [])
 
         if not isinstance(history, list):
             history = []
 
-        # ----------------------------------------------------
         # 3. LoopX Technologies system instructions
-        # ----------------------------------------------------
-
         system_prompt = """
 You are LoopX AI, the official AI assistant for LoopX Technologies
 Innovation Private Limited.
@@ -246,10 +281,7 @@ AI ASSISTANT RULES
   of LoopX Technologies.
 """
 
-        # ----------------------------------------------------
         # 4. Build Gemini conversation history
-        # ----------------------------------------------------
-
         contents = []
 
         for item in history[-10:]:
@@ -285,16 +317,14 @@ AI ASSISTANT RULES
             )
         )
 
-        # ----------------------------------------------------
-        # 5. Read Gemini credentials from Render environment
-        # ----------------------------------------------------
-
+        # 5. Read Gemini credentials from environment
         api_key = os.environ.get("GEMINI_API_KEY")
 
         if not api_key:
             logger.error(
                 "LoopX AI configuration error: GEMINI_API_KEY is missing."
             )
+
             return Response(
                 {
                     "error": (
@@ -310,10 +340,7 @@ AI ASSISTANT RULES
             "gemini-2.5-flash",
         )
 
-        # ----------------------------------------------------
         # 6. Send the conversation to Google Gemini
-        # ----------------------------------------------------
-
         try:
             client = genai.Client(api_key=api_key)
 
@@ -333,6 +360,7 @@ AI ASSISTANT RULES
                 logger.warning(
                     "Gemini returned an empty response for LoopX AI."
                 )
+
                 return Response(
                     {
                         "error": (
@@ -343,14 +371,12 @@ AI ASSISTANT RULES
                     status=status.HTTP_502_BAD_GATEWAY,
                 )
 
-            # Keep the response format expected by the frontend.
             return Response(
                 {"reply": reply},
                 status=status.HTTP_200_OK,
             )
 
         except Exception:
-            # Keep technical details in server logs only.
             logger.exception(
                 "LoopX Gemini request failed. Model: %s",
                 model_name,
