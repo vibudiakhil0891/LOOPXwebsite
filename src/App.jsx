@@ -1989,19 +1989,19 @@ function Internships() {
 
     setSubmitting(true);
     setStatus("");
-
     try {
       const apiBase =
         import.meta.env.VITE_API_BASE_URL ||
-        "http://127.0.0.1:8000";
+        "https://loopxwebsite.onrender.com";
 
       const response = await fetch(
-        `${apiBase}/api/internship-applications/`,
+        `${apiBase.replace(/\/+$/, "")}/api/internship-applications/`,
         {
           method: "POST",
           body: data,
         }
       );
+
 
       const result = await response.json().catch(() => ({}));
 
@@ -2720,7 +2720,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/contact/",
+        "https://loopxwebsite.onrender.com/api/contact/",
         {
           method: "POST",
           headers: {

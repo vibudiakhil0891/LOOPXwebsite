@@ -63,8 +63,9 @@ export default function InternshipApply() {
         data.append("resume", resume);
 
         try {
+
             const response = await fetch(
-                `${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/internship-applications/`,
+                `${import.meta.env.VITE_API_BASE_URL || "https://loopxwebsite.onrender.com"}/api/internship-applications/`,
                 {
                     method: "POST",
                     headers: { Accept: "application/json" },

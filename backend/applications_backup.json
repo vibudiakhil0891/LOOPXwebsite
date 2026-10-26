@@ -1,0 +1,67 @@
+[
+{
+  "model": "applications.contactenquiry",
+  "pk": 1,
+  "fields": {
+    "name": "Test Visitor",
+    "email": "visitor@example.com",
+    "interest": "software",
+    "message": "I would like to know more about your services.",
+    "status": "new",
+    "created_at": "2026-10-25T11:35:45.555Z"
+  }
+},
+{
+  "model": "applications.contactenquiry",
+  "pk": 2,
+  "fields": {
+    "name": "akhil",
+    "email": "akhil8978@gmail.com",
+    "interest": "software",
+    "message": "i want ot join",
+    "status": "new",
+    "created_at": "2026-10-25T11:41:18.100Z"
+  }
+},
+{
+  "model": "applications.projectquote",
+  "pk": 1,
+  "fields": {
+    "reference": "2fff0a27-621a-416f-90e9-805151c85152",
+    "full_name": "akhil",
+    "email": "akhil8978@ggmail.com",
+    "project_type": "AI & Machine Learning Solution",
+    "service": "AI & Machine Learning Engineering",
+    "features": [
+      "User Authentication & Roles"
+    ],
+    "estimated_min": "53000.00",
+    "estimated_max": "153000.00",
+    "currency": "INR",
+    "target_budget": "₹30,000 – ₹50,000 (Starter Project)",
+    "customer_bid": null,
+    "target_timeline": "1 to 2 Months",
+    "description": "Interested in: AI & Machine Learning Engineering",
+    "status": "new",
+    "created_at": "2026-10-25T13:15:23.730Z"
+  }
+},
+{
+  "model": "applications.internshipapplication",
+  "pk": 1,
+  "fields": {
+    "full_name": "vibudi akhil",
+    "email": "akhil8978@gmail.com",
+    "phone": "7330638163",
+    "college": "chadalawada engineering college",
+    "degree": "mca",
+    "graduation_year": 2024,
+    "domain": "Web Development",
+    "duration": "3 months",
+    "cover_letter": "i want to join",
+    "resume": "internship_resumes/ANUSHA.docx",
+    "status": "new",
+    "created_at": "2026-10-25T15:50:23.667Z"
+  }
+}
+]
