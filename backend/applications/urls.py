@@ -6,6 +6,7 @@ from .views import (
     ProjectQuoteCreateView,
     InternshipApplicationCreateView,
     LoopXAIChatView,
+    contact_diagnostic,
 )
 
 urlpatterns = [
@@ -28,5 +29,10 @@ urlpatterns = [
         "ai/chat/",
         LoopXAIChatView.as_view(),
         name="loopx-ai-chat",
+    ),
+    path(
+        "contact-diagnostic/",
+        contact_diagnostic,
+        name="contact-diagnostic",
     ),
 ]
