@@ -2671,7 +2671,7 @@ function Contact() {
 
   const phone = "8867648189";
   const emailAddress = "info@loopxtechnologies.com";
-  const instagramUrl = "https://www.instagram.com/loopx628/";
+  const instagramUrl = "https://www.instagram.com/LOOPXTECHNOLOGIES/";
 
   const address =
     "Flat No. A104, 1st Floor, WQ2R+2GJ, Kuthaganahalli, Kamanahalli, Karnataka 562125";
@@ -2879,7 +2879,7 @@ function Contact() {
               <span className="contact-detail-icon">◎</span>
               <span>
                 <small>FOLLOW US ON INSTAGRAM</small>
-                <strong>@loopx628</strong>
+                <strong>@LOOPXTECHNOLOGIES</strong>
               </span>
               <span className="contact-detail-arrow">↗</span>
             </a>
