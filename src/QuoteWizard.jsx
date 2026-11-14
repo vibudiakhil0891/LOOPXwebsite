@@ -1,239 +1,436 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import "./QuoteWizard.css";
 
 const API_BASE_URL =
     import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
-const PROJECT_TYPES = [
+const BUSINESS_TYPES = [
+    "Technology / IT",
+    "Startup",
+    "Shop / Retail",
+    "Education",
+    "Healthcare",
+    "Real Estate",
+    "Food / Restaurant",
+    "Finance / Consulting",
+    "Manufacturing",
+    "Travel / Hospitality",
+    "Other",
+];
+
+const WEBSITE_PURPOSES = [
     {
-        id: "web-mobile",
-        title: "Custom Web & Mobile App",
-        description: "Business websites, web applications and mobile apps.",
-        min: 30000,
-        max: 100000,
+        value: "Introduce my business",
+        icon: "🏢",
+        description: "Show customers who we are and what we offer.",
+    },
+    {
+        value: "Get more customer enquiries",
+        icon: "📩",
+        description: "Help people contact us about our services.",
+    },
+    {
+        value: "Sell products online",
+        icon: "🛍️",
+        description: "Let customers browse and purchase products.",
+    },
+    {
+        value: "Accept bookings",
+        icon: "📅",
+        description: "Allow people to book appointments or services.",
+    },
+    {
+        value: "Show my work or portfolio",
+        icon: "🎨",
+        description: "Display projects, work samples or achievements.",
+    },
+    {
+        value: "Create an online platform",
         icon: "💻",
+        description: "Build a website where people can use online services.",
     },
     {
-        id: "ai",
-        title: "AI & Machine Learning Solution",
-        description: "AI integrations, chatbots and intelligent automation.",
-        min: 50000,
-        max: 150000,
-        icon: "🤖",
-    },
-    {
-        id: "saas",
-        title: "Enterprise SaaS Platform",
-        description: "Subscription platforms, dashboards and business software.",
-        min: 75000,
-        max: 200000,
-        icon: "☁️",
-    },
-    {
-        id: "product",
-        title: "Spiritual / Sports Product",
-        description: "Custom platforms inspired by products like PujariHub and FindMyPlayer.",
-        min: 30000,
-        max: 100000,
-        icon: "🚀",
-    },
-    {
-        id: "cloud",
-        title: "Cloud DevOps & Security Audit",
-        description: "Deployment, CI/CD setup and basic security improvements.",
-        min: 30000,
-        max: 80000,
-        icon: "🔐",
+        value: "I'm not sure yet",
+        icon: "💡",
+        description: "I would like LOOPX to guide me.",
     },
 ];
 
-const FEATURES = [
-    { id: "auth", label: "User Authentication & Roles", cost: 3000 },
-    { id: "api", label: "Database & REST API", cost: 5000 },
-    { id: "ai", label: "AI & Chatbot Integration", cost: 15000 },
-    { id: "payment", label: "Payment Gateway Integration", cost: 4000 },
-    { id: "notifications", label: "Push Notifications", cost: 3000 },
-    { id: "realtime", label: "Real-Time WebSockets", cost: 8000 },
-    { id: "admin", label: "Admin Dashboard & Analytics", cost: 8000 },
-    { id: "security", label: "Cloud CI/CD & Security Audit", cost: 10000 },
+const PAGE_OPTIONS = [
+    "1–5 pages",
+    "6–10 pages",
+    "11–20 pages",
+    "More than 20 pages",
+    "I'm not sure",
+];
+
+const LOGO_OPTIONS = [
+    {
+        value: "Logo is ready",
+        icon: "✦",
+        description: "I already have a company logo.",
+    },
+    {
+        value: "Need logo design",
+        icon: "🎨",
+        description: "I need help creating a logo.",
+    },
+    {
+        value: "Need branding support",
+        icon: "✨",
+        description: "I need help choosing colours and a brand style.",
+    },
+    {
+        value: "Not sure",
+        icon: "💡",
+        description: "Please guide me.",
+    },
+];
+
+const CONTENT_OPTIONS = [
+    {
+        value: "All content and images are ready",
+        icon: "✓",
+        description: "I have my text, photos and other materials.",
+    },
+    {
+        value: "Some content is ready",
+        icon: "◐",
+        description: "I have some materials but need help with the rest.",
+    },
+    {
+        value: "Content needs to be created",
+        icon: "✎",
+        description: "I need help writing content and finding images.",
+    },
+    {
+        value: "Not sure",
+        icon: "💡",
+        description: "I would like advice from LOOPX.",
+    },
+];
+
+const DOMAIN_OPTIONS = [
+    {
+        value: "Domain and hosting are ready",
+        icon: "✓",
+        description: "I already have a website address and hosting.",
+    },
+    {
+        value: "Domain purchased, hosting needed",
+        icon: "🌐",
+        description: "I own a website address but need hosting.",
+    },
+    {
+        value: "Need domain and hosting",
+        icon: "＋",
+        description: "I need help setting up everything.",
+    },
+    {
+        value: "Not sure",
+        icon: "💡",
+        description: "Please recommend what I need.",
+    },
+];
+
+const FEATURE_OPTIONS = [
+    {
+        label: "Contact form",
+        description: "Customers can send messages or enquiries.",
+        icon: "✉️",
+    },
+    {
+        label: "Product display",
+        description: "Show products, photos and prices.",
+        icon: "🛍️",
+    },
+    {
+        label: "Online payments",
+        description: "Customers can pay through the website.",
+        icon: "💳",
+    },
+    {
+        label: "Appointment booking",
+        description: "Customers can book a date or time.",
+        icon: "📅",
+    },
+    {
+        label: "Customer login",
+        description: "Customers can create their own accounts.",
+        icon: "👤",
+    },
+    {
+        label: "Online courses",
+        description: "Share lessons, classes or learning materials.",
+        icon: "🎓",
+    },
+    {
+        label: "Admin management",
+        description: "You can manage website information yourself.",
+        icon: "📊",
+    },
+    {
+        label: "Live chat",
+        description: "Visitors can chat with your business.",
+        icon: "💬",
+    },
+    {
+        label: "Blog and updates",
+        description: "Publish news, articles and announcements.",
+        icon: "📰",
+    },
+    {
+        label: "Multiple languages",
+        description: "Allow visitors to use different languages.",
+        icon: "🌍",
+    },
+    {
+        label: "Search",
+        description: "Help visitors quickly find information.",
+        icon: "🔎",
+    },
+    {
+        label: "Something else",
+        description: "I have another idea for my website.",
+        icon: "✨",
+    },
 ];
 
 const BUDGET_OPTIONS = [
-    "₹30,000 – ₹50,000 (Starter Project)",
-    "₹50,000 – ₹75,000 (Basic Project)",
-    "₹75,000 – ₹1,00,000 (Small Business)",
-    "₹1,00,000 – ₹1,50,000 (Standard Project)",
-    "₹1,50,000 – ₹2,00,000 (Advanced Project)",
-    "₹2,00,000+ (Enterprise Project)",
-    "I'll propose my own budget",
+    "Below ₹30,000",
+    "₹30,000 – ₹50,000",
+    "₹50,000 – ₹75,000",
+    "₹75,000 – ₹1,00,000",
+    "₹1,00,000 – ₹1,50,000",
+    "₹1,50,000 – ₹2,00,000",
+    "₹2,00,000+",
+    "Open to discussion",
 ];
 
-const TIMELINE_OPTIONS = [
-    "2 to 4 Weeks (Express)",
-    "1 to 2 Months",
-    "3 to 6 Months",
+const STEPS = [
+    { label: "Your Business", description: "Tell us about your business" },
+    { label: "Design", description: "Choose your website style" },
+    { label: "Features", description: "What should it do?" },
+    { label: "Final Details", description: "Budget and contact information" },
 ];
 
-const money = (amount) =>
-    new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 0,
-    }).format(amount);
+function ChoiceCard({ selected, onClick, icon, title, description }) {
+    return (
+        <button
+            type="button"
+            className={`requirement-option-card ${selected ? "selected" : ""}`}
+            onClick={onClick}
+            aria-pressed={selected}
+        >
+            <span className="requirement-option-icon">{icon}</span>
+            <span className="requirement-option-copy">
+                <strong>{title}</strong>
+                <small>{description}</small>
+            </span>
+            <span className="requirement-option-check">
+                {selected ? "✓" : ""}
+            </span>
+        </button>
+    );
+}
 
-function guessProjectType(initialService) {
-    const serviceText =
-        typeof initialService === "string"
-            ? initialService
-            : `${initialService?.title || ""} ${initialService?.description || ""}`;
+function ChoiceGroup({ options, value, onChange }) {
+    return (
+        <div className="requirement-card-grid">
+            {options.map((option) => (
+                <ChoiceCard
+                    key={option.value}
+                    selected={value === option.value}
+                    onClick={() => onChange(option.value)}
+                    icon={option.icon}
+                    title={option.value}
+                    description={option.description}
+                />
+            ))}
+        </div>
+    );
+}
 
-    const text = serviceText.toLowerCase();
-
-    if (
-        text.includes("ai") ||
-        text.includes("machine learning") ||
-        text.includes("chatbot") ||
-        text.includes("automation")
-    ) {
-        return "ai";
-    }
-
-    if (
-        text.includes("saas") ||
-        text.includes("enterprise") ||
-        text.includes("platform")
-    ) {
-        return "saas";
-    }
-
-    if (
-        text.includes("pujarihub") ||
-        text.includes("findmyplayer") ||
-        text.includes("spiritual") ||
-        text.includes("sports") ||
-        text.includes("white-label")
-    ) {
-        return "product";
-    }
-
-    if (
-        text.includes("cloud") ||
-        text.includes("devops") ||
-        text.includes("security") ||
-        text.includes("audit")
-    ) {
-        return "cloud";
-    }
-
-    return "web-mobile";
+function Field({ label, hint, children }) {
+    return (
+        <div className="quote-field">
+            <label>{label}</label>
+            {children}
+            {hint && <small className="requirement-input-hint">{hint}</small>}
+        </div>
+    );
 }
 
 export default function QuoteWizard({ initialService, onClose }) {
     const [step, setStep] = useState(1);
-    const [projectType, setProjectType] = useState(() =>
-        guessProjectType(initialService)
-    );
-    const [selectedFeatures, setSelectedFeatures] = useState([]);
-    const [targetBudget, setTargetBudget] = useState(BUDGET_OPTIONS[0]);
-    const [customerBid, setCustomerBid] = useState("");
-    const [targetTimeline, setTargetTimeline] = useState(TIMELINE_OPTIONS[1]);
 
+    // Step 1: Business
+    const [companyName, setCompanyName] = useState("");
+    const [businessCategory, setBusinessCategory] = useState("");
+    const [websitePurpose, setWebsitePurpose] = useState("");
+    const [pageCount, setPageCount] = useState("I'm not sure");
+    const [businessDescription, setBusinessDescription] = useState("");
+
+    // Step 2: Design
+    const [logoStatus, setLogoStatus] = useState("");
+    const [brandColours, setBrandColours] = useState("");
+    const [contentStatus, setContentStatus] = useState("");
+    const [referenceWebsites, setReferenceWebsites] = useState("");
+
+    // Step 3: Features
+    const [features, setFeatures] = useState([]);
+    const [customFeatures, setCustomFeatures] = useState("");
+    const [domainHosting, setDomainHosting] = useState("");
+    const [domainName, setDomainName] = useState("");
+    const [hostingProvider, setHostingProvider] = useState("");
+
+    // Step 4: Contact and budget
+    const [deliveryDate, setDeliveryDate] = useState("");
+    const [budget, setBudget] = useState("");
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
-    const [description, setDescription] = useState(
-        typeof initialService === "string"
-            ? `Interested in: ${initialService}`
-            : initialService?.title
-                ? `Interested in: ${initialService.title}`
-                : ""
-    );
+    const [phone, setPhone] = useState("");
+    const [additionalRequirements, setAdditionalRequirements] = useState("");
 
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(null);
 
-    const selectedProject = PROJECT_TYPES.find(
-        (project) => project.id === projectType
-    );
+    const serviceName =
+        typeof initialService === "string"
+            ? initialService
+            : initialService?.title || "Website Development";
 
-    const isCustomBudget = targetBudget === "I'll propose my own budget";
-
-    const estimate = useMemo(() => {
-        const featureTotal = selectedFeatures.reduce((total, featureId) => {
-            const feature = FEATURES.find((item) => item.id === featureId);
-            return total + (feature?.cost || 0);
-        }, 0);
-
-        const baseMin = selectedProject?.min || 30000;
-        const baseMax = selectedProject?.max || 100000;
-
-        const expressMultiplier =
-            targetTimeline === "2 to 4 Weeks (Express)" ? 1.2 : 1;
-
-        return {
-            min: Math.round((baseMin + featureTotal) * expressMultiplier),
-            max: Math.round((baseMax + featureTotal) * expressMultiplier),
-            featureTotal,
-        };
-    }, [selectedProject, selectedFeatures, targetTimeline]);
-
-    function toggleFeature(featureId) {
-        setSelectedFeatures((current) =>
-            current.includes(featureId)
-                ? current.filter((id) => id !== featureId)
-                : [...current, featureId]
+    function toggleFeature(feature) {
+        setFeatures((current) =>
+            current.includes(feature)
+                ? current.filter((item) => item !== feature)
+                : [...current, feature]
         );
     }
 
-    function goToStep(nextStep) {
+    function validateStep(currentStep) {
         setError("");
-        setStep(nextStep);
+
+        if (currentStep === 1) {
+            if (!companyName.trim()) {
+                setError("Please tell us your business or company name.");
+                return false;
+            }
+
+            if (!businessCategory) {
+                setError("Please choose the type of business you run.");
+                return false;
+            }
+
+            if (!websitePurpose) {
+                setError("Please tell us what you want your website to achieve.");
+                return false;
+            }
+        }
+
+        if (currentStep === 2) {
+            if (!logoStatus) {
+                setError("Please tell us about your logo or brand design.");
+                return false;
+            }
+
+            if (!contentStatus) {
+                setError("Please tell us whether your text and photos are ready.");
+                return false;
+            }
+        }
+
+        if (currentStep === 3) {
+            if (!domainHosting) {
+                setError("Please tell us whether you already have a website address.");
+                return false;
+            }
+        }
+
+        if (currentStep === 4) {
+            if (!fullName.trim()) {
+                setError("Please enter your name.");
+                return false;
+            }
+
+            if (!email.trim()) {
+                setError("Please enter your email address.");
+                return false;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+                setError("Please enter a valid email address.");
+                return false;
+            }
+
+            if (!budget) {
+                setError("Please select your estimated budget.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function goNext() {
+        if (!validateStep(step)) return;
+        setStep((current) => Math.min(current + 1, 4));
+        setError("");
+    }
+
+    function goBack() {
+        setError("");
+        setStep((current) => Math.max(current - 1, 1));
     }
 
     async function handleSubmit(event) {
         event.preventDefault();
-        setError("");
 
-        if (!fullName.trim()) {
-            setError("Please enter your full name.");
-            setStep(3);
-            return;
-        }
-
-        if (!email.trim()) {
-            setError("Please enter your email address.");
-            setStep(3);
-            return;
-        }
-
-        if (isCustomBudget && (!customerBid || Number(customerBid) <= 0)) {
-            setError("Please enter a valid proposed budget.");
-            setStep(3);
-            return;
-        }
+        if (!validateStep(4)) return;
 
         setSubmitting(true);
+        setError("");
 
         const payload = {
-            project_type: selectedProject?.title || projectType,
-            features: selectedFeatures.map((featureId) => {
-                const feature = FEATURES.find((item) => item.id === featureId);
-                return feature?.label || featureId;
-            }),
-            estimated_min: estimate.min,
-            estimated_max: estimate.max,
-            currency: "INR",
-            target_budget: targetBudget,
-            customer_bid: isCustomBudget ? Number(customerBid) : null,
-            target_timeline: targetTimeline,
+            project_type: "Website Development",
+            company_name: companyName.trim(),
+            business_category: businessCategory,
+            website_purpose: websitePurpose,
+            page_count: pageCount,
+
+            logo_status: logoStatus,
+            brand_colours: brandColours.trim(),
+            content_status: contentStatus,
+
+            required_features: features,
+            custom_features: customFeatures.trim(),
+
+            domain_hosting_status: domainHosting,
+            domain_name: domainName.trim(),
+            hosting_provider: hostingProvider.trim(),
+
+            reference_websites: referenceWebsites
+                .split("\n")
+                .map((url) => url.trim())
+                .filter(Boolean),
+
+            expected_delivery_date: deliveryDate || null,
+            target_budget: budget,
+
             full_name: fullName.trim(),
             email: email.trim(),
-            description: description.trim(),
-            service:
-                typeof initialService === "string"
-                    ? initialService
-                    : initialService?.title || "",
+            phone: phone.trim(),
+
+            description: [
+                businessDescription.trim(),
+                additionalRequirements.trim(),
+            ]
+                .filter(Boolean)
+                .join("\n\n"),
+
+            service: serviceName,
         };
 
         try {
@@ -252,20 +449,17 @@ export default function QuoteWizard({ initialService, onClose }) {
                     data.detail ||
                     data.error ||
                     data.message ||
-                    (typeof data === "object"
-                        ? Object.entries(data)
-                            .map(([key, value]) => {
-                                const readableValue = Array.isArray(value)
-                                    ? value.join(", ")
-                                    : String(value);
-                                return `${key}: ${readableValue}`;
-                            })
-                            .join(" | ")
-                        : "Unable to submit your proposal.");
+                    Object.entries(data)
+                        .map(([key, value]) => {
+                            const readable = Array.isArray(value)
+                                ? value.join(", ")
+                                : String(value);
+                            return `${key}: ${readable}`;
+                        })
+                        .join(" | ") ||
+                    "Unable to submit your requirements.";
 
-                throw new Error(
-                    message || "Please check your details and try again."
-                );
+                throw new Error(message);
             }
 
             setSuccess({
@@ -274,12 +468,11 @@ export default function QuoteWizard({ initialService, onClose }) {
                     data.quote_number ||
                     data.reference_number ||
                     null,
-                proposedBudget: isCustomBudget ? Number(customerBid) : null,
             });
         } catch (submitError) {
             setError(
                 submitError.message ||
-                "Unable to connect to LoopX. Please try again."
+                "Unable to connect to LOOPX. Please try again."
             );
         } finally {
             setSubmitting(false);
@@ -304,14 +497,10 @@ export default function QuoteWizard({ initialService, onClose }) {
             >
                 <header className="quote-header">
                     <div className="quote-brand">
-                        <div className="quote-logo" aria-hidden="true">
-                            L
-                        </div>
+                        <div className="quote-logo">L</div>
                         <div>
                             <p className="quote-brand-name">LOOPX TECHNOLOGIES</p>
-                            <h2 id="quote-engine-title">
-                                Enterprise Proposal Engine
-                            </h2>
+                            <h2 id="quote-engine-title">Let's Plan Your Website</h2>
                         </div>
                     </div>
 
@@ -320,7 +509,7 @@ export default function QuoteWizard({ initialService, onClose }) {
                         className="quote-close"
                         onClick={onClose}
                         disabled={submitting}
-                        aria-label="Close proposal form"
+                        aria-label="Close form"
                     >
                         ×
                     </button>
@@ -328,321 +517,515 @@ export default function QuoteWizard({ initialService, onClose }) {
 
                 {success ? (
                     <div className="quote-content quote-success">
-                        <div className="quote-success-icon" aria-hidden="true">
-                            ✓
-                        </div>
-                        <p className="quote-eyebrow">PROPOSAL RECEIVED</p>
-                        <h2>Thank you, {fullName}!</h2>
+                        <div className="quote-success-icon">✓</div>
+                        <p className="quote-eyebrow">THANK YOU</p>
+                        <h2>Your request has been received!</h2>
                         <p>
-                            Your project enquiry has been submitted. Our team can review
-                            your requirements and proposed budget.
+                            Thank you, {fullName}. The LOOPX team will review your
+                            requirements and contact you to discuss your website.
                         </p>
 
                         {success.reference && (
                             <div className="quote-reference">
-                                <span>Reference number</span>
+                                <span>Your reference number</span>
                                 <strong>{success.reference}</strong>
                             </div>
                         )}
 
-                        <div className="quote-estimate">
-                            <span>Estimated project range</span>
-                            <strong>
-                                {money(estimate.min)} – {money(estimate.max)}
-                            </strong>
-                            {success.proposedBudget !== null && (
-                                <p>
-                                    Your proposed budget:{" "}
-                                    <strong>{money(success.proposedBudget)}</strong>
-                                </p>
-                            )}
-                            <small>
-                                This is an initial estimate, not an official quotation.
-                            </small>
-                        </div>
-
-                        <div className="quote-actions">
-                            <button
-                                type="button"
-                                className="quote-button quote-button-primary"
-                                onClick={onClose}
-                            >
-                                Done
-                            </button>
-                        </div>
+                        <button
+                            type="button"
+                            className="quote-button quote-button-primary"
+                            onClick={onClose}
+                        >
+                            Done
+                        </button>
                     </div>
                 ) : (
                     <>
                         <div className="quote-progress">
-                            {[1, 2, 3].map((number) => (
-                                <div
-                                    key={number}
-                                    className={`quote-progress-step ${step >= number ? "active" : ""
-                                        }`}
-                                >
-                                    <span>{number}</span>
-                                    <small>
-                                        {number === 1
-                                            ? "Project"
-                                            : number === 2
-                                                ? "Features"
-                                                : "Your details"}
-                                    </small>
-                                </div>
-                            ))}
+                            {STEPS.map((item, index) => {
+                                const number = index + 1;
+                                const active = step === number;
+                                const completed = step > number;
+
+                                return (
+                                    <div
+                                        key={item.label}
+                                        className={`quote-progress-step ${active ? "active" : ""
+                                            } ${completed ? "completed" : ""}`}
+                                    >
+                                        <span>{completed ? "✓" : `0${number}`}</span>
+                                        <div>
+                                            <small>{item.label}</small>
+                                            {active && <p>{item.description}</p>}
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
 
-                        <form onSubmit={handleSubmit}>
-                            <div className="quote-content">
-                                {step === 1 && (
-                                    <div>
-                                        <p className="quote-eyebrow">STEP 01 / PROJECT</p>
-                                        <h2>What would you like to build?</h2>
-                                        <p className="quote-description">
-                                            Choose a project category to get an initial price
-                                            estimate. All prices are indicative estimates in INR.
+                        <form className="quote-content" onSubmit={handleSubmit}>
+                            {step === 1 && (
+                                <div className="requirement-step">
+                                    <p className="quote-eyebrow">STEP 01 — YOUR BUSINESS</p>
+                                    <h2>Tell us about your business.</h2>
+                                    <p className="quote-description">
+                                        Don't worry about technical details. Just tell us a
+                                        little about your business and what you want to achieve.
+                                    </p>
+
+                                    <Field label="What is your business or company name?">
+                                        <input
+                                            value={companyName}
+                                            onChange={(e) => setCompanyName(e.target.value)}
+                                            placeholder="Example: ABC Technologies"
+                                            required
+                                        />
+                                    </Field>
+
+                                    <Field label="Which type of business do you run?">
+                                        <select
+                                            value={businessCategory}
+                                            onChange={(e) => setBusinessCategory(e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Choose your business type</option>
+                                            {BUSINESS_TYPES.map((item) => (
+                                                <option key={item} value={item}>
+                                                    {item}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </Field>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">01</span>
+                                                <h3>Why do you need a website?</h3>
+                                            </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            Choose the option that best describes your goal.
                                         </p>
 
-                                        <div className="quote-project-grid">
-                                            {PROJECT_TYPES.map((project) => (
+                                        <div className="requirement-card-grid">
+                                            {WEBSITE_PURPOSES.map((item) => (
+                                                <ChoiceCard
+                                                    key={item.value}
+                                                    selected={websitePurpose === item.value}
+                                                    onClick={() => setWebsitePurpose(item.value)}
+                                                    icon={item.icon}
+                                                    title={item.value}
+                                                    description={item.description}
+                                                />
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">02</span>
+                                                <h3>How big should your website be?</h3>
+                                            </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            A page is like a separate section such as Home,
+                                            About Us, Services or Contact. Choose an estimate.
+                                        </p>
+                                        <div className="requirement-page-grid">
+                                            {PAGE_OPTIONS.map((item) => (
                                                 <button
                                                     type="button"
-                                                    key={project.id}
-                                                    className={`quote-project-card ${projectType === project.id ? "selected" : ""
+                                                    key={item}
+                                                    className={`requirement-page-card ${pageCount === item ? "selected" : ""
                                                         }`}
-                                                    onClick={() => setProjectType(project.id)}
+                                                    onClick={() => setPageCount(item)}
+                                                    aria-pressed={pageCount === item}
                                                 >
-                                                    <span className="quote-project-icon">
-                                                        {project.icon}
-                                                    </span>
-                                                    <strong>{project.title}</strong>
-                                                    <small>{project.description}</small>
-                                                    <span className="quote-project-price">
-                                                        {money(project.min)} – {money(project.max)}
-                                                    </span>
-                                                    {projectType === project.id && (
-                                                        <span className="quote-selected-mark">
-                                                            ✓ Selected
-                                                        </span>
-                                                    )}
+                                                    {item}
+                                                    {pageCount === item && <span>✓</span>}
                                                 </button>
                                             ))}
                                         </div>
                                     </div>
-                                )}
 
-                                {step === 2 && (
-                                    <div>
-                                        <p className="quote-eyebrow">STEP 02 / FEATURES</p>
-                                        <h2>Choose your required features</h2>
-                                        <p className="quote-description">
-                                            Select only what your project needs. Additional
-                                            feature costs are estimates.
+                                    <Field
+                                        label="Tell us a little more about your business (optional)"
+                                        hint="Example: We sell handmade products and want more customers to find us online."
+                                    >
+                                        <textarea
+                                            value={businessDescription}
+                                            onChange={(e) =>
+                                                setBusinessDescription(e.target.value)
+                                            }
+                                            placeholder="Describe your business in your own words..."
+                                        />
+                                    </Field>
+                                </div>
+                            )}
+
+                            {step === 2 && (
+                                <div className="requirement-step">
+                                    <p className="quote-eyebrow">STEP 02 — WEBSITE DESIGN</p>
+                                    <h2>Let's understand your style.</h2>
+                                    <p className="quote-description">
+                                        Help us understand how you want your website to look.
+                                        You don't need to know anything about design.
+                                    </p>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">01</span>
+                                                <h3>Do you already have a company logo?</h3>
+                                            </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            Your logo is the symbol or name customers recognise
+                                            your business by.
                                         </p>
+                                        <ChoiceGroup
+                                            options={LOGO_OPTIONS}
+                                            value={logoStatus}
+                                            onChange={setLogoStatus}
+                                        />
+                                    </div>
 
-                                        <div className="quote-feature-list">
-                                            {FEATURES.map((feature) => {
-                                                const checked = selectedFeatures.includes(feature.id);
+                                    <Field
+                                        label="What colours would you like on your website? (optional)"
+                                        hint="Example: Blue and white, black and orange, or 'Please suggest colours'."
+                                    >
+                                        <input
+                                            value={brandColours}
+                                            onChange={(e) => setBrandColours(e.target.value)}
+                                            placeholder="Tell us your preferred colours..."
+                                        />
+                                    </Field>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">02</span>
+                                                <h3>Do you have your website text and photos?</h3>
+                                            </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            Text means information about your business, services
+                                            and products. Photos are the images you want visitors
+                                            to see.
+                                        </p>
+                                        <ChoiceGroup
+                                            options={CONTENT_OPTIONS}
+                                            value={contentStatus}
+                                            onChange={setContentStatus}
+                                        />
+                                    </div>
+
+                                    <Field
+                                        label="Have you seen a website design you like? (optional)"
+                                        hint="Paste website links here, one link per line. This helps us understand your preferred style."
+                                    >
+                                        <textarea
+                                            value={referenceWebsites}
+                                            onChange={(e) =>
+                                                setReferenceWebsites(e.target.value)
+                                            }
+                                            placeholder={"https://example.com\nhttps://another-example.com"}
+                                        />
+                                    </Field>
+                                </div>
+                            )}
+
+                            {step === 3 && (
+                                <div className="requirement-step">
+                                    <p className="quote-eyebrow">STEP 03 — WEBSITE FEATURES</p>
+                                    <h2>What should visitors be able to do?</h2>
+                                    <p className="quote-description">
+                                        Select everything you would like your website to do.
+                                        If you're unsure, you can skip choosing features and
+                                        discuss them with our team.
+                                    </p>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">01</span>
+                                                <h3>Choose the features you need</h3>
+                                            </div>
+                                            <small>Select as many as you like</small>
+                                        </div>
+
+                                        <div className="requirement-feature-grid">
+                                            {FEATURE_OPTIONS.map((feature) => {
+                                                const selected = features.includes(feature.label);
 
                                                 return (
-                                                    <label
-                                                        key={feature.id}
-                                                        className={`quote-feature ${checked ? "selected" : ""
+                                                    <button
+                                                        type="button"
+                                                        key={feature.label}
+                                                        className={`requirement-feature-card ${selected ? "selected" : ""
                                                             }`}
+                                                        onClick={() => toggleFeature(feature.label)}
+                                                        aria-pressed={selected}
                                                     >
-                                                        <input
-                                                            type="checkbox"
-                                                            checked={checked}
-                                                            onChange={() => toggleFeature(feature.id)}
-                                                        />
-                                                        <span className="quote-feature-check">
-                                                            {checked ? "✓" : ""}
+                                                        <span className="requirement-feature-icon">
+                                                            {feature.icon}
                                                         </span>
-                                                        <span className="quote-feature-label">
-                                                            {feature.label}
+                                                        <span className="requirement-feature-copy">
+                                                            <strong>{feature.label}</strong>
+                                                            <small>{feature.description}</small>
                                                         </span>
-                                                        <strong>+{money(feature.cost)}</strong>
-                                                    </label>
+                                                        <span className="requirement-feature-check">
+                                                            {selected ? "✓" : "+"}
+                                                        </span>
+                                                    </button>
                                                 );
                                             })}
                                         </div>
 
-                                        <div className="quote-feature-summary">
-                                            <span>Selected features</span>
-                                            <strong>{selectedFeatures.length}</strong>
-                                            <span>Additional estimated cost</span>
-                                            <strong>{money(estimate.featureTotal)}</strong>
+                                        <div className="requirement-selection-summary">
+                                            <span>Your selected features</span>
+                                            <strong>{features.length} selected</strong>
                                         </div>
                                     </div>
-                                )}
 
-                                {step === 3 && (
-                                    <div>
-                                        <p className="quote-eyebrow">STEP 03 / YOUR DETAILS</p>
-                                        <h2>Tell us about your project</h2>
-                                        <p className="quote-description">
-                                            Share your budget and contact details so LoopX can
-                                            review your enquiry.
-                                        </p>
+                                    <Field
+                                        label="Anything else you want your website to do? (optional)"
+                                        hint="Describe your idea in simple words. Our team will help you understand what is possible."
+                                    >
+                                        <textarea
+                                            value={customFeatures}
+                                            onChange={(e) => setCustomFeatures(e.target.value)}
+                                            placeholder="I would like my customers to..."
+                                        />
+                                    </Field>
 
-                                        <div className="quote-estimate">
-                                            <span>Current estimated range</span>
-                                            <strong>
-                                                {money(estimate.min)} – {money(estimate.max)}
-                                            </strong>
-                                            <small>
-                                                Estimate only. Final pricing depends on the confirmed
-                                                scope and requirements.
-                                            </small>
-                                        </div>
-
-                                        <div className="quote-field">
-                                            <label htmlFor="quote-budget">Your budget</label>
-                                            <select
-                                                id="quote-budget"
-                                                value={targetBudget}
-                                                onChange={(event) => {
-                                                    setTargetBudget(event.target.value);
-                                                    setError("");
-                                                }}
-                                                required
-                                            >
-                                                {BUDGET_OPTIONS.map((option) => (
-                                                    <option key={option} value={option}>
-                                                        {option}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        </div>
-
-                                        {isCustomBudget && (
-                                            <div className="quote-field">
-                                                <label htmlFor="quote-custom-budget">
-                                                    Your proposed budget (₹)
-                                                </label>
-                                                <input
-                                                    id="quote-custom-budget"
-                                                    type="number"
-                                                    min="1"
-                                                    step="1"
-                                                    value={customerBid}
-                                                    onChange={(event) =>
-                                                        setCustomerBid(event.target.value)
-                                                    }
-                                                    placeholder="Enter your budget in INR"
-                                                    required
-                                                />
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">02</span>
+                                                <h3>Do you already have a website address?</h3>
                                             </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            A website address is what people type to visit you,
+                                            for example, www.yourbusiness.com. Hosting is the
+                                            service that keeps your website available online.
+                                        </p>
+                                        <ChoiceGroup
+                                            options={DOMAIN_OPTIONS}
+                                            value={domainHosting}
+                                            onChange={setDomainHosting}
+                                        />
+                                    </div>
+
+                                    {(domainHosting === "Domain and hosting are ready" ||
+                                        domainHosting === "Domain purchased, hosting needed") && (
+                                            <Field label="What is your website address? (optional)">
+                                                <input
+                                                    value={domainName}
+                                                    onChange={(e) => setDomainName(e.target.value)}
+                                                    placeholder="www.yourbusiness.com"
+                                                />
+                                            </Field>
                                         )}
 
-                                        <div className="quote-field">
-                                            <label htmlFor="quote-timeline">
-                                                Preferred timeline
-                                            </label>
-                                            <select
-                                                id="quote-timeline"
-                                                value={targetTimeline}
-                                                onChange={(event) =>
-                                                    setTargetTimeline(event.target.value)
-                                                }
-                                                required
-                                            >
-                                                {TIMELINE_OPTIONS.map((option) => (
-                                                    <option key={option} value={option}>
-                                                        {option}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        </div>
-
-                                        <div className="quote-field">
-                                            <label htmlFor="quote-name">Full name</label>
+                                    {domainHosting === "Domain and hosting are ready" && (
+                                        <Field label="Where is your website currently hosted? (optional)">
                                             <input
-                                                id="quote-name"
-                                                type="text"
-                                                autoComplete="name"
-                                                value={fullName}
-                                                onChange={(event) => setFullName(event.target.value)}
-                                                placeholder="Enter your full name"
-                                                maxLength={120}
-                                                required
+                                                value={hostingProvider}
+                                                onChange={(e) => setHostingProvider(e.target.value)}
+                                                placeholder="Example: GoDaddy, Hostinger, or Not sure"
                                             />
-                                        </div>
-
-                                        <div className="quote-field">
-                                            <label htmlFor="quote-email">Email address</label>
-                                            <input
-                                                id="quote-email"
-                                                type="email"
-                                                autoComplete="email"
-                                                value={email}
-                                                onChange={(event) => setEmail(event.target.value)}
-                                                placeholder="you@example.com"
-                                                maxLength={254}
-                                                required
-                                            />
-                                        </div>
-
-                                        <div className="quote-field">
-                                            <label htmlFor="quote-description">
-                                                Project requirements
-                                            </label>
-                                            <textarea
-                                                id="quote-description"
-                                                value={description}
-                                                onChange={(event) =>
-                                                    setDescription(event.target.value)
-                                                }
-                                                placeholder="Describe your idea, required pages, features, or business needs..."
-                                                rows={4}
-                                                maxLength={5000}
-                                            />
-                                        </div>
-                                    </div>
-                                )}
-
-                                {error && (
-                                    <div className="quote-error" role="alert">
-                                        {error}
-                                    </div>
-                                )}
-
-                                <div className="quote-actions">
-                                    {step > 1 && (
-                                        <button
-                                            type="button"
-                                            className="quote-button quote-button-secondary"
-                                            onClick={() => goToStep(step - 1)}
-                                            disabled={submitting}
-                                        >
-                                            Back
-                                        </button>
-                                    )}
-
-                                    {step < 3 ? (
-                                        <button
-                                            type="button"
-                                            className="quote-button quote-button-primary"
-                                            onClick={() => goToStep(step + 1)}
-                                        >
-                                            Continue
-                                        </button>
-                                    ) : (
-                                        <button
-                                            type="submit"
-                                            className="quote-button quote-button-primary"
-                                            disabled={submitting}
-                                        >
-                                            {submitting ? "Submitting..." : "Submit Proposal"}
-                                        </button>
+                                        </Field>
                                     )}
                                 </div>
+                            )}
 
-                                <p className="quote-disclaimer">
-                                    All prices are preliminary estimates, not official
-                                    quotations or guaranteed final costs.
-                                </p>
+                            {step === 4 && (
+                                <div className="requirement-step">
+                                    <p className="quote-eyebrow">STEP 04 — FINAL DETAILS</p>
+                                    <h2>Almost there!</h2>
+                                    <p className="quote-description">
+                                        Tell us your expected budget and how to reach you.
+                                        Our team will discuss the next steps with you.
+                                    </p>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">01</span>
+                                                <h3>When would you like your website ready?</h3>
+                                            </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            Choose your preferred launch date. It's okay if
+                                            you're still deciding.
+                                        </p>
+                                        <Field label="Expected date (optional)">
+                                            <input
+                                                type="date"
+                                                value={deliveryDate}
+                                                min={new Date().toISOString().split("T")[0]}
+                                                onChange={(e) => setDeliveryDate(e.target.value)}
+                                            />
+                                        </Field>
+                                    </div>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">02</span>
+                                                <h3>What is your estimated budget?</h3>
+                                            </div>
+                                        </div>
+                                        <p className="requirement-hint">
+                                            This helps us suggest a suitable solution. Your
+                                            selection is an estimate, not a final quotation.
+                                        </p>
+                                        <div className="requirement-budget-grid">
+                                            {BUDGET_OPTIONS.map((item) => (
+                                                <button
+                                                    type="button"
+                                                    key={item}
+                                                    className={`requirement-budget-card ${budget === item ? "selected" : ""
+                                                        }`}
+                                                    onClick={() => setBudget(item)}
+                                                    aria-pressed={budget === item}
+                                                >
+                                                    {item}
+                                                    {budget === item && <span>✓</span>}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="requirement-section">
+                                        <div className="requirement-heading">
+                                            <div>
+                                                <span className="requirement-number">03</span>
+                                                <h3>How can we contact you?</h3>
+                                            </div>
+                                        </div>
+
+                                        <Field label="Your full name">
+                                            <input
+                                                value={fullName}
+                                                onChange={(e) => setFullName(e.target.value)}
+                                                placeholder="Enter your name"
+                                                autoComplete="name"
+                                                required
+                                            />
+                                        </Field>
+
+                                        <Field label="Email address">
+                                            <input
+                                                type="email"
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                placeholder="you@example.com"
+                                                autoComplete="email"
+                                                required
+                                            />
+                                        </Field>
+
+                                        <Field label="Phone number (optional)">
+                                            <input
+                                                type="tel"
+                                                value={phone}
+                                                onChange={(e) => setPhone(e.target.value)}
+                                                placeholder="Enter your phone number"
+                                                autoComplete="tel"
+                                            />
+                                        </Field>
+
+                                        <Field
+                                            label="Anything else we should know? (optional)"
+                                            hint="Share any other ideas, questions or special requests."
+                                        >
+                                            <textarea
+                                                value={additionalRequirements}
+                                                onChange={(e) =>
+                                                    setAdditionalRequirements(e.target.value)
+                                                }
+                                                placeholder="Tell us anything else about your project..."
+                                            />
+                                        </Field>
+                                    </div>
+
+                                    <div className="requirement-review">
+                                        <h3>Your project summary</h3>
+                                        <div>
+                                            <span>BUSINESS</span>
+                                            <strong>{companyName}</strong>
+                                        </div>
+                                        <div>
+                                            <span>WEBSITE GOAL</span>
+                                            <strong>{websitePurpose}</strong>
+                                        </div>
+                                        <div>
+                                            <span>FEATURES</span>
+                                            <strong>
+                                                {features.length
+                                                    ? features.join(", ")
+                                                    : "To be discussed"}
+                                            </strong>
+                                        </div>
+                                        <div>
+                                            <span>ESTIMATED BUDGET</span>
+                                            <strong>{budget || "Not selected"}</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {error && (
+                                <div className="quote-error" role="alert">
+                                    {error}
+                                </div>
+                            )}
+
+                            <div className="quote-actions">
+                                {step > 1 ? (
+                                    <button
+                                        type="button"
+                                        className="quote-button quote-button-secondary"
+                                        onClick={goBack}
+                                        disabled={submitting}
+                                    >
+                                        ← Back
+                                    </button>
+                                ) : (
+                                    <span className="quote-step-note">
+                                        Takes just a few minutes
+                                    </span>
+                                )}
+
+                                {step < 4 ? (
+                                    <button
+                                        type="button"
+                                        className="quote-button quote-button-primary"
+                                        onClick={goNext}
+                                    >
+                                        Continue →
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="submit"
+                                        className="quote-button quote-button-primary"
+                                        disabled={submitting}
+                                    >
+                                        {submitting ? "Submitting..." : "Submit My Request →"}
+                                    </button>
+                                )}
                             </div>
+
+                            <p className="quote-disclaimer">
+                                Your information will only be used by LOOPX to understand
+                                your project and contact you about your request.
+                            </p>
                         </form>
                     </>
                 )}

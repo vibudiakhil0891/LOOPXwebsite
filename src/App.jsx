@@ -1601,18 +1601,20 @@ const serviceIconMap = {
   UserCheck,
   BriefcaseBusiness,
 };
+
+
+
+
 function Services({
   selectedService,
   setSelectedService,
   onRequestQuote,
 }) {
   function requestQuote(service) {
+    setSelectedService(null);
+
     if (typeof onRequestQuote === "function") {
       onRequestQuote(service);
-    } else {
-      console.warn(
-        "QuoteWizard is not connected. Pass onRequestQuote from HomePage."
-      );
     }
   }
 
@@ -1621,8 +1623,8 @@ function Services({
       <div className="container">
         <SectionHeading
           eyebrow="OUR EXPERTISE"
-          title="Ideas into digital experiences."
-          description="We design, develop, and deliver technology and workforce solutions that help businesses and products move forward."
+          title="Technology and workforce solutions."
+          description="Explore our services and tell us what your business needs. Our team will help you plan the right solution."
         />
 
         <div className="services-grid">
@@ -1630,7 +1632,10 @@ function Services({
             const Icon = serviceIconMap[service.icon] || Code2;
 
             return (
-              <article className="service-card" key={service.number}>
+              <article
+                className="service-card"
+                key={service.number}
+              >
                 <div className="service-top">
                   <span className="service-icon">
                     <Icon size={28} />
@@ -1673,14 +1678,14 @@ function Services({
         <div className="services-bottom">
           <div>
             <span className="services-bottom-label">
-              HAVE AN IDEA?
+              HAVE A PROJECT IN MIND?
             </span>
 
-            <h3>Let&apos;s turn it into something real.</h3>
+            <h3>Let's build something meaningful.</h3>
 
             <p>
-              Tell us about your project and we&apos;ll discuss
-              the right solution for your requirements.
+              Choose a service, share your requirements, and
+              let our team help you move forward.
             </p>
           </div>
 
@@ -1691,12 +1696,12 @@ function Services({
               event.preventDefault();
 
               handleContact(
-                "Hello LOOPX Technologies! I would like to discuss a technology project or service.",
-                "Technology Services Enquiry"
+                "Hello LOOPX Technologies! I would like to discuss your services and my project requirements.",
+                "LOOPX Service Enquiry"
               );
             }}
           >
-            Let&apos;s Talk <ArrowUpRight size={18} />
+            Let's Talk <ArrowUpRight size={18} />
           </a>
         </div>
       </div>
@@ -1785,7 +1790,9 @@ function Services({
 
               <div className="service-modal-tags">
                 {selectedService.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
+                  <span key={technology}>
+                    {technology}
+                  </span>
                 ))}
               </div>
             </div>
@@ -1797,7 +1804,7 @@ function Services({
                 onClick={() => requestQuote(selectedService)}
               >
                 <Calculator size={20} />
-                Request Quote
+                Request Service
                 <ArrowUpRight size={18} />
               </button>
 
@@ -1815,6 +1822,7 @@ function Services({
     </section>
   );
 }
+
 
 function WhyLoopX() {
   const whyImages = [
@@ -3105,8 +3113,13 @@ function HomePage() {
   }
 
   function openQuote(service) {
+    if (!service) {
+      console.error("No service was selected.");
+      return;
+    }
+
     setSelectedService(null);
-    setQuoteService(service);
+    setQuoteService({ ...service });
   }
 
   function closeQuote() {
@@ -3175,6 +3188,7 @@ function HomePage() {
 
       {quoteService && (
         <QuoteWizard
+          key={quoteService.number}
           initialService={quoteService}
           onClose={closeQuote}
         />
