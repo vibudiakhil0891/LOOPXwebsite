@@ -1,9 +1,10 @@
 
 import React, { useState } from "react";
 import "./QuoteWizard.css";
+import { apiUrl } from "./api";
+import { useDialogAccessibility } from "./useDialogAccessibility";
 
-const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const minimumDeliveryDate = new Date().toISOString().split("T")[0];
 
 const BUSINESS_TYPES = [
     "Technology / IT",
@@ -296,6 +297,11 @@ export default function QuoteWizard({ initialService, onClose }) {
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(null);
+    const dialogRef = useDialogAccessibility(true, () => {
+        if (!submitting) {
+            onClose?.();
+        }
+    });
 
     const serviceName =
         typeof initialService === "string"
@@ -434,7 +440,7 @@ export default function QuoteWizard({ initialService, onClose }) {
         };
 
         try {
-            const response = await fetch(`${API_BASE_URL}/api/quotes/`, {
+            const response = await fetch(apiUrl("/api/quotes/"), {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -491,6 +497,7 @@ export default function QuoteWizard({ initialService, onClose }) {
         >
             <section
                 className="quote-engine"
+                ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="quote-engine-title"
@@ -868,7 +875,7 @@ export default function QuoteWizard({ initialService, onClose }) {
                                             <input
                                                 type="date"
                                                 value={deliveryDate}
-                                                min={new Date().toISOString().split("T")[0]}
+                                                min={minimumDeliveryDate}
                                                 onChange={(e) => setDeliveryDate(e.target.value)}
                                             />
                                         </Field>

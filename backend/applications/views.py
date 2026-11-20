@@ -2,19 +2,16 @@
 import logging
 import os
 
-from django.db import connection
 from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes
 from rest_framework.generics import CreateAPIView
 from rest_framework.parsers import FormParser, MultiPartParser
-from rest_framework.permissions import AllowAny, IsAdminUser
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from google import genai
 from google.genai import types
 
-from .models import ContactEnquiry
 from .serializers import (
     ContactEnquirySerializer,
     ProjectQuoteSerializer,
@@ -33,44 +30,7 @@ logger = logging.getLogger(__name__)
 class ContactEnquiryCreateView(CreateAPIView):
     serializer_class = ContactEnquirySerializer
     permission_classes = [AllowAny]
-
-
-# ============================================================
-# TEMPORARY CONTACT DATABASE DIAGNOSTIC
-# GET /api/contact-diagnostic/
-#
-# Requires an authenticated Django staff/admin user.
-# Remove this endpoint after troubleshooting.
-# ============================================================
-
-@api_view(["GET"])
-@permission_classes([IsAdminUser])
-def contact_diagnostic(request):
-    try:
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT 1")
-            database_test = cursor.fetchone()[0]
-
-        latest_contacts = list(
-            ContactEnquiry.objects
-            .order_by("-id")
-            .values("id", "name", "email")[:10]
-        )
-
-        return Response({
-            "database_engine": connection.vendor,
-            "database_connection_ok": database_test == 1,
-            "contact_count": ContactEnquiry.objects.count(),
-            "latest_contacts": latest_contacts,
-        })
-
-    except Exception:
-        logger.exception("Contact database diagnostic failed.")
-
-        return Response(
-            {"error": "Database diagnostic failed. Check server logs."},
-            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )
+    throttle_scope = "contact"
 
 
 # ============================================================
@@ -81,6 +41,7 @@ def contact_diagnostic(request):
 class ProjectQuoteCreateView(CreateAPIView):
     serializer_class = ProjectQuoteSerializer
     permission_classes = [AllowAny]
+    throttle_scope = "quotes"
 
 
 # ============================================================
@@ -93,6 +54,7 @@ class InternshipApplicationCreateView(CreateAPIView):
     serializer_class = InternshipApplicationSerializer
     permission_classes = [AllowAny]
     parser_classes = [MultiPartParser, FormParser]
+    throttle_scope = "internship"
 
 
 # ============================================================
@@ -102,6 +64,7 @@ class InternshipApplicationCreateView(CreateAPIView):
 
 class LoopXAIChatView(APIView):
     permission_classes = [AllowAny]
+    throttle_scope = "ai_chat"
 
     def post(self, request):
         # 1. Validate incoming message

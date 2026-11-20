@@ -33,3 +33,4 @@ backend/**/__pycache__/
 backend/db.sqlite3
 backend/internship_resumes/
 backend/.env
+backend/applications_backup.json

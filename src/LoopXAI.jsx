@@ -10,6 +10,7 @@ import {
     RotateCcw,
 } from "lucide-react";
 import "./LoopXAI.css";
+import { apiUrl } from "./api";
 
 const welcomeMessage = {
     role: "assistant",
@@ -60,11 +61,7 @@ export default function LoopXAI() {
         setIsTyping(true);
 
         try {
-            const apiBase =
-                import.meta.env.VITE_API_BASE_URL ||
-                "http://127.0.0.1:8000";
-
-            const response = await fetch(`${apiBase}/api/ai/chat/`, {
+            const response = await fetch(apiUrl("/api/ai/chat/"), {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

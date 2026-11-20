@@ -1,18 +1,25 @@
 
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import "./App.css";
 import QuoteWizard from "./QuoteWizard";
 import LoopXAI from "./LoopXAI";
+import { apiUrl } from "./api";
+import { useDialogAccessibility } from "./useDialogAccessibility";
 
 
 import {
   Code2,
-  Globe,
   Smartphone,
-  Layers,
   Palette,
-  Settings,
   ArrowUpRight,
   Users,
   Rocket,
@@ -31,6 +38,7 @@ import {
   Calculator,
 } from "lucide-react";
 
+const currentYear = new Date().getFullYear();
 
 // Shared contact action: WhatsApp on mobile, Gmail compose on desktop.
 const handleContact = (
@@ -65,10 +73,10 @@ const navigation = [
     label: "Products",
     href: "#products",
     dropdown: [
-      { label: "FindMyPlayer", href: "#products" },
-      { label: "Poojari Connect", href: "#products" },
-      { label: "Healthcare Platform", href: "#products" },
-      { label: "Construction Platform", href: "#products" },
+      { label: "FindMyPlayer", href: "/products/findmyplayer" },
+      { label: "Poojari Connect", href: "/products/poojari-connect" },
+      { label: "Healthcare Platform", href: "/products/healthcare-platform" },
+      { label: "Construction Platform", href: "/products/construction-platform" },
     ],
   },
 
@@ -92,12 +100,12 @@ const navigation = [
     label: "Careers",
     href: "#careers",
     dropdown: [
-      { label: "Software Development", href: "/careers/software-development" },
-      { label: "Web & Mobile Development", href: "/careers/web-mobile-development" },
-      { label: "QA & Automation Testing", href: "/careers/qa-automation" },
-      { label: "Recruitment & HR", href: "/careers/recruitment-hr" },
-      { label: "Business Development", href: "/careers/business-development" },
-      { label: "Sales & Operations", href: "/careers/sales-operations" },
+      { label: "Software Development", href: "#careers" },
+      { label: "Web & Mobile Development", href: "#careers" },
+      { label: "QA & Automation Testing", href: "#careers" },
+      { label: "Recruitment & HR", href: "#careers" },
+      { label: "Business Development", href: "#careers" },
+      { label: "Sales & Operations", href: "#careers" },
     ],
   },
 
@@ -446,6 +454,7 @@ const products = [
   {
     number: "01",
     name: "FindMyPlayer",
+    slug: "findmyplayer",
     category: "SPORTS TECHNOLOGY",
     icon: "◉",
     description: "A sports-focused digital platform concept to help cricket players, teams, captains, and organizers connect.",
@@ -455,6 +464,7 @@ const products = [
   {
     number: "02",
     name: "Poojari Connect",
+    slug: "poojari-connect",
     category: "SERVICE PLATFORM",
     icon: "✳",
     description: "A planned platform concept connecting customers with priests and pandits for religious services and bookings.",
@@ -464,6 +474,7 @@ const products = [
   {
     number: "03",
     name: "Healthcare Platform",
+    slug: "healthcare-platform",
     category: "HEALTH TECHNOLOGY",
     icon: "✚",
     description: "A planned digital platform concept for connecting patients, doctors, and hospitals.",
@@ -473,6 +484,7 @@ const products = [
   {
     number: "04",
     name: "Construction Platform",
+    slug: "construction-platform",
     category: "CONSTRUCTION TECHNOLOGY",
     icon: "⌂",
     description: "A planned platform concept connecting builders, contractors, labour resources, and construction services.",
@@ -480,6 +492,100 @@ const products = [
     tone: "purple",
   },
 ];
+
+const productDetails = {
+  FindMyPlayer: {
+    eyebrow: "SPORTS TECHNOLOGY",
+    about:
+      "A sports-focused digital platform concept designed to help cricket players, teams, captains, and organizers connect through a dedicated digital experience.",
+    features: [
+      {
+        title: "Player Discovery",
+        description:
+          "Explore ways for cricket players to showcase their profiles, skills, and playing experience.",
+      },
+      {
+        title: "Team Connections",
+        description:
+          "Support connections between cricket players, captains, and teams.",
+      },
+      {
+        title: "Organizer Support",
+        description:
+          "Explore digital tools to help cricket organizers coordinate talent and team requirements.",
+      },
+    ],
+  },
+
+  "Poojari Connect": {
+    eyebrow: "SERVICE PLATFORM",
+    about:
+      "A planned digital platform concept intended to help people discover and connect with priests and traditional religious services.",
+    features: [
+      {
+        title: "Service Discovery",
+        description:
+          "Explore ways for users to discover relevant priest and religious service options.",
+      },
+      {
+        title: "Service Connections",
+        description:
+          "Support connections between users and service providers.",
+      },
+      {
+        title: "Convenient Coordination",
+        description:
+          "Explore digital approaches to service enquiries and coordination.",
+      },
+    ],
+  },
+
+  "Healthcare Platform": {
+    eyebrow: "HEALTHCARE TECHNOLOGY",
+    about:
+      "A planned healthcare platform concept focused on improving digital connections between patients, healthcare professionals, and healthcare organizations.",
+    features: [
+      {
+        title: "Patient Connections",
+        description:
+          "Explore digital ways to connect patients with healthcare services.",
+      },
+      {
+        title: "Provider Discovery",
+        description:
+          "Support discovery of relevant healthcare professionals and organizations.",
+      },
+      {
+        title: "Healthcare Coordination",
+        description:
+          "Explore convenient ways to organize healthcare enquiries and service information.",
+      },
+    ],
+  },
+
+  "Construction Platform": {
+    eyebrow: "CONSTRUCTION TECHNOLOGY",
+    about:
+      "A planned digital platform concept designed around connections between builders, contractors, workers, and construction service providers.",
+    features: [
+      {
+        title: "Resource Discovery",
+        description:
+          "Explore ways to discover construction resources and relevant service providers.",
+      },
+      {
+        title: "Project Connections",
+        description:
+          "Support connections between builders, contractors, and other project participants.",
+      },
+      {
+        title: "Service Coordination",
+        description:
+          "Explore digital approaches to construction-related enquiries and coordination.",
+      },
+    ],
+  },
+};
 
 const careerAreas = [
   "Software Development",
@@ -489,16 +595,6 @@ const careerAreas = [
   "Business Development",
   "Sales & Operations",
 ];
-
-const learningAreas = [
-  "Web development",
-  "Software development",
-  "Mobile development",
-  "QA and testing",
-  "Project-based learning",
-  "Industry-oriented skills",
-];
-
 
 const whyLoopXReasons = [
   {
@@ -544,9 +640,9 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 
 function Brand({ footer = false }) {
   return (
-    <a
+    <Link
       className={`brand ${footer ? "brand-footer" : ""}`}
-      href="#home"
+      to="/#home"
       aria-label="Loop X Technologies Innovation Private Limited home"
     >
       <span className="brand-mark" aria-hidden="true">
@@ -565,14 +661,16 @@ function Brand({ footer = false }) {
           Innovation Private Limited
         </span>
       </span>
-    </a>
+    </Link>
   );
 }
 
 
-function Header({ onOpenService, onOpenProduct }) {
+function Header({ onOpenService, onOpenCareer }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   function closeMenu() {
     setMenuOpen(false);
@@ -584,6 +682,11 @@ function Header({ onOpenService, onOpenProduct }) {
 
     const sectionId = href.replace("#", "");
     closeMenu();
+
+    if (location.pathname !== "/") {
+      navigate(`/#${sectionId}`);
+      return;
+    }
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -623,29 +726,34 @@ function Header({ onOpenService, onOpenProduct }) {
 
     closeMenu();
 
-    if (selectedService) {
+    if (selectedService && typeof onOpenService === "function") {
       onOpenService?.(selectedService);
+    } else if (selectedService) {
+      navigate("/#services");
     } else {
       console.warn(`Could not find a service matching: ${subItem.label}`);
     }
   }
 
   function openProductFromMenu(subItem) {
-    const productMenuTitleMap = {
-      FindMyPlayer: "FindMyPlayer",
-      "Poojari Connect": "Poojari Connect",
-      "Healthcare Platform": "Healthcare Platform",
-      "Construction Platform": "Construction Platform",
-    };
-
-    const productName = productMenuTitleMap[subItem.label];
-
     closeMenu();
 
-    if (productName && typeof onOpenProduct === "function") {
-      onOpenProduct(productName);
+    const product = products.find((item) => item.name === subItem.label);
+
+    if (product) {
+      navigate(`/products/${product.slug}`);
     } else {
       console.warn(`Could not open product: ${subItem.label}`);
+    }
+  }
+
+  function openCareerFromMenu(subItem) {
+    closeMenu();
+
+    if (typeof onOpenCareer === "function") {
+      onOpenCareer(subItem.label);
+    } else {
+      navigate("/#careers");
     }
   }
 
@@ -659,6 +767,12 @@ function Header({ onOpenService, onOpenProduct }) {
     if (item.label === "Products") {
       event.preventDefault();
       openProductFromMenu(subItem);
+      return;
+    }
+
+    if (item.label === "Careers") {
+      event.preventDefault();
+      openCareerFromMenu(subItem);
       return;
     }
 
@@ -1213,158 +1327,7 @@ function ProductArtwork({ tone, icon, name }) {
 }
 
 
-function Products({
-  selectedProductName,
-  setSelectedProductName,
-}) {
-  const [cardSelectedProduct, setCardSelectedProduct] = useState(null);
-
-  const productDetails = {
-    FindMyPlayer: {
-      eyebrow: "SPORTS TECHNOLOGY",
-      about:
-        "A sports-focused digital platform concept designed to help cricket players, teams, captains, and organizers connect through a dedicated digital experience.",
-      features: [
-        {
-          title: "Player Discovery",
-          description:
-            "Explore ways for cricket players to showcase their profiles, skills, and playing experience.",
-        },
-        {
-          title: "Team Connections",
-          description:
-            "Support connections between cricket players, captains, and teams.",
-        },
-        {
-          title: "Organizer Support",
-          description:
-            "Explore digital tools to help cricket organizers coordinate talent and team requirements.",
-        },
-      ],
-    },
-
-    "Poojari Connect": {
-      eyebrow: "SERVICE PLATFORM",
-      about:
-        "A planned digital platform concept intended to help people discover and connect with priests and traditional religious services.",
-      features: [
-        {
-          title: "Service Discovery",
-          description:
-            "Explore ways for users to discover relevant priest and religious service options.",
-        },
-        {
-          title: "Service Connections",
-          description:
-            "Support connections between users and service providers.",
-        },
-        {
-          title: "Convenient Coordination",
-          description:
-            "Explore digital approaches to service enquiries and coordination.",
-        },
-      ],
-    },
-
-    "Healthcare Platform": {
-      eyebrow: "HEALTHCARE TECHNOLOGY",
-      about:
-        "A planned healthcare platform concept focused on improving digital connections between patients, healthcare professionals, and healthcare organizations.",
-      features: [
-        {
-          title: "Patient Connections",
-          description:
-            "Explore digital ways to connect patients with healthcare services.",
-        },
-        {
-          title: "Provider Discovery",
-          description:
-            "Support discovery of relevant healthcare professionals and organizations.",
-        },
-        {
-          title: "Healthcare Coordination",
-          description:
-            "Explore convenient ways to organize healthcare enquiries and service information.",
-        },
-      ],
-    },
-
-    "Construction Platform": {
-      eyebrow: "CONSTRUCTION TECHNOLOGY",
-      about:
-        "A planned digital platform concept designed around connections between builders, contractors, workers, and construction service providers.",
-      features: [
-        {
-          title: "Resource Discovery",
-          description:
-            "Explore ways to discover construction resources and relevant service providers.",
-        },
-        {
-          title: "Project Connections",
-          description:
-            "Support connections between builders, contractors, and other project participants.",
-        },
-        {
-          title: "Service Coordination",
-          description:
-            "Explore digital approaches to construction-related enquiries and coordination.",
-        },
-      ],
-    },
-  };
-
-  // Find the matching product using the name supplied by the header.
-
-  const productNameAliases = {
-    "Poojari Connect": ["Poojari Connect", "PujariHub"],
-    FindMyPlayer: ["FindMyPlayer", "Find My Player"],
-    "Healthcare Platform": ["Healthcare Platform"],
-    "Construction Platform": ["Construction Platform"],
-  };
-
-  const headerProduct = selectedProductName
-    ? products.find((product) =>
-      (
-        productNameAliases[selectedProductName] || [
-          selectedProductName,
-        ]
-      ).includes(product.name)
-    )
-    : null;
-
-
-  // Header selection takes priority; card clicks work as before.
-  const selectedProduct = headerProduct || cardSelectedProduct;
-
-  const activeDetails = selectedProduct
-    ? productDetails[selectedProduct.name] || {
-      eyebrow: selectedProduct.category,
-      about: selectedProduct.description,
-      features: [
-        {
-          title: "Product Overview",
-          description:
-            "Learn about the purpose and intended scope of this product initiative.",
-        },
-        {
-          title: "Potential Capabilities",
-          description:
-            "Explore possible capabilities according to the product's intended requirements.",
-        },
-        {
-          title: "Development & Planning",
-          description:
-            "Contact LOOPX Technologies to discuss scope, availability, and development plans.",
-        },
-      ],
-    }
-    : null;
-
-  function closeProductDetails() {
-    setCardSelectedProduct(null);
-    setSelectedProductName(null);
-  }
-
+function Products() {
   return (
     <section className="section products-section" id="products">
       <div className="container">
@@ -1405,16 +1368,12 @@ function Products({
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
 
-                <button
-                  type="button"
+                <Link
+                  to={`/products/${product.slug}`}
                   className="product-link"
-                  onClick={() => {
-                    setCardSelectedProduct(product);
-                    setSelectedProductName(null);
-                  }}
                 >
                   View Details <span>↗</span>
-                </button>
+                </Link>
               </div>
             </article>
           ))}
@@ -1426,164 +1385,7 @@ function Products({
         </p>
       </div>
 
-      {selectedProduct && activeDetails && (
-        <div
-          className="service-modal-backdrop"
-          onClick={closeProductDetails}
-        >
-          <div
-            className="service-modal product-detail-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="product-detail-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="service-modal-close"
-              aria-label="Close product details"
-              onClick={closeProductDetails}
-            >
-              ×
-            </button>
-
-            <div className="product-detail-content">
-              <span className="product-detail-eyebrow">
-                {activeDetails.eyebrow}
-              </span>
-
-              <h2 id="product-detail-title">
-                {selectedProduct.name}
-              </h2>
-
-              <span className="product-detail-status">
-                <span className="product-detail-status-dot" />
-                {selectedProduct.status}
-              </span>
-
-              <p className="product-detail-description">
-                {selectedProduct.description}
-              </p>
-
-              <div className="product-detail-divider" />
-
-              <h3>About this initiative</h3>
-              <p className="product-detail-about">
-                {activeDetails.about}
-              </p>
-
-              <h3>Key focus areas</h3>
-
-              <div className="product-detail-features">
-                {activeDetails.features.map((feature, index) => (
-                  <div
-                    className="product-detail-feature"
-                    key={feature.title}
-                  >
-                    <span>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <div>
-                      <strong>{feature.title}</strong>
-                      <p>{feature.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <p className="product-detail-note">
-                This is a product initiative and does not confirm that
-                the platform is currently available. Features,
-                availability, and launch plans are subject to confirmation.
-              </p>
-
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() =>
-                  handleContact(
-                    `Hello LOOPX Technologies! I would like to know more about ${selectedProduct.name}.`,
-                    `${selectedProduct.name} Enquiry`
-                  )
-                }
-              >
-                Discuss this product <span>↗</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
-  );
-}
-
-function ServiceVisual({ type }) {
-  return (
-    <div className={`service-visual ${type}`} aria-hidden="true">
-      {type === "mobile-visual" ? (
-        <div className="visual-phone">
-          <div className="phone-speaker" />
-          <div className="phone-screen">
-            <span className="screen-orb" />
-            <span className="screen-line line-one" />
-            <span className="screen-line line-two" />
-            <span className="screen-button" />
-          </div>
-        </div>
-      ) : type === "web-visual" ? (
-        <div className="visual-browser">
-          <div className="browser-bar">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="browser-content">
-            <span className="browser-sidebar" />
-            <div className="browser-main">
-              <span />
-              <span />
-              <span />
-              <div className="browser-chart">
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : type === "code-visual" ? (
-        <div className="visual-code">
-          <span className="code-bracket">{"</>"}</span>
-          <span className="code-line code-line-one" />
-          <span className="code-line code-line-two" />
-          <span className="code-line code-line-three" />
-        </div>
-      ) : type === "product-visual" ? (
-        <div className="visual-cubes">
-          <span className="cube cube-one" />
-          <span className="cube cube-two" />
-          <span className="cube cube-three" />
-        </div>
-      ) : type === "design-visual" ? (
-        <div className="visual-design">
-          <span className="design-panel panel-one" />
-          <span className="design-panel panel-two" />
-          <span className="design-color color-one" />
-          <span className="design-color color-two" />
-          <span className="design-color color-three" />
-        </div>
-      ) : (
-        <div className="visual-network">
-          <span className="network-center" />
-          <span className="network-node node-one" />
-          <span className="network-node node-two" />
-          <span className="network-node node-three" />
-          <span className="network-node node-four" />
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -1610,6 +1412,11 @@ function Services({
   setSelectedService,
   onRequestQuote,
 }) {
+  const serviceDialogRef = useDialogAccessibility(
+    Boolean(selectedService),
+    () => setSelectedService(null)
+  );
+
   function requestQuote(service) {
     setSelectedService(null);
 
@@ -1717,6 +1524,7 @@ function Services({
         >
           <section
             className="service-modal"
+            ref={serviceDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="service-modal-title"
@@ -1923,6 +1731,10 @@ function Internships() {
   const [resume, setResume] = useState(null);
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const applicationDialogRef = useDialogAccessibility(
+    applicationOpen,
+    closeApplication
+  );
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -1943,20 +1755,12 @@ function Internships() {
   useEffect(() => {
     if (!applicationOpen) return;
 
-    function handleEscape(event) {
-      if (event.key === "Escape" && !submitting) {
-        setApplicationOpen(false);
-      }
-    }
-
-    document.addEventListener("keydown", handleEscape);
     document.body.style.overflow = "hidden";
 
     return () => {
-      document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";
     };
-  }, [applicationOpen, submitting]);
+  }, [applicationOpen]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -1966,18 +1770,9 @@ function Internships() {
       return;
     }
 
-    const allowedTypes = [
-      "application/pdf",
-      "application/msword",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    ];
-
     const validExtension = /\.(pdf|doc|docx)$/i.test(resume.name);
 
-    if (
-      !allowedTypes.includes(resume.type) &&
-      !validExtension
-    ) {
+    if (!validExtension) {
       setStatus("Please upload a PDF, DOC, or DOCX resume.");
       return;
     }
@@ -1998,12 +1793,8 @@ function Internships() {
     setSubmitting(true);
     setStatus("");
     try {
-      const apiBase =
-        import.meta.env.VITE_API_BASE_URL ||
-        "https://loopxwebsite.onrender.com";
-
       const response = await fetch(
-        `${apiBase.replace(/\/+$/, "")}/api/internship-applications/`,
+        apiUrl("/api/internship-applications/"),
         {
           method: "POST",
           body: data,
@@ -2117,6 +1908,7 @@ function Internships() {
         >
           <section
             className="internship-modal"
+            ref={applicationDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="internship-modal-title"
@@ -2376,8 +2168,11 @@ function Internships() {
 }
 
 
-function Careers() {
-  const [selectedCareer, setSelectedCareer] = useState(null);
+function Careers({ selectedCareer, setSelectedCareer }) {
+  const careerDialogRef = useDialogAccessibility(
+    Boolean(selectedCareer),
+    () => setSelectedCareer(null)
+  );
 
   const careerDetails = {
     "Software Development": {
@@ -2596,6 +2391,7 @@ function Careers() {
         >
           <div
             className="service-modal"
+            ref={careerDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="career-detail-title"
@@ -2728,7 +2524,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        "https://loopxwebsite.onrender.com/api/contact/",
+        apiUrl("/api/contact/"),
         {
           method: "POST",
           headers: {
@@ -3089,7 +2885,7 @@ function Footer() {
 
       <div className="container footer-bottom">
         <span>
-          © {new Date().getFullYear()} LOOP X Technologies
+          © {currentYear} LOOP X Technologies
           Innovation Private Limited. All rights reserved.
         </span>
 
@@ -3103,13 +2899,176 @@ function Footer() {
 
 
 /* MAIN APP: the only default export */
+function ProductPage() {
+  const { slug } = useParams();
+  const product = products.find((item) => item.slug === slug);
+  const details = product ? productDetails[product.name] : null;
+
+  useEffect(() => {
+    if (!product) {
+      return undefined;
+    }
+
+    const canonicalUrl =
+      `https://www.loopxtechnologies.com/products/${product.slug}`;
+    const metadata = [
+      ['meta[name="description"]', "content", product.description],
+      ['meta[property="og:url"]', "content", canonicalUrl],
+      ['meta[property="og:title"]', "content", `${product.name} | LOOPX Technologies`],
+      ['meta[property="og:description"]', "content", product.description],
+      ['meta[name="twitter:title"]', "content", `${product.name} | LOOPX Technologies`],
+      ['meta[name="twitter:description"]', "content", product.description],
+      ['link[rel="canonical"]', "href", canonicalUrl],
+    ].map(([selector, attribute, value]) => {
+      const element = document.querySelector(selector);
+      const originalValue = element?.getAttribute(attribute);
+      element?.setAttribute(attribute, value);
+
+      return { element, attribute, originalValue };
+    });
+    const originalTitle = document.title;
+    document.title = `${product.name} | LOOPX Technologies`;
+
+    return () => {
+      document.title = originalTitle;
+      metadata.forEach(({ element, attribute, originalValue }) => {
+        if (element && originalValue !== null) {
+          element.setAttribute(attribute, originalValue);
+        }
+      });
+    };
+  }, [product]);
+
+  return (
+    <>
+      <Header />
+
+      <main className="product-page">
+        {product && details ? (
+          <div className="product-page-inner container">
+            <Link className="product-back-link" to="/#products">
+              <span aria-hidden="true">←</span> Back to Products
+            </Link>
+
+            <section className={`product-page-hero product-page-${product.tone}`}>
+              <span className="product-page-category">{details.eyebrow}</span>
+              <h1>{product.name}</h1>
+              <span className="product-page-status">
+                <span aria-hidden="true" />
+                {product.status}
+              </span>
+              <div className="product-page-overview">
+                <span className="product-page-label">Overview</span>
+                <p>{product.description}</p>
+              </div>
+            </section>
+
+            <section className="product-page-about">
+              <span className="product-page-label">About this initiative</span>
+              <h2>Built around meaningful connections.</h2>
+              <p>{details.about}</p>
+            </section>
+
+            <section className="product-page-focus">
+              <div className="product-page-section-heading">
+                <span className="product-page-label">Product details</span>
+                <h2>Key focus areas &amp; features</h2>
+              </div>
+
+              <div className="product-page-features">
+                {details.features.map((feature, index) => (
+                  <article className="product-page-feature" key={feature.title}>
+                    <span className="product-page-feature-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <aside className="product-page-cta">
+              <div>
+                <span className="product-page-label">Have a question?</span>
+                <h2>Discuss this product with our team.</h2>
+              </div>
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={() =>
+                  handleContact(
+                    `Hello LOOPX Technologies! I would like to know more about ${product.name}.`,
+                    `${product.name} Enquiry`
+                  )
+                }
+              >
+                Discuss This Product <span>↗</span>
+              </button>
+            </aside>
+          </div>
+        ) : (
+          <div className="product-page-not-found container">
+            <span className="product-page-label">Product not found</span>
+            <h1>We couldn&apos;t find that product.</h1>
+            <Link className="product-back-link" to="/#products">
+              <span aria-hidden="true">←</span> Back to Products
+            </Link>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+
 function HomePage() {
   const [selectedService, setSelectedService] = useState(null);
   const [quoteService, setQuoteService] = useState(null);
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedCareer, setSelectedCareer] = useState(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) {
+      return;
+    }
+
+    const sectionId = location.hash.slice(1);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const section = document.getElementById(sectionId);
+        const header = document.querySelector(".site-header");
+
+        if (!section) {
+          return;
+        }
+
+        const headerHeight = header
+          ? header.getBoundingClientRect().height
+          : 0;
+        const sectionTop =
+          section.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+        window.scrollTo({
+          top: Math.max(0, sectionTop),
+          behavior: "smooth",
+        });
+      });
+    });
+  }, [location.pathname, location.hash]);
 
   function openService(service) {
     setSelectedService(service);
+  }
+
+  function openCareer(careerName) {
+    if (!careerAreas.includes(careerName)) {
+      console.warn(`Could not find a career area matching: ${careerName}`);
+      return;
+    }
+
+    setSelectedCareer(careerName);
   }
 
   function openQuote(service) {
@@ -3126,50 +3085,18 @@ function HomePage() {
     setQuoteService(null);
   }
 
-  function openProduct(productName) {
-    setSelectedProduct(productName);
-
-    // Scroll to the Products section after the click.
-    requestAnimationFrame(() => {
-      const section = document.getElementById("products");
-      const header = document.querySelector(".site-header");
-
-      if (!section) {
-        console.warn('Products section with id="products" was not found.');
-        return;
-      }
-
-      const headerHeight = header
-        ? header.getBoundingClientRect().height
-        : 0;
-
-      const sectionTop =
-        section.getBoundingClientRect().top +
-        window.scrollY -
-        headerHeight;
-
-      window.scrollTo({
-        top: Math.max(0, sectionTop),
-        behavior: "smooth",
-      });
-    });
-  }
-
   return (
     <>
       <Header
         onOpenService={openService}
-        onOpenProduct={openProduct}
+        onOpenCareer={openCareer}
       />
 
       <main>
         <Hero />
         <About />
 
-        <Products
-          selectedProductName={selectedProduct}
-          setSelectedProductName={setSelectedProduct}
-        />
+        <Products />
 
         <Services
           selectedService={selectedService}
@@ -3179,7 +3106,10 @@ function HomePage() {
 
         <WhyLoopX />
         <Internships />
-        <Careers />
+        <Careers
+          selectedCareer={selectedCareer}
+          setSelectedCareer={setSelectedCareer}
+        />
         <Contact />
       </main>
 
@@ -3202,6 +3132,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/products/:slug" element={<ProductPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </BrowserRouter>
