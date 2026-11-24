@@ -1,5 +1,10 @@
 
-import React, { useState, useEffect } from "react";
+import React, {
+  useState,
+  useEffect,
+  lazy,
+  Suspense,
+} from "react";
 import {
   BrowserRouter,
   Routes,
@@ -10,10 +15,10 @@ import {
   useParams,
 } from "react-router-dom";
 import "./App.css";
-import QuoteWizard from "./QuoteWizard";
-import LoopXAI from "./LoopXAI";
 import { apiUrl } from "./api";
 import { useDialogAccessibility } from "./useDialogAccessibility";
+
+const LoopXAI = lazy(() => import("./LoopXAI"));
 
 
 import {
@@ -35,7 +40,6 @@ import {
   CheckCircle2,
   Sparkles,
   X,
-  Calculator,
 } from "lucide-react";
 
 const currentYear = new Date().getFullYear();
@@ -68,47 +72,10 @@ const handleContact = (
 const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-
-  {
-    label: "Products",
-    href: "#products",
-    dropdown: [
-      { label: "FindMyPlayer", href: "/products/findmyplayer" },
-      { label: "Poojari Connect", href: "/products/poojari-connect" },
-      { label: "Healthcare Platform", href: "/products/healthcare-platform" },
-      { label: "Construction Platform", href: "/products/construction-platform" },
-    ],
-  },
-
-  {
-    label: "Services",
-    href: "#services",
-    dropdown: [
-      { label: "Software Development", href: "/software-development" },
-      { label: "Web Development", href: "/web-development" },
-      { label: "Mobile App Development", href: "/mobile-app-development" },
-      { label: "IT Consulting & QA", href: "/it-consulting-qa" },
-      { label: "Recruitment & Staffing", href: "/recruitment-staffing" },
-      { label: "Payroll Services", href: "/payroll-services" },
-      { label: "Workforce Consulting", href: "/workforce-consulting" },
-    ],
-  },
-
+  { label: "Products", href: "#products" },
+  { label: "Services", href: "/services" },
   { label: "Internships", href: "#internships" },
-
-  {
-    label: "Careers",
-    href: "#careers",
-    dropdown: [
-      { label: "Software Development", href: "#careers" },
-      { label: "Web & Mobile Development", href: "#careers" },
-      { label: "QA & Automation Testing", href: "#careers" },
-      { label: "Recruitment & HR", href: "#careers" },
-      { label: "Business Development", href: "#careers" },
-      { label: "Sales & Operations", href: "#careers" },
-    ],
-  },
-
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -440,16 +407,6 @@ const services = [
   },
 ];
 
-const serviceMenuTitleMap = {
-  "Software Development": "Software Development",
-  "Web Development": "Custom Web Application Development",
-  "Mobile App Development": "Cross-Platform Mobile App Development",
-  "IT Consulting & QA": "IT Consulting & Digital Transformation",
-  "Recruitment & Staffing": "Recruitment & Talent Acquisition",
-  "Payroll Services": "Payroll & Workforce Consulting",
-  "Workforce Consulting": "Payroll & Workforce Consulting",
-};
-
 const products = [
   {
     number: "01",
@@ -638,7 +595,12 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 }
 
 
+
+
+
 function Brand({ footer = false }) {
+  const suffix = footer ? "footer" : "header";
+
   return (
     <Link
       className={`brand ${footer ? "brand-footer" : ""}`}
@@ -646,8 +608,71 @@ function Brand({ footer = false }) {
       aria-label="Loop X Technologies Innovation Private Limited home"
     >
       <span className="brand-mark" aria-hidden="true">
-        <span className="brand-mark-l">L</span>
-        <span className="brand-mark-x">X</span>
+
+        <svg
+          className="brand-symbol"
+          viewBox="0 0 180 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="LOOPX logo"
+        >
+          <defs>
+            <linearGradient id="lxBlue" x1="35" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#1675C9" />
+              <stop offset="0.5" stopColor="#073B78" />
+              <stop offset="1" stopColor="#061D40" />
+            </linearGradient>
+
+            <linearGradient id="lxOrange" x1="85" y1="20" x2="150" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#FFB000" />
+              <stop offset="0.55" stopColor="#FF8500" />
+              <stop offset="1" stopColor="#E96500" />
+            </linearGradient>
+
+            <linearGradient id="lxArcBlue" x1="30" y1="5" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#0C4B91" />
+              <stop offset="1" stopColor="#061D40" />
+            </linearGradient>
+          </defs>
+
+          {/* Upper blue arc */}
+          <path
+            d="M37 91 C8 57 25 10 75 5 C111 1 139 17 155 39 C132 18 107 12 81 17 C43 24 25 57 37 91Z"
+            fill="url(#lxArcBlue)"
+          />
+
+          {/* Lower orange arc */}
+          <path
+            d="M39 91 C70 121 119 119 150 88 C130 111 99 117 73 110 C58 106 47 100 39 91Z"
+            fill="url(#lxOrange)"
+          />
+
+          {/* Blue L */}
+          <path
+            d="M61 31 L75 26 L62 80 L103 80 L91 92 L47 92 Z"
+            fill="url(#lxBlue)"
+          />
+
+          {/* Dark blue upper-left arm of X */}
+          <path
+            d="M91 35 L111 35 L126 55 L113 68 Z"
+            fill="url(#lxBlue)"
+          />
+
+          {/* Orange X diagonal */}
+          <path
+            d="M147 28 L166 22 L111 78 L91 92 L105 72 Z"
+            fill="url(#lxOrange)"
+          />
+
+          {/* Orange lower-right arm of X */}
+          <path
+            d="M113 67 L128 53 L151 92 L128 92 Z"
+            fill="url(#lxOrange)"
+          />
+        </svg>
+
       </span>
 
       <span className="brand-copy">
@@ -655,10 +680,12 @@ function Brand({ footer = false }) {
           LOOP<span>X</span>
         </span>
 
-        <span className="brand-subtitle">Technologies</span>
+        <span className="brand-subtitle">
+          TECHNOLOGIES
+        </span>
 
         <span className="brand-company">
-          Innovation Private Limited
+          INNOVATION PRIVATE LIMITED
         </span>
       </span>
     </Link>
@@ -666,7 +693,17 @@ function Brand({ footer = false }) {
 }
 
 
-function Header({ onOpenService, onOpenCareer }) {
+
+function toAnchorSlug(value) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+
+function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const location = useLocation();
@@ -717,71 +754,36 @@ function Header({ onOpenService, onOpenCareer }) {
     });
   }
 
-  function openServiceFromMenu(subItem) {
-    const serviceTitle = serviceMenuTitleMap[subItem.label];
-
-    const selectedService = services.find(
-      (serviceItem) => serviceItem.title === serviceTitle
-    );
-
+  function navigateToRoute(event, href) {
+    event.preventDefault();
     closeMenu();
-
-    if (selectedService && typeof onOpenService === "function") {
-      onOpenService?.(selectedService);
-    } else if (selectedService) {
-      navigate("/#services");
-    } else {
-      console.warn(`Could not find a service matching: ${subItem.label}`);
-    }
+    navigate(href);
   }
 
-  function openProductFromMenu(subItem) {
-    closeMenu();
+  function closeDropdownOnEscape(event) {
+    if (event.key !== "Escape") return;
 
-    const product = products.find((item) => item.name === subItem.label);
-
-    if (product) {
-      navigate(`/products/${product.slug}`);
-    } else {
-      console.warn(`Could not open product: ${subItem.label}`);
-    }
+    event.preventDefault();
+    setOpenDropdown(null);
+    event.currentTarget
+      .querySelector(".nav-dropdown-toggle")
+      ?.focus();
   }
 
-  function openCareerFromMenu(subItem) {
-    closeMenu();
-
-    if (typeof onOpenCareer === "function") {
-      onOpenCareer(subItem.label);
-    } else {
-      navigate("/#careers");
-    }
-  }
-
-  function handleDropdownItemClick(event, item, subItem) {
-    if (item.label === "Services") {
-      event.preventDefault();
-      openServiceFromMenu(subItem);
-      return;
-    }
-
-    if (item.label === "Products") {
-      event.preventDefault();
-      openProductFromMenu(subItem);
-      return;
-    }
-
-    if (item.label === "Careers") {
-      event.preventDefault();
-      openCareerFromMenu(subItem);
-      return;
-    }
-
-    if (subItem.href?.startsWith("#")) {
-      navigateToSection(event, subItem.href);
-    } else {
-      closeMenu();
-    }
-  }
+  const dropdownItems = {
+    Products: products.map((product) => ({
+      label: product.name,
+      href: `/products/${product.slug}`,
+    })),
+    Services: services.map((service) => ({
+      label: service.title,
+      href: `/services#service-${toAnchorSlug(service.title)}`,
+    })),
+    Careers: careerAreas.map((area) => ({
+      label: area,
+      href: `/careers#career-area-${toAnchorSlug(area)}`,
+    })),
+  };
 
   return (
     <header className="site-header">
@@ -796,7 +798,6 @@ function Header({ onOpenService, onOpenCareer }) {
           aria-controls="main-navigation"
           onClick={() => {
             setMenuOpen((open) => !open);
-            setOpenDropdown(null);
           }}
         >
           <span />
@@ -810,81 +811,69 @@ function Header({ onOpenService, onOpenCareer }) {
           aria-label="Main navigation"
         >
           {navigation.map((item) => {
-            const dropdownIsOpen = openDropdown === item.label;
+            const submenu = dropdownItems[item.label];
+            const isOpen = openDropdown === item.label;
+            const dropdownId = `nav-dropdown-${toAnchorSlug(item.label)}`;
 
             return (
               <div
                 key={item.label}
-                className={`nav-item ${item.dropdown ? "has-dropdown" : ""
-                  } ${item.dropdown && dropdownIsOpen
-                    ? "dropdown-open"
-                    : ""
+                className={`nav-item ${submenu ? "has-dropdown" : ""} ${isOpen ? "dropdown-open" : ""
                   }`}
                 onMouseEnter={() => {
-                  if (item.dropdown && window.innerWidth > 768) {
-                    setOpenDropdown(item.label);
-                  }
+                  if (submenu) setOpenDropdown(item.label);
                 }}
                 onMouseLeave={() => {
-                  if (item.dropdown && window.innerWidth > 768) {
-                    setOpenDropdown(null);
-                  }
+                  if (submenu) setOpenDropdown(null);
                 }}
+                onKeyDown={closeDropdownOnEscape}
               >
                 <a
                   className="nav-link"
                   href={item.href}
-                  aria-haspopup={item.dropdown ? "true" : undefined}
-                  aria-expanded={
-                    item.dropdown ? dropdownIsOpen : undefined
-                  }
                   onClick={(event) => {
-                    if (item.dropdown) {
-                      if (window.innerWidth <= 768) {
-                        event.preventDefault();
-
-                        setOpenDropdown((current) =>
-                          current === item.label ? null : item.label
-                        );
-                        return;
-                      }
-
-                      if (item.href?.startsWith("#")) {
-                        navigateToSection(event, item.href);
-                      }
-
-                      return;
-                    }
-
                     if (item.href?.startsWith("#")) {
                       navigateToSection(event, item.href);
+                    } else {
+                      navigateToRoute(event, item.href);
                     }
                   }}
                 >
                   {item.label}
-
-                  {item.dropdown && (
-                    <span className="dropdown-arrow" aria-hidden="true">
-                      ⌄
-                    </span>
-                  )}
                 </a>
-
-                {item.dropdown && (
-                  <div className="nav-dropdown-menu">
-                    {item.dropdown.map((subItem) => (
-                      <a
-                        key={subItem.label}
-                        href={subItem.href}
-                        onClick={(event) =>
-                          handleDropdownItemClick(event, item, subItem)
-                        }
-                      >
-                        {subItem.label}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
+                {submenu && (
+                  <>
+                    <button
+                      className="nav-dropdown-toggle"
+                      type="button"
+                      aria-label={`Toggle ${item.label} menu`}
+                      aria-expanded={isOpen}
+                      aria-controls={dropdownId}
+                      onClick={() =>
+                        setOpenDropdown(isOpen ? null : item.label)
+                      }
+                    >
+                      <span className="dropdown-arrow" aria-hidden="true">
+                        ▾
+                      </span>
+                    </button>
+                    <div
+                      className="nav-dropdown-menu"
+                      id={dropdownId}
+                      aria-hidden={!isOpen}
+                    >
+                      {submenu.map((submenuItem) => (
+                        <Link
+                          key={submenuItem.href}
+                          to={submenuItem.href}
+                          onClick={closeMenu}
+                        >
+                          {submenuItem.label}
+                          <span aria-hidden="true">↗</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </>
                 )}
               </div>
             );
@@ -912,99 +901,61 @@ function Header({ onOpenService, onOpenCareer }) {
 function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-glow hero-glow-one" aria-hidden="true" />
-      <div className="hero-glow hero-glow-two" aria-hidden="true" />
+      <div className="hero-content-wrap">
+        <div className="container hero-layout">
 
-      <div className="container hero-layout">
-        <div className="hero-content">
-          <div className="hero-badge">
-            <span className="live-dot" />
-            LOOPX TECHNOLOGIES INNOVATION PVT LTD
-          </div>
+          {/* LEFT — HERO CONTENT */}
+          <div className="hero-content">
 
-          <h1>
-            Building
-            <br />
-            tomorrow<span className="hero-period">.</span>
-            <br />
-            <span className="gradient-text">Delivering</span>
-            <br />
-            excellence today<span className="hero-period">.</span>
-          </h1>
-
-          <p className="hero-description">
-            We turn ideas into digital solutions, connect businesses with
-            skilled talent, and help the next generation gain practical
-            technology experience.
-          </p>
-
-          <div className="hero-actions">
-            <a className="button button-primary" href="#services">
-              Explore our services <span>↗</span>
-            </a>
-            <a className="button button-outline" href="#contact" onClick={(event) => { event.preventDefault(); handleContact(); }}>
-              Contact us <span>→</span>
-            </a>
-          </div>
-
-          <a className="hero-internship-link" href="#internships">
-            <span className="internship-icon">✳</span>
-            Explore internship opportunities
-            <span className="link-arrow">↗</span>
-          </a>
-        </div>
-
-        <div className="hero-visual" aria-label="Animated LoopX innovation globe">
-          <div className="globe-scene">
-            <div className="globe-halo" />
-            <div className="globe-orbit globe-orbit-one" />
-            <div className="globe-orbit globe-orbit-two" />
-            <div className="globe-orbit globe-orbit-three" />
-
-            <div className="globe-core">
-              <div className="globe-latitudes" />
-              <div className="globe-longitudes" />
-              <div className="globe-shine" />
-              <div className="globe-logo">
-                <span className="globe-logo-l">L</span>
-                <span className="globe-logo-x">X</span>
-              </div>
-              <span className="globe-caption">LOOPX INNOVATION</span>
+            <div className="hero-badge">
+              <span className="live-dot" />
+              LOOPX TECHNOLOGIES INNOVATION PVT LTD
             </div>
 
-            <span className="globe-particle particle-one" />
-            <span className="globe-particle particle-two" />
-            <span className="globe-particle particle-three" />
-            <span className="globe-particle particle-four" />
-            <span className="globe-particle particle-five" />
-            <span className="globe-spark globe-spark-one">✦</span>
-            <span className="globe-spark globe-spark-two">✧</span>
-          </div>
+            <h1>
+              Building
+              <br />
+              tomorrow<span className="hero-period">.</span>
+              <br />
+              <span className="gradient-text">Delivering</span>
+              <br />
+              excellence today<span className="hero-period">.</span>
+            </h1>
 
-          <div className="float-card float-card-top">
-            <span className="float-icon blue-icon">&lt;/&gt;</span>
-            <span>
-              <strong>Technology</strong>
-              <small>Build what&apos;s next</small>
-            </span>
-            <span className="float-check">↗</span>
-          </div>
+            <p className="hero-description">
+              We turn ideas into digital solutions, connect
+              businesses with skilled talent, and help the next
+              generation gain practical technology experience.
+            </p>
 
-          <div className="float-card float-card-bottom">
-            <span className="float-icon teal-icon">◎</span>
-            <span>
-              <strong>Talent solutions</strong>
-              <small>Connect people &amp; ideas</small>
-            </span>
-            <span className="float-check">↗</span>
-          </div>
+            <div className="hero-actions">
+              <Link className="button button-primary" to="/services">
+                Explore our services <span>↗</span>
+              </Link>
 
-          <div className="visual-label label-one">IDEAS INTO REALITY</div>
-          <div className="visual-label label-two">BUILT FOR GROWTH</div>
+              <a
+                className="button button-outline"
+                href="#contact"
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleContact();
+                }}
+              >
+                Contact us <span>→</span>
+              </a>
+            </div>
+
+            <a className="hero-internship-link" href="#internships">
+              <span className="internship-icon">✳</span>
+              Explore internship opportunities
+              <span className="link-arrow">↗</span>
+            </a>
+
+          </div>
         </div>
       </div>
 
+      {/* BOTTOM — COMPANY CAPABILITIES */}
       <div className="container hero-bottom">
         <span>DIGITAL INNOVATION &amp; TECHNOLOGY</span>
         <span className="bottom-line" />
@@ -1016,111 +967,46 @@ function Hero() {
   );
 }
 
-/* ABOUT: interactive 3D version */
+
+/* ABOUT — LOOPX EXECUTIVE LUXURY */
+
 function About() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [activeCard, setActiveCard] = useState("mission");
-
-  function handleMouseMove(event) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-
-    setTilt({ x: (0.5 - y) * 14, y: (x - 0.5) * 14 });
-  }
-
-  const resetTilt = () => setTilt({ x: 0, y: 0 });
-
-  function handleTouchMove(event) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const touch = event.touches[0];
-    if (!touch) return;
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (touch.clientX - rect.left) / rect.width;
-    const y = (touch.clientY - rect.top) / rect.height;
-
-    setTilt({ x: (0.5 - y) * 8, y: (x - 0.5) * 8 });
-  }
 
   return (
     <section className="about-section" id="about">
-      <div className="about-background-glow" />
+      <div className="about-background-glow" aria-hidden="true" />
 
       <div className="about-container">
-        <div className="about-heading">
-          <span className="about-eyebrow">
-            <span className="about-eyebrow-line" />
-            GET TO KNOW US
-          </span>
 
-          <h2>
-            Technology with
-            <br />
-            <span>purpose.</span> Innovation with impact.
-          </h2>
+        {/* EXECUTIVE INTRODUCTION */}
 
-          <p>
-            We combine technology, creativity, and practical thinking to build
-            meaningful digital solutions and opportunities for businesses and
-            emerging talent.
-          </p>
-        </div>
+        <div className="about-executive-header">
 
-        <div className="about-main-grid">
-          <div
-            className="about-visual"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={resetTilt}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={resetTilt}
-          >
-            <div className="about-visual-grid" />
-
-            <div
-              className="about-3d-scene"
-              style={{
-                transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-              }}
-            >
-              <div className="about-ring about-ring-one" />
-              <div className="about-ring about-ring-two" />
-              <div className="about-ring about-ring-three" />
-
-              <div className="about-orbit-dot about-dot-blue" />
-              <div className="about-orbit-dot about-dot-gold" />
-
-              <div className="about-lx-core">
-                <span className="about-lx-symbol">
-                  L<span>X</span>
-                </span>
-                <span className="about-lx-caption">INNOVATION</span>
-              </div>
-
-              <div className="about-float-chip chip-top">
-                <span>✦</span> IDEAS
-              </div>
-
-              <div className="about-float-chip chip-right">
-                <span>↗</span> GROWTH
-              </div>
-
-              <div className="about-float-chip chip-bottom">
-                <span>◈</span> TECHNOLOGY
-              </div>
+          <div className="about-heading">
+            <div className="about-eyebrow">
+              <span className="about-eyebrow-line" />
+              THE STORY BEHIND LOOPX
+              <span className="about-eyebrow-line" />
             </div>
 
-            <div className="about-visual-caption">
-              <span className="about-caption-dot" />
-              Turning possibilities into progress
-            </div>
+            <h2>
+              Innovation begins
+              <br />
+              with <span>purpose.</span>
+            </h2>
+
+            <p>
+              We bring technology, people, and ideas together to create
+              meaningful digital experiences and opportunities for growth.
+            </p>
           </div>
 
           <div className="about-story">
-            <span className="about-story-label">WHO WE ARE</span>
+            <span className="about-story-label">
+              <span className="about-story-number">01</span>
+              WHO WE ARE
+            </span>
 
             <h3>
               More than technology.
@@ -1140,40 +1026,75 @@ function About() {
               ideas into real-world outcomes.
             </p>
 
-            <div className="about-feature-list">
-              <div className="about-feature">
-                <span className="about-feature-check">✓</span>
-                <div>
-                  <strong>Technology-first thinking</strong>
-                  <small>Solutions designed around real needs</small>
-                </div>
-              </div>
+            <Link to="/services" className="about-explore-link">
+              Discover what we do
+              <span>↗</span>
+            </Link>
+          </div>
 
-              <div className="about-feature">
-                <span className="about-feature-check">✓</span>
-                <div>
-                  <strong>People-focused approach</strong>
-                  <small>Opportunities for learning and growth</small>
-                </div>
-              </div>
+        </div>
 
-              <div className="about-feature">
-                <span className="about-feature-check">✓</span>
-                <div>
-                  <strong>Built for long-term value</strong>
-                  <small>Practical solutions with purpose</small>
-                </div>
+        {/* COMPANY STRENGTHS */}
+
+        <div className="about-strengths">
+
+          <div className="about-strengths-heading">
+            <span>OUR APPROACH</span>
+            <span>THREE CORE PRINCIPLES</span>
+          </div>
+
+          <div className="about-feature-list">
+
+            <div className="about-feature">
+              <span className="about-feature-number">01</span>
+              <div>
+                <strong>Technology-first thinking</strong>
+                <small>Solutions designed around real needs.</small>
               </div>
             </div>
 
-            <a href="#services" className="about-explore-link">
-              Discover what we do <span>↗</span>
-            </a>
+            <div className="about-feature">
+              <span className="about-feature-number">02</span>
+              <div>
+                <strong>People-focused approach</strong>
+                <small>Opportunities for learning and growth.</small>
+              </div>
+            </div>
+
+            <div className="about-feature">
+              <span className="about-feature-number">03</span>
+              <div>
+                <strong>Built for long-term value</strong>
+                <small>Practical solutions with purpose.</small>
+              </div>
+            </div>
+
           </div>
         </div>
 
-        {/* UPDATED MISSION AND VISION */}
+        {/* KNOW MORE — MISSION AND VISION */}
+
+        <div className="about-know-more-heading">
+          <div>
+            <span className="about-know-more-eyebrow">
+              KNOW MORE · WHAT DRIVES US
+            </span>
+
+            <h3>
+              Our purpose.
+              <span> Our direction.</span>
+            </h3>
+          </div>
+
+          <span className="about-know-more-note">
+            THE PRINCIPLES BEHIND OUR WORK
+          </span>
+        </div>
+
         <div className="about-purpose">
+
+          {/* MISSION */}
+
           <button
             type="button"
             className={`about-purpose-card ${activeCard === "mission" ? "is-active" : ""
@@ -1181,61 +1102,90 @@ function About() {
             onClick={() => setActiveCard("mission")}
             aria-pressed={activeCard === "mission"}
           >
-            <span className="about-purpose-number">01 / OUR MISSION</span>
 
-            <span className="about-purpose-icon">✦</span>
+            <div className="about-purpose-top">
+              <span className="about-purpose-number">01</span>
+              <span className="about-purpose-label">OUR MISSION</span>
+              <span className="about-purpose-symbol">✳</span>
+            </div>
 
-            <strong>Deliver technology that creates real value.</strong>
+            <strong>
+              Deliver technology that creates real value.
+            </strong>
 
             <span className="about-purpose-description">
-              Our mission is to deliver reliable, innovative, and cost-effective
-              technology solutions through software development, web and mobile
-              application development, IT staffing and recruitment, and
-              industry-oriented internship programs.
-              <br />
-              <br />
-              We are committed to helping businesses turn ideas into practical
-              digital products, connecting companies with the right
-              professionals, equipping students with hands-on industry
-              experience, and developing scalable technology platforms that
-              create value for customers, employees, and society.
+              Our mission is to deliver reliable, innovative, and
+              cost-effective technology solutions through software
+              development, web and mobile application development,
+              IT staffing and recruitment, and industry-oriented
+              internship programs.
+
+              <br /><br />
+
+              We are committed to helping businesses turn ideas into
+              practical digital products, connecting companies with
+              the right professionals, equipping students with hands-on
+              industry experience, and developing scalable technology
+              platforms that create value for customers, employees,
+              and society.
             </span>
 
             <span className="about-purpose-action">
-              {activeCard === "mission" ? "SELECTED" : "EXPLORE"} ↗
+              {activeCard === "mission"
+                ? "CURRENT FOCUS"
+                : "EXPLORE MISSION"}
+              <span>↗</span>
             </span>
+
           </button>
+
+          {/* VISION */}
 
           <button
             type="button"
-            className={`about-purpose-card ${activeCard === "vision" ? "is-active" : ""
+            className={`about-purpose-card vision-card ${activeCard === "vision" ? "is-active" : ""
               }`}
             onClick={() => setActiveCard("vision")}
             aria-pressed={activeCard === "vision"}
           >
-            <span className="about-purpose-number">02 / OUR VISION</span>
 
-            <span className="about-purpose-icon gold">◎</span>
+            <div className="about-purpose-top">
+              <span className="about-purpose-number">02</span>
+              <span className="about-purpose-label">OUR VISION</span>
+              <span className="about-purpose-symbol">◎</span>
+            </div>
 
-            <strong>Build a globally recognized technology ecosystem.</strong>
+            <strong>
+              Build a globally recognized technology ecosystem.
+            </strong>
 
             <span className="about-purpose-description">
-              To become a trusted and globally recognized technology innovation
-              company that empowers businesses through digital transformation,
-              connects organizations with skilled talent, and creates
-              opportunities for the next generation of technology professionals.
-              <br />
-              <br />
-              Our vision is to build a technology-driven ecosystem where
-              innovation, talent, and digital solutions work together to solve
-              real-world problems and create sustainable growth.
+              To become a trusted and globally recognized technology
+              innovation company that empowers businesses through
+              digital transformation, connects organizations with
+              skilled talent, and creates opportunities for the next
+              generation of technology professionals.
+
+              <br /><br />
+
+              Our vision is to build a technology-driven ecosystem
+              where innovation, talent, and digital solutions work
+              together to solve real-world problems and create
+              sustainable growth.
             </span>
 
             <span className="about-purpose-action">
-              {activeCard === "vision" ? "SELECTED" : "EXPLORE"} ↗
+              {activeCard === "vision"
+                ? "CURRENT FOCUS"
+                : "EXPLORE VISION"}
+              <span>↗</span>
             </span>
+
           </button>
+
         </div>
+
+        {/* CLOSING STATEMENT */}
 
         <div className="about-bottom-line">
           <span>THINK DIFFERENTLY.</span>
@@ -1244,98 +1194,93 @@ function About() {
           <span className="about-bottom-star">✳</span>
           <span>MOVE FORWARD.</span>
         </div>
+
       </div>
     </section>
   );
 }
+
+
+
 /* PRODUCT ARTWORK: four distinct animated scenes */
 
-function ProductArtwork({ tone, icon, name }) {
-  if (tone === "blue") {
-    return (
-      <div className="product-art product-art-blue">
-        <div className="fmp-scene">
-          <div className="fmp-orbit fmp-orbit-one"><span className="fmp-player">●</span></div>
-          <div className="fmp-orbit fmp-orbit-two"><span className="fmp-player">◆</span></div>
-          <div className="fmp-orbit fmp-orbit-three"><span className="fmp-player">●</span></div>
-          <div className="fmp-core"><span>球</span></div>
-          <span className="product-art-label">FIND · CONNECT · PLAY</span>
-        </div>
-      </div>
-    );
-  }
+/* PRODUCT ARTWORK — REAL PHOTOGRAPHY */
 
-  if (tone === "gold") {
-    return (
-      <div className="product-art product-art-gold">
-        <div className="pujari-scene">
-          <div className="pujari-orbit pujari-orbit-one"><span>✦</span></div>
-          <div className="pujari-orbit pujari-orbit-two"><span>✧</span></div>
-          <div className="pujari-orbit pujari-orbit-three"><span>✦</span></div>
-          <div className="pujari-sun">ॐ</div>
-          <span className="product-art-label">TRADITION · CONNECTION</span>
-        </div>
-      </div>
-    );
-  }
+function ProductArtwork({ tone, name }) {
+  const artwork = {
+    blue: {
+      image:
+        "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1400&q=90",
+      label: "CRICKET · CONNECT · PLAY",
+      alt: "Cricket batsman playing on a cricket ground",
+    },
 
-  if (tone === "teal") {
-    return (
-      <div className="product-art product-art-teal">
-        <div className="health-scene">
-          <div className="health-orbit health-orbit-one" />
-          <div className="health-orbit health-orbit-two" />
-          <div className="health-core">+</div>
-          <span className="health-node health-node-one">✚</span>
-          <span className="health-node health-node-two">♥</span>
-          <span className="health-node health-node-three">✚</span>
-          <span className="product-art-label">CARE · CONNECT · SUPPORT</span>
-        </div>
-      </div>
-    );
-  }
 
-  if (tone === "purple") {
-    return (
-      <div className="product-art product-art-purple">
-        <div className="build-scene">
-          <div className="build-scan" />
-          <div className="build-building">
-            <div className="build-roof" />
-            <div className="build-floor floor-one"><span /><span /><span /></div>
-            <div className="build-floor floor-two"><span /><span /><span /></div>
-            <div className="build-floor floor-three"><span /><span /><span /></div>
-          </div>
-          <div className="build-beam beam-one" />
-          <div className="build-beam beam-two" />
-          <span className="product-art-label">BUILD · CONNECT · GROW</span>
-        </div>
-      </div>
-    );
-  }
+    gold: {
+      image:
+        "https://c9admin.cottage9.com/uploads/2301/Spiritual-Significance.jpg",
+      label: "SRI VENKATESWARA · SEVA",
+      alt: "Lord Venkateswara Swamy with a priest performing Aarti",
+    },
+
+
+    teal: {
+      image:
+        "https://www.unicareglobalhospitals.com/assets/endocrinology-BJe0YCff.webp",
+      label: "HEALTHCARE & WELLNESS",
+      alt: "Doctor consulting with a patient",
+    },
+
+    purple: {
+      image:
+        "https://www.tescostructures.com/images/careers_hero_engineer.png",
+      label: "CONSTRUCTION & DESIGN",
+      alt: "Construction engineer reviewing building plans",
+    },
+  };
+
+  const selected = artwork[tone] || {
+    image: "",
+    label: name,
+    alt: name,
+  };
 
   return (
-    <div className="product-art">
-      <div className="product-art-ring ring-one" />
-      <div className="product-art-ring ring-two" />
-      <div className="product-art-symbol">{icon}</div>
-      <span className="art-star star-a">✦</span>
-      <span className="art-star star-b">✧</span>
-      <span className="product-art-label">{name}</span>
+    <div className={`product-art product-art-${tone} product-art-photo`}>
+      <img
+        src={selected.image}
+        alt={selected.alt}
+        loading="lazy"
+      />
+
+      <div className="product-photo-overlay">
+        <span>{selected.label}</span>
+        <strong>{name}</strong>
+      </div>
     </div>
   );
 }
 
 
 function Products() {
+  const contactEmail = "info@loopxtechnologies.com";
+
   return (
     <section className="section products-section" id="products">
       <div className="container">
-        <SectionHeading
-          eyebrow="OUR PRODUCT PORTFOLIO"
-          title="Ideas becoming digital experiences."
-          description="Explore LOOPX product initiatives designed around real-world needs. Planned platforms are identified transparently."
-        />
+
+        <div className="products-heading-wrap">
+          <SectionHeading
+            eyebrow="THE LOOPX ECOSYSTEM"
+            title="Ideas built into experiences."
+            description="Explore our growing portfolio of digital platforms, each designed to solve a real-world need through thoughtful technology."
+          />
+
+          <div className="products-heading-meta">
+            <span className="products-heading-line" />
+            <span>01 — 04 / OUR INITIATIVES</span>
+          </div>
+        </div>
 
         <div className="products-grid">
           {products.map((product) => (
@@ -1343,6 +1288,7 @@ function Products() {
               className={`product-card product-${product.tone}`}
               key={product.name}
             >
+
               <div className="product-card-top">
                 <span className="product-number">
                   {product.number}
@@ -1353,41 +1299,61 @@ function Products() {
                 </span>
               </div>
 
-              <ProductArtwork
-                tone={product.tone}
-                icon={product.icon}
-                name={product.name}
-              />
+              <div className="product-artwork-frame">
+                <ProductArtwork
+                  tone={product.tone}
+                  icon={product.icon}
+                  name={product.name}
+                />
+
+                <span className="product-frame-mark">
+                  LOOPX / PRODUCT
+                </span>
+              </div>
 
               <div className="product-info">
-                <span className="product-status">
-                  <span />
+
+                <div className="product-status">
+                  <span className="product-status-indicator" />
                   {product.status}
-                </span>
+                </div>
 
                 <h3>{product.name}</h3>
+
                 <p>{product.description}</p>
 
-                <Link
-                  to={`/products/${product.slug}`}
-                  className="product-link"
+                <a
+                  href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                    `Discuss ${product.name}`
+                  )}&body=${encodeURIComponent(
+                    `Hello LOOPX Team,\n\nI would like to discuss ${product.name}.\n\nPlease contact me with more information.\n\nThank you.`
+                  )}`}
+                  className="product-discuss-btn"
                 >
-                  View Details <span>↗</span>
-                </Link>
+                  <span>Discuss This Product</span>
+                  <span className="product-discuss-arrow">↗</span>
+                </a>
+
               </div>
             </article>
           ))}
         </div>
 
-        <p className="product-disclaimer">
-          Product descriptions reflect the company profile. Availability
-          and launch status should be confirmed before publication.
-        </p>
-      </div>
+        <div className="products-bottom">
+          <span>INNOVATION WITH INTENTION.</span>
+          <span>BUILT FOR WHAT'S NEXT.</span>
+        </div>
 
+        <p className="product-disclaimer">
+          Product descriptions reflect the company profile.
+          Availability and launch status should be confirmed before publication.
+        </p>
+
+      </div>
     </section>
   );
 }
+
 
 const serviceIconMap = {
   Code2,
@@ -1407,45 +1373,199 @@ const serviceIconMap = {
 
 
 
+
 function Services({
   selectedService,
   setSelectedService,
-  onRequestQuote,
 }) {
   const serviceDialogRef = useDialogAccessibility(
     Boolean(selectedService),
     () => setSelectedService(null)
   );
 
-  function requestQuote(service) {
-    setSelectedService(null);
+  // =====================================================
+  // LOOPX SERVICE IMAGE MAP
+  // =====================================================
+  const serviceImages = {
+    "Software Development": "/images/services/software.jpg",
+    "Mobile App Development": "/images/services/mobile.jpg",
+    "AI & Machine Learning": "/images/services/ai.jpg",
+    "UI/UX Design": "/images/services/design.jpg",
+    "Cloud & IT Solutions": "/images/services/cloud.jpg",
+    "Networking": "/images/services/networking.jpg",
+    "Innovation & Research": "/images/services/research.jpg",
+    "Cybersecurity": "/images/services/cybersecurity.jpg",
+    "Technical Support": "/images/services/support.jpg",
+    "Workforce Solutions": "/images/services/workforce.jpg",
+    "Talent Acquisition": "/images/services/recruitment.jpg",
+    "Business Consulting": "/images/services/consulting.jpg",
+    "API Development & Integration": "/images/services/software.jpg",
+    "API Development and Integration": "/images/services/software.jpg",
+    "IT Consulting & Digital Transformation": "/images/services/consulting.jpg",
+    "IT Consulting and Digital Transformation": "/images/services/consulting.jpg",
+  };
 
-    if (typeof onRequestQuote === "function") {
-      onRequestQuote(service);
+  // =====================================================
+  // NORMALIZE TITLES
+  // =====================================================
+  function normalizeServiceTitle(title = "") {
+    return String(title)
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  // =====================================================
+  // GET SERVICE IMAGE
+  // =====================================================
+  function getServiceImage(service) {
+    const title = service?.title || "";
+    const normalizedTitle = normalizeServiceTitle(title);
+
+    // Exact match
+    if (serviceImages[title]) {
+      return serviceImages[title];
+    }
+
+    // Normalized match
+    const matchingKey = Object.keys(serviceImages).find(
+      (key) =>
+        normalizeServiceTitle(key) === normalizedTitle
+    );
+
+    if (matchingKey) {
+      return serviceImages[matchingKey];
+    }
+
+    // Keyword matching
+    const text = `${title} ${service?.category || ""}`.toLowerCase();
+
+    if (/mobile|android|ios|app development/.test(text)) {
+      return serviceImages["Mobile App Development"];
+    }
+
+    if (/artificial intelligence|\bai\b|machine learning|deep learning/.test(text)) {
+      return serviceImages["AI & Machine Learning"];
+    }
+
+    if (/design|ui|ux|user experience|user interface/.test(text)) {
+      return serviceImages["UI/UX Design"];
+    }
+
+    if (/cloud|hosting|devops|infrastructure/.test(text)) {
+      return serviceImages["Cloud & IT Solutions"];
+    }
+
+    if (/network|connectivity|server/.test(text)) {
+      return serviceImages["Networking"];
+    }
+
+    if (/research|innovation|r&d|prototype/.test(text)) {
+      return serviceImages["Innovation & Research"];
+    }
+
+    if (/cyber|security|penetration|vulnerability/.test(text)) {
+      return serviceImages["Cybersecurity"];
+    }
+
+    if (/support|maintenance|troubleshoot|helpdesk/.test(text)) {
+      return serviceImages["Technical Support"];
+    }
+
+    if (/recruit|talent|acquisition|hiring/.test(text)) {
+      return serviceImages["Talent Acquisition"];
+    }
+
+    if (/workforce|staffing|human resource|hr solutions/.test(text)) {
+      return serviceImages["Workforce Solutions"];
+    }
+
+    if (/consult|transformation|strategy|business/.test(text)) {
+      return serviceImages["Business Consulting"];
+    }
+
+    if (/api|integration|backend|software|web development|application/.test(text)) {
+      return serviceImages["Software Development"];
+    }
+
+    // Use the service's own image if available
+    if (service?.image) {
+      return service.image;
+    }
+
+    // Final fallback
+    return serviceImages["Software Development"];
+  }
+
+  // =====================================================
+  // IMAGE ERROR HANDLER
+  // =====================================================
+  function handleServiceImageError(event) {
+    const img = event.currentTarget;
+    const frame = img.closest(".service-image-wrap");
+
+    img.style.display = "none";
+
+    if (frame) {
+      frame.classList.add("image-failed");
     }
   }
 
+  // =====================================================
+  // SAFE ARRAY HELPER
+  // =====================================================
+  function safeArray(value) {
+    return Array.isArray(value) ? value : [];
+  }
+
+  // =====================================================
+  // SERVICES SECTION
+  // =====================================================
   return (
     <section className="section services-section" id="services">
       <div className="container">
-        <SectionHeading
-          eyebrow="OUR EXPERTISE"
-          title="Technology and workforce solutions."
-          description="Explore our services and tell us what your business needs. Our team will help you plan the right solution."
-        />
 
+        {/* SERVICES INTRO */}
+        <div className="services-heading-wrap">
+          <div className="services-heading-content">
+            <span className="services-eyebrow">
+              <span className="services-eyebrow-line" />
+              OUR EXPERTISE
+            </span>
+
+            <SectionHeading
+              eyebrow=""
+              title="Technology that moves business forward."
+              description="From intelligent digital solutions to skilled workforce capabilities, we help businesses turn possibilities into progress."
+            />
+          </div>
+
+          <div className="services-heading-meta">
+            <span>
+              01 — {String(services.length).padStart(2, "0")}
+            </span>
+            <span>OUR CAPABILITIES</span>
+          </div>
+        </div>
+
+        {/* SERVICES GRID */}
         <div className="services-grid">
-          {services.map((service) => {
-            const Icon = serviceIconMap[service.icon] || Code2;
+          {services.map((service, index) => {
+            const Icon =
+              serviceIconMap[service.icon] || Code2;
+
+            const image = getServiceImage(service);
 
             return (
               <article
                 className="service-card"
-                key={service.number}
+                key={service.number || service.title}
+                id={`service-${toAnchorSlug(service.title)}`}
               >
+                {/* CARD TOP */}
                 <div className="service-top">
-                  <span className="service-icon">
-                    <Icon size={28} />
+                  <span className="service-number">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span className="service-category">
@@ -1453,37 +1573,90 @@ function Services({
                   </span>
                 </div>
 
-                <h3>{service.title}</h3>
+                {/* SERVICE IMAGE */}
+                <div className="service-image-wrap">
+                  <img
+                    src={image}
+                    alt={`${service.title} — LOOPX Technologies`}
+                    className="service-image"
+                    loading="lazy"
+                    onError={handleServiceImageError}
+                  />
 
-                <p>{service.description}</p>
+                  {/* FALLBACK VISUAL */}
+                  <div className="service-image-fallback">
+                    <div className="service-fallback-glow" />
 
+                    <div className="service-fallback-icon">
+                      <Icon size={46} strokeWidth={1.5} />
+                    </div>
+
+                    <span className="service-fallback-label">
+                      LOOPX TECHNOLOGIES
+                    </span>
+
+                    <span className="service-fallback-title">
+                      {service.title}
+                    </span>
+
+                    <span className="service-fallback-number">
+                      {String(index + 1).padStart(2, "0")} /{" "}
+                      {String(services.length).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  {/* IMAGE OVERLAY */}
+                  <div className="service-image-overlay" />
+
+                  {/* IMAGE CAPTION */}
+                  <div className="service-image-caption">
+                    <span>LOOPX TECHNOLOGIES</span>
+
+                    <span className="service-image-icon">
+                      <Icon size={19} strokeWidth={1.8} />
+                    </span>
+                  </div>
+                </div>
+
+                {/* SERVICE CONTENT */}
+                <div className="service-content">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+
+                {/* SERVICE TAGS */}
                 <div className="service-tags">
-                  {service.tags.slice(0, 4).map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
+                  {safeArray(service.tags)
+                    .slice(0, 4)
+                    .map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
 
-                  {service.tags.length > 4 && (
+                  {safeArray(service.tags).length > 4 && (
                     <span className="service-more">
-                      +{service.tags.length - 4}
+                      +{safeArray(service.tags).length - 4}
                     </span>
                   )}
                 </div>
 
+                {/* DETAILS ACTION */}
                 <button
                   type="button"
                   className="service-arrow"
                   onClick={() => setSelectedService(service)}
+                  aria-label={`View details about ${service.title}`}
                 >
-                  <span>View Details</span>
-                  <ArrowUpRight size={18} />
+                  <span>Explore Service</span>
+                  <ArrowUpRight size={19} />
                 </button>
               </article>
             );
           })}
         </div>
 
+        {/* BOTTOM CTA */}
         <div className="services-bottom">
-          <div>
+          <div className="services-bottom-content">
             <span className="services-bottom-label">
               HAVE A PROJECT IN MIND?
             </span>
@@ -1491,8 +1664,8 @@ function Services({
             <h3>Let's build something meaningful.</h3>
 
             <p>
-              Choose a service, share your requirements, and
-              let our team help you move forward.
+              Tell us what you're planning. Our team will help
+              you find the right technology and workforce solution.
             </p>
           </div>
 
@@ -1508,11 +1681,13 @@ function Services({
               );
             }}
           >
-            Let's Talk <ArrowUpRight size={18} />
+            <span>Let's Talk</span>
+            <ArrowUpRight size={19} />
           </a>
         </div>
       </div>
 
+      {/* SERVICE DETAILS MODAL */}
       {selectedService && (
         <div
           className="service-modal-backdrop"
@@ -1529,30 +1704,32 @@ function Services({
             aria-modal="true"
             aria-labelledby="service-modal-title"
           >
+            {/* MODAL CLOSE */}
             <button
               type="button"
               className="service-modal-close"
               aria-label="Close service details"
               onClick={() => setSelectedService(null)}
             >
-              <X size={25} />
+              <X size={23} />
             </button>
 
+            {/* MODAL HEADER */}
             <div className="service-modal-header">
               {(() => {
-                const Icon =
+                const ModalIcon =
                   serviceIconMap[selectedService.icon] || Code2;
 
                 return (
                   <span className="service-icon">
-                    <Icon size={30} />
+                    <ModalIcon size={29} strokeWidth={1.8} />
                   </span>
                 );
               })()}
 
               <div>
                 <span className="service-modal-eyebrow">
-                  {selectedService.category} SERVICE
+                  {selectedService.category} / SERVICE
                 </span>
 
                 <h2 id="service-modal-title">
@@ -1561,21 +1738,25 @@ function Services({
               </div>
             </div>
 
+            {/* DESCRIPTION */}
             <p className="service-modal-description">
               {selectedService.description}
             </p>
 
+            {/* CAPABILITIES AND DELIVERABLES */}
             <div className="service-modal-columns">
               <div>
                 <h4>KEY CAPABILITIES</h4>
 
                 <ul className="service-modal-list">
-                  {selectedService.capabilities.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={20} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                  {safeArray(selectedService.capabilities).map(
+                    (item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={19} />
+                        <span>{item}</span>
+                      </li>
+                    )
+                  )}
                 </ul>
               </div>
 
@@ -1583,45 +1764,55 @@ function Services({
                 <h4>PROJECT DELIVERABLES</h4>
 
                 <ul className="service-modal-list deliverables">
-                  {selectedService.deliverables.map((item) => (
-                    <li key={item}>
-                      <Sparkles size={20} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                  {safeArray(selectedService.deliverables).map(
+                    (item) => (
+                      <li key={item}>
+                        <Sparkles size={19} />
+                        <span>{item}</span>
+                      </li>
+                    )
+                  )}
                 </ul>
               </div>
             </div>
 
+            {/* TECHNOLOGIES */}
             <div className="service-modal-technologies">
               <h4>TECHNOLOGIES / TOOLS</h4>
 
               <div className="service-modal-tags">
-                {selectedService.technologies.map((technology) => (
-                  <span key={technology}>
-                    {technology}
-                  </span>
-                ))}
+                {safeArray(selectedService.technologies).map(
+                  (technology) => (
+                    <span key={technology}>{technology}</span>
+                  )
+                )}
               </div>
             </div>
 
+            {/* MODAL FOOTER */}
             <div className="service-modal-footer">
-              <button
-                type="button"
-                className="service-quote-button"
-                onClick={() => requestQuote(selectedService)}
-              >
-                <Calculator size={20} />
-                Request Service
-                <ArrowUpRight size={18} />
-              </button>
-
               <button
                 type="button"
                 className="service-close-button"
                 onClick={() => setSelectedService(null)}
               >
-                Close
+                Close Details
+              </button>
+
+              <button
+                type="button"
+                className="services-cta"
+                onClick={() => {
+                  handleContact(
+                    `Hello LOOPX Technologies! I would like to discuss your ${selectedService.title} service.`,
+                    `LOOPX - ${selectedService.title} Enquiry`
+                  );
+
+                  setSelectedService(null);
+                }}
+              >
+                Discuss This Service
+                <ArrowUpRight size={18} />
               </button>
             </div>
           </section>
@@ -1633,79 +1824,102 @@ function Services({
 
 
 function WhyLoopX() {
-  const whyImages = [
-    {
-      src: "/images/technology.jpg",
-      alt: "Software development and technology",
-    },
-    {
-      src: "/images/people.jpg",
-      alt: "Teamwork and collaboration",
-    },
-    {
-      src: "/images/products.jpg",
-      alt: "Digital product design",
-    },
-    {
-      src: "/images/learning-growth.png",
-      alt: "Students learning programming with a mentor",
-    },
-  ];
-
   return (
-    <section className="why-section">
+    <section className="why-section" id="why-loopx">
       <div className="container why-layout">
-        <div className="why-intro">
-          <span className="eyebrow">WHY LOOPX</span>
 
-          <h2>
-            The right ideas.
-            <br />
-            <span>The right people.</span>
-          </h2>
+        {/* LEFT — IMAGE */}
+        <div className="why-visual-wrap">
+          <div className="why-image-frame">
+            <img
+              src="/images/why-loopx-visual.png"
+              alt="LOOPX technology, innovation and people"
+              className="why-main-image"
+              loading="lazy"
+            />
+          </div>
 
-          <p>
-            We bring technology, digital product development, and people
-            together to create practical solutions and meaningful
-            opportunities.
-          </p>
-
-          <a className="button button-primary" href="#contact">
-            Meet your next partner <span>↗</span>
-          </a>
-
-          <div className="why-highlight">
-            <span className="why-highlight-dot" />
-            <span>Technology · People · Progress</span>
+          <div className="why-image-caption">
+            <span className="why-caption-dot"></span>
+            TECHNOLOGY · PEOPLE · INNOVATION · GROWTH
           </div>
         </div>
 
-        <div className="why-grid">
-          {whyLoopXReasons.map((reason, index) => (
-            <article
-              className={`why-card ${reason.visual}`}
-              key={reason.title}
-            >
-              <div className="why-card-top">
-                <span className="why-icon">{reason.icon}</span>
-                <span className="why-number">0{index + 1}</span>
+        {/* RIGHT — CONTENT */}
+        <div className="why-content">
+
+          <span className="why-eyebrow">
+            <span className="why-eyebrow-line"></span>
+            THE LOOPX ADVANTAGE
+          </span>
+
+          <h2 className="why-title">
+            More than technology.
+            <br />
+            <span>We build possibilities.</span>
+          </h2>
+
+          <p className="why-description">
+            At LOOPX, we bring together technology, creativity,
+            and talented people to turn ambitious ideas into
+            meaningful digital experiences.
+          </p>
+
+          {/* FEATURES */}
+          <div className="why-features">
+
+            <div className="why-feature">
+              <span className="why-feature-number">01</span>
+              <div>
+                <h3>Technology That Moves Forward</h3>
+                <p>
+                  Modern solutions designed to solve real-world
+                  challenges and create lasting value.
+                </p>
               </div>
+            </div>
 
-              <div className="why-card-glow" />
+            <div className="why-feature">
+              <span className="why-feature-number">02</span>
+              <div>
+                <h3>People Who Make a Difference</h3>
+                <p>
+                  Skilled minds connected through collaboration,
+                  creativity, and opportunity.
+                </p>
+              </div>
+            </div>
 
-              <img
-                className="why-card-image"
-                src={whyImages[index].src}
-                alt={whyImages[index].alt}
-                loading="lazy"
-              />
+            <div className="why-feature">
+              <span className="why-feature-number">03</span>
+              <div>
+                <h3>Ideas Into Digital Products</h3>
+                <p>
+                  Turning ambitious concepts into intelligent
+                  platforms and digital experiences.
+                </p>
+              </div>
+            </div>
 
-              <h3>{reason.title}</h3>
-              <p>{reason.text}</p>
+            <div className="why-feature">
+              <span className="why-feature-number">04</span>
+              <div>
+                <h3>Growth Through Learning</h3>
+                <p>
+                  Building practical skills, continuous learning,
+                  and future-ready thinking.
+                </p>
+              </div>
+            </div>
 
-              <span className="why-card-line" />
-            </article>
-          ))}
+          </div>
+
+          {/* CALL TO ACTION */}
+          <a href="#contact" className="why-cta">
+            Let's build something meaningful
+            <span>↗</span>
+          </a>
+
         </div>
       </div>
     </section>
@@ -1805,8 +2019,14 @@ function Internships() {
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
+        const validationMessage = Object.values(result)
+          .flatMap((value) => Array.isArray(value) ? value : [value])
+          .find((value) => typeof value === "string" && value.trim());
+
         throw new Error(
           result.message ||
+          result.detail ||
+          validationMessage ||
           "Application could not be submitted. Please check your details and try again."
         );
       }
@@ -2368,6 +2588,7 @@ function Careers({ selectedCareer, setSelectedCareer }) {
               type="button"
               className="career-row"
               key={area}
+              id={`career-area-${toAnchorSlug(area)}`}
               onClick={() => setSelectedCareer(area)}
             >
               <span className="career-row-number">
@@ -2460,7 +2681,6 @@ function Careers({ selectedCareer, setSelectedCareer }) {
   );
 }
 
-
 function Contact() {
   const [form, setForm] = useState({
     name: "",
@@ -2475,7 +2695,9 @@ function Contact() {
 
   const phone = "8867648189";
   const emailAddress = "info@loopxtechnologies.com";
-  const instagramUrl = "https://www.instagram.com/LOOPXTECHNOLOGIES/";
+
+  const instagramUrl =
+    "https://www.instagram.com/LOOPXTECHNOLOGIES/";
 
   const address =
     "Flat No. A104, 1st Floor, WQ2R+2GJ, Kuthaganahalli, Kamanahalli, Karnataka 562125";
@@ -2523,17 +2745,14 @@ function Contact() {
     };
 
     try {
-      const response = await fetch(
-        apiUrl("/api/contact/"),
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
-      );
+      const response = await fetch(apiUrl("/api/contact/"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
       const data = await response.json().catch(() => ({}));
 
@@ -2543,7 +2762,8 @@ function Contact() {
           .join(" ");
 
         throw new Error(
-          details || "Unable to submit your enquiry. Please try again."
+          details ||
+          "Unable to submit your enquiry. Please try again."
         );
       }
 
@@ -2568,247 +2788,262 @@ function Contact() {
   return (
     <section className="section contact-section" id="contact">
       <div className="container">
-        {/* CONTACT BANNER */}
-        <div className="contact-banner">
-          <div className="contact-banner-glow" />
 
-          <span className="eyebrow">
-            LET&apos;S START SOMETHING
-          </span>
-
-          <h2>
-            Let&apos;s build your team.
-            <br />
-            <span>Let&apos;s build your technology.</span>
-          </h2>
-
-          <p>
-            Tell us what you&apos;re working on or what kind of
-            talent you need. Let&apos;s explore the right next
-            step together.
-          </p>
-
-          <a
-            className="button button-light"
-            href={`mailto:${emailAddress}`}
-          >
-            Talk to our team <span>↗</span>
-          </a>
-
-          <div
-            className="contact-banner-decoration"
-            aria-hidden="true"
-          >
-            LX
-          </div>
-        </div>
-
-        {/* CONTACT DETAILS AND FORM */}
+        {/* MAIN CONTACT LAYOUT */}
         <div className="contact-layout">
+
+          {/* LEFT — CONTACT INFORMATION */}
           <div className="contact-details">
-            <span className="eyebrow">CONTACT LOOPX</span>
 
-            <h2>We&apos;re ready to listen.</h2>
+            <span className="contact-section-eyebrow">
+              GET IN TOUCH
+            </span>
 
-            <p>
-              Reach out about software development, recruitment,
-              staffing, payroll support, internships, or career
-              enquiries.
+            <h2>
+              Let's talk about
+              <br />
+              <span>what's next.</span>
+            </h2>
+
+            <p className="contact-details-description">
+              Have a project in mind or need the right people
+              for your business? Connect with our team and
+              let's find the right solution.
             </p>
 
-            {/* EMAIL */}
-            <a
-              className="contact-detail"
-              href={`mailto:${emailAddress}`}
-            >
-              <span className="contact-detail-icon">@</span>
-              <span>
-                <small>EMAIL US</small>
-                <strong>{emailAddress}</strong>
-              </span>
-              <span className="contact-detail-arrow">↗</span>
-            </a>
+            <div className="contact-details-list">
 
-            {/* PHONE */}
-            <a
-              className="contact-detail"
-              href={`tel:+91${phone}`}
-            >
-              <span className="contact-detail-icon">☎</span>
-              <span>
-                <small>CALL US</small>
-                <strong>+91 {phone}</strong>
-              </span>
-              <span className="contact-detail-arrow">↗</span>
-            </a>
+              {/* EMAIL */}
+              <a
+                className="contact-detail"
+                href={`mailto:${emailAddress}`}
+              >
+                <span className="contact-detail-icon">@</span>
 
-            {/* WHATSAPP */}
-            <a
-              className="contact-detail"
-              href={`https://wa.me/91${phone}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contact LOOP X on WhatsApp"
-            >
-              <span className="contact-detail-icon">◉</span>
-              <span>
-                <small>WHATSAPP</small>
-                <strong>Chat with our team</strong>
-              </span>
-              <span className="contact-detail-arrow">↗</span>
-            </a>
+                <span className="contact-detail-content">
+                  <small>EMAIL ADDRESS</small>
+                  <strong>{emailAddress}</strong>
+                </span>
 
-            {/* OFFICE ADDRESS */}
-            <a
-              className="contact-detail"
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="contact-detail-icon">⌖</span>
-              <span>
-                <small>OFFICE ADDRESS</small>
-                <strong>{address}</strong>
-              </span>
-              <span className="contact-detail-arrow">↗</span>
-            </a>
+                <span className="contact-detail-arrow">↗</span>
+              </a>
 
-            {/* INSTAGRAM */}
-            <a
-              className="contact-detail"
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="contact-detail-icon">◎</span>
-              <span>
-                <small>FOLLOW US ON INSTAGRAM</small>
-                <strong>@LOOPXTECHNOLOGIES</strong>
-              </span>
-              <span className="contact-detail-arrow">↗</span>
-            </a>
+              {/* PHONE */}
+              <a
+                className="contact-detail"
+                href={`tel:+91${phone}`}
+              >
+                <span className="contact-detail-icon">☎</span>
 
-            {/* WEBSITE */}
-            <a
-              className="contact-detail"
-              href="https://www.loopxtechnologies.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="contact-detail-icon">↗</span>
-              <span>
-                <small>WEBSITE</small>
-                <strong>www.loopxtechnologies.com</strong>
-              </span>
-              <span className="contact-detail-arrow">↗</span>
-            </a>
+                <span className="contact-detail-content">
+                  <small>PHONE NUMBER</small>
+                  <strong>+91 {phone}</strong>
+                </span>
+
+                <span className="contact-detail-arrow">↗</span>
+              </a>
+
+              {/* WHATSAPP */}
+              <a
+                className="contact-detail"
+                href={`https://wa.me/91${phone}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-detail-icon">◉</span>
+
+                <span className="contact-detail-content">
+                  <small>WHATSAPP</small>
+                  <strong>Chat with our team</strong>
+                </span>
+
+                <span className="contact-detail-arrow">↗</span>
+              </a>
+
+              {/* OFFICE ADDRESS */}
+              <a
+                className="contact-detail"
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-detail-icon">⌖</span>
+
+                <span className="contact-detail-content">
+                  <small>OUR OFFICE</small>
+                  <strong>{address}</strong>
+                </span>
+
+                <span className="contact-detail-arrow">↗</span>
+              </a>
+
+              {/* INSTAGRAM */}
+              <a
+                className="contact-detail"
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-detail-icon">◎</span>
+
+                <span className="contact-detail-content">
+                  <small>FOLLOW US</small>
+                  <strong>@LOOPXTECHNOLOGIES</strong>
+                </span>
+
+                <span className="contact-detail-arrow">↗</span>
+              </a>
+
+              {/* WEBSITE */}
+              <a
+                className="contact-detail"
+                href="https://www.loopxtechnologies.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-detail-icon">↗</span>
+
+                <span className="contact-detail-content">
+                  <small>VISIT OUR WEBSITE</small>
+                  <strong>www.loopxtechnologies.com</strong>
+                </span>
+
+                <span className="contact-detail-arrow">↗</span>
+              </a>
+
+            </div>
           </div>
 
-          {/* CONTACT FORM */}
-          <form
-            className="contact-form"
-            onSubmit={handleSubmit}
-          >
-            <h3>Tell us about your requirement</h3>
+          {/* RIGHT — ENQUIRY FORM */}
+          <div className="contact-form-card">
 
-            <p>
-              Share your requirements with our team. Your enquiry
-              will be submitted to our server.
-            </p>
+            <div className="contact-form-heading">
+              <span className="contact-form-label">
+                SEND AN ENQUIRY
+              </span>
 
-            <div className="form-row">
-              <label>
-                Your name
-                <input
-                  type="text"
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Enter your name"
-                  autoComplete="name"
-                  maxLength={150}
-                  required
-                />
-              </label>
+              <h3>Tell us what you need.</h3>
 
-              <label>
-                Email address
-                <input
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  required
-                />
-              </label>
+              <p>
+                Fill in the details below. Our team will
+                review your enquiry and get back to you.
+              </p>
             </div>
 
-            <label>
-              What can we help with?
-              <select
-                name="interest"
-                value={form.interest}
-                onChange={handleChange}
-              >
-                <option>Technology solutions</option>
-                <option>Recruitment and staffing</option>
-                <option>Payroll and workforce services</option>
-                <option>Internship enquiry</option>
-                <option>Career enquiry</option>
-                <option>Product enquiry</option>
-                <option>Other business enquiry</option>
-              </select>
-            </label>
-
-            <label>
-              Your message
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder="Tell us a little about your requirement..."
-                rows={4}
-                maxLength={5000}
-                required
-              />
-            </label>
-
-            <button
-              className="button button-primary form-submit"
-              type="submit"
-              disabled={submitting}
+            <form
+              className="contact-form"
+              onSubmit={handleSubmit}
             >
-              {submitting ? "Submitting..." : "Submit enquiry"}
-              {!submitting && <span> ↗</span>}
-            </button>
 
-            {submitted && (
-              <p className="form-feedback" role="status">
-                Thank you! Your enquiry has been submitted
-                successfully. Our team can review it in the
-                admin panel.
+              {/* NAME AND EMAIL */}
+              <div className="form-row">
+
+                <label>
+                  Your name
+
+                  <input
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    maxLength={150}
+                    required
+                  />
+                </label>
+
+                <label>
+                  Email address
+
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    required
+                  />
+                </label>
+
+              </div>
+
+              {/* INTEREST */}
+              <label>
+                Area of interest
+
+                <select
+                  name="interest"
+                  value={form.interest}
+                  onChange={handleChange}
+                >
+                  <option>Technology solutions</option>
+                  <option>Recruitment and staffing</option>
+                  <option>Payroll and workforce services</option>
+                  <option>Internship enquiry</option>
+                  <option>Career enquiry</option>
+                  <option>Product enquiry</option>
+                  <option>Other business enquiry</option>
+                </select>
+              </label>
+
+              {/* MESSAGE */}
+              <label>
+                Your message
+
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="Tell us about your project or requirement..."
+                  rows={5}
+                  maxLength={5000}
+                  required
+                />
+              </label>
+
+              {/* SUBMIT */}
+              <button
+                className="button button-primary form-submit"
+                type="submit"
+                disabled={submitting}
+              >
+                {submitting
+                  ? "Submitting your enquiry..."
+                  : "Submit enquiry"}
+
+                {!submitting && <span> ↗</span>}
+              </button>
+
+              {/* SUCCESS MESSAGE */}
+              {submitted && (
+                <p className="form-feedback" role="status">
+                  Thank you! Your enquiry has been submitted
+                  successfully. Our team can review it in
+                  the admin panel.
+                </p>
+              )}
+
+              {/* ERROR MESSAGE */}
+              {submitError && (
+                <p className="form-feedback" role="alert">
+                  {submitError}
+                </p>
+              )}
+
+              <p className="form-privacy">
+                Your information is used to respond to your enquiry.
               </p>
-            )}
 
-            {submitError && (
-              <p className="form-feedback" role="alert">
-                {submitError}
-              </p>
-            )}
+            </form>
+          </div>
 
-            <p className="form-privacy">
-              Your enquiry is stored in our system so our team
-              can follow up with you.
-            </p>
-          </form>
         </div>
       </div>
     </section>
   );
 }
-
 
 
 function Footer() {
@@ -3023,10 +3258,79 @@ function ProductPage() {
   );
 }
 
-function HomePage() {
+function ServicesPage() {
   const [selectedService, setSelectedService] = useState(null);
-  const [quoteService, setQuoteService] = useState(null);
+
+  return (
+    <>
+      <Header />
+      <main>
+        <Services
+          selectedService={selectedService}
+          setSelectedService={setSelectedService}
+        />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+function CareersPage() {
   const [selectedCareer, setSelectedCareer] = useState(null);
+
+  return (
+    <>
+      <Header />
+      <main>
+        <Careers
+          selectedCareer={selectedCareer}
+          setSelectedCareer={setSelectedCareer}
+        />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash && pathname !== "/") {
+      let secondFrame;
+      const firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          const target = document.getElementById(hash.slice(1));
+          if (!target) return;
+
+          const headerHeight =
+            document.querySelector(".site-header")?.getBoundingClientRect()
+              .height || 0;
+          const targetTop =
+            target.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: "smooth",
+          });
+        });
+      });
+
+      return () => {
+        cancelAnimationFrame(firstFrame);
+        if (secondFrame) cancelAnimationFrame(secondFrame);
+      };
+    }
+
+    if (hash) return;
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function HomePage() {
   const location = useLocation();
 
   useEffect(() => {
@@ -3058,71 +3362,24 @@ function HomePage() {
     });
   }, [location.pathname, location.hash]);
 
-  function openService(service) {
-    setSelectedService(service);
-  }
-
-  function openCareer(careerName) {
-    if (!careerAreas.includes(careerName)) {
-      console.warn(`Could not find a career area matching: ${careerName}`);
-      return;
-    }
-
-    setSelectedCareer(careerName);
-  }
-
-  function openQuote(service) {
-    if (!service) {
-      console.error("No service was selected.");
-      return;
-    }
-
-    setSelectedService(null);
-    setQuoteService({ ...service });
-  }
-
-  function closeQuote() {
-    setQuoteService(null);
-  }
-
   return (
     <>
-      <Header
-        onOpenService={openService}
-        onOpenCareer={openCareer}
-      />
+      <Header />
 
       <main>
         <Hero />
         <About />
-
         <Products />
-
-        <Services
-          selectedService={selectedService}
-          setSelectedService={setSelectedService}
-          onRequestQuote={openQuote}
-        />
-
         <WhyLoopX />
         <Internships />
-        <Careers
-          selectedCareer={selectedCareer}
-          setSelectedCareer={setSelectedCareer}
-        />
         <Contact />
       </main>
 
       <Footer />
-      <LoopXAI />
+      <Suspense fallback={null}>
+        <LoopXAI />
+      </Suspense>
 
-      {quoteService && (
-        <QuoteWizard
-          key={quoteService.number}
-          initialService={quoteService}
-          onClose={closeQuote}
-        />
-      )}
     </>
   );
 }
@@ -3130,9 +3387,12 @@ function HomePage() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/products/:slug" element={<ProductPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/careers" element={<CareersPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </BrowserRouter>

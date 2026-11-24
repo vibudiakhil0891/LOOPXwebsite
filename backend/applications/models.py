@@ -1,5 +1,4 @@
 
-import uuid
 from django.db import models
 
 
@@ -43,62 +42,6 @@ class ContactEnquiry(models.Model):
         ordering = ["-created_at"]
         verbose_name = "Contact Enquiry"
         verbose_name_plural = "Contact Enquiries"
-
-
-class ProjectQuote(models.Model):
-    STATUS_CHOICES = [
-        ("new", "New"),
-        ("reviewing", "Reviewing"),
-        ("contacted", "Contacted"),
-        ("approved", "Approved"),
-        ("rejected", "Rejected"),
-    ]
-
-    reference = models.UUIDField(
-        default=uuid.uuid4,
-        unique=True,
-        editable=False,
-    )
-    full_name = models.CharField(max_length=150)
-    email = models.EmailField()
-    project_type = models.CharField(max_length=100)
-    service = models.CharField(max_length=100, blank=True)
-    features = models.JSONField(default=list, blank=True)
-
-    estimated_min = models.DecimalField(
-        max_digits=12,
-        decimal_places=2,
-    )
-    estimated_max = models.DecimalField(
-        max_digits=12,
-        decimal_places=2,
-    )
-    currency = models.CharField(max_length=3, default="INR")
-
-    target_budget = models.CharField(max_length=50, blank=True)
-    customer_bid = models.DecimalField(
-        max_digits=12,
-        decimal_places=2,
-        null=True,
-        blank=True,
-    )
-    target_timeline = models.CharField(max_length=100, blank=True)
-    description = models.TextField(blank=True)
-
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default="new",
-    )
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"{self.reference} - {self.full_name}"
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "Project Quote"
-        verbose_name_plural = "Project Quotes"
 
 
 class InternshipApplication(models.Model):

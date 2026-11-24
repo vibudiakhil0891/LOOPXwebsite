@@ -169,6 +169,8 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(
     os.environ.get("MEDIA_ROOT", str(BASE_DIR))
 )
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 
 # --------------------------------------------------
 # CORS: allow the LoopX website and local development
@@ -246,7 +248,6 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_THROTTLE_RATES": {
         "contact": "5/hour",
-        "quotes": "5/hour",
         "internship": "5/hour",
         "ai_chat": "20/hour",
     },
@@ -269,6 +270,16 @@ if not DEBUG:
     )
     SECURE_HSTS_SECONDS = int(
         os.environ.get("SECURE_HSTS_SECONDS", "31536000")
+    )
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = (
+        os.environ.get(
+            "SECURE_HSTS_INCLUDE_SUBDOMAINS",
+            "False",
+        ).lower() == "true"
+    )
+    SECURE_HSTS_PRELOAD = (
+        os.environ.get("SECURE_HSTS_PRELOAD", "False").lower()
+        == "true"
     )
 
 # --------------------------------------------------

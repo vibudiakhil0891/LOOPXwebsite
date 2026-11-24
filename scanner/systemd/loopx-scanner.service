@@ -1,0 +1,31 @@
+[Unit]
+Description=LoopX resume malware scanner API
+After=network-online.target clamav-daemon.service clamav-freshclam.service
+Wants=network-online.target
+Requires=clamav-daemon.service clamav-freshclam.service
+
+[Service]
+Type=simple
+User=loopx-scanner
+Group=loopx-scanner
+WorkingDirectory=/opt/loopx-scanner
+EnvironmentFile=/etc/loopx-scanner/scanner.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/loopx-scanner/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=5
+UMask=0077
+StateDirectory=loopx-scanner
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/loopx-scanner
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

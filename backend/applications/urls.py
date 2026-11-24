@@ -3,7 +3,6 @@ from django.urls import path
 
 from .views import (
     ContactEnquiryCreateView,
-    ProjectQuoteCreateView,
     InternshipApplicationCreateView,
     LoopXAIChatView,
 )
@@ -13,11 +12,6 @@ urlpatterns = [
         "contact/",
         ContactEnquiryCreateView.as_view(),
         name="contact-enquiry",
-    ),
-    path(
-        "quotes/",
-        ProjectQuoteCreateView.as_view(),
-        name="project-quote-create",
     ),
     path(
         "internship-applications/",

@@ -895,23 +895,6 @@
         </article>
         {% endif %}
 
-        {% if can_view_quotes %}
-        <article class="lx-stat lx-reveal">
-            <div class="lx-stat-top">
-                <div class="lx-stat-icon" aria-hidden="true">⌘</div>
-                <span class="lx-stat-tag">PROJECTS</span>
-            </div>
-
-            <div class="lx-stat-number">{{ quote_count|default:0 }}</div>
-            <div class="lx-stat-label">Project requests</div>
-
-            <div class="lx-stat-footer">
-                <strong>{{ today_quotes|default:0 }}</strong>
-                received today
-            </div>
-        </article>
-        {% endif %}
-
         {% if can_view_internships %}
         <article class="lx-stat lx-reveal">
             <div class="lx-stat-top">
@@ -955,19 +938,6 @@
         </a>
         {% endif %}
 
-        {% if can_view_quotes %}
-        <a class="lx-stat lx-pending-card lx-reveal" href="{% url 'admin:applications_projectquote_changelist' %}">
-            <div class="lx-stat-top">
-                <div class="lx-stat-icon" aria-hidden="true">⌘</div>
-                <span class="lx-stat-tag">ACTION NEEDED</span>
-            </div>
-
-            <div class="lx-stat-number">{{ pending_quotes|default:0 }}</div>
-            <div class="lx-stat-label">Pending project requests</div>
-            <div class="lx-stat-footer"><strong>Review requests ↗</strong></div>
-        </a>
-        {% endif %}
-
         {% if can_view_internships %}
         <a class="lx-stat lx-pending-card lx-reveal"
             href="{% url 'admin:applications_internshipapplication_changelist' %}">
@@ -984,7 +954,7 @@
     </section>
 
     <!-- ANALYTICS -->
-    {% if can_view_contacts and can_view_quotes and can_view_internships %}
+    {% if can_view_contacts and can_view_internships %}
     <div class="lx-section-head lx-reveal">
         <div>
             <h2 class="lx-section-title">Analytics overview</h2>
@@ -1030,7 +1000,7 @@
 
             <div class="lx-chart-wrap">
                 <canvas id="lxDistributionChart" role="img"
-                    aria-label="Doughnut chart of enquiries, projects and internship applications"></canvas>
+                    aria-label="Doughnut chart of contact enquiries and internship applications"></canvas>
             </div>
 
             <div class="lx-chart-note">
@@ -1056,21 +1026,15 @@
 
                 if (!activityCanvas || !distributionCanvas) return;
 
-                const labels = [
-                    "Enquiries",
-                    "Projects",
-                    "Internships"
-                ];
+                const labels = ["Enquiries", "Internships"];
 
                 const totals = [
                     Number("{{ contact_count|default:0 }}"),
-                    Number("{{ quote_count|default:0 }}"),
                     Number("{{ internship_count|default:0 }}")
                 ];
 
                 const today = [
                     Number("{{ today_contacts|default:0 }}"),
-                    Number("{{ today_quotes|default:0 }}"),
                     Number("{{ today_internships|default:0 }}")
                 ];
 
@@ -1229,17 +1193,6 @@
                 </a>
                 {% endif %}
 
-                {% if can_view_quotes %}
-                <a class="lx-quick-link" href="{% url 'admin:applications_projectquote_changelist' %}">
-                    <span class="lx-quick-icon" aria-hidden="true">⌘</span>
-                    <span class="lx-quick-copy">
-                        <strong>Project requests</strong>
-                        <span>Review project requirements and proposed budgets</span>
-                    </span>
-                    <span class="lx-quick-arrow" aria-hidden="true">↗</span>
-                </a>
-                {% endif %}
-
                 {% if can_view_internships %}
                 <a class="lx-quick-link" href="{% url 'admin:applications_internshipapplication_changelist' %}">
                     <span class="lx-quick-icon" aria-hidden="true">♧</span>
@@ -1268,7 +1221,7 @@
                 <div>
                     <h3 class="lx-panel-title">Recent submissions</h3>
                     <div class="lx-panel-caption">
-                        Latest enquiries, project requests and applications
+                        Latest enquiries and applications
                     </div>
                 </div>
                 <span class="lx-mini-badge">
@@ -1280,9 +1233,7 @@
             <div class="lx-activity-list">
                 {% for item in recent_activity %}
                 <div class="lx-activity">
-                    {% if item.type == "Project request" %}
-                    <div class="lx-activity-icon project" aria-hidden="true">⌘</div>
-                    {% elif item.type == "Internship application" %}
+                    {% if item.type == "Internship application" %}
                     <div class="lx-activity-icon internship" aria-hidden="true">♧</div>
                     {% else %}
                     <div class="lx-activity-icon" aria-hidden="true">✉</div>

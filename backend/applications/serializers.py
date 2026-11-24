@@ -1,87 +1,156 @@
 
-from pathlib import Path
-import zipfile
+import http.client
 import json
 import os
-import urllib.request
+from pathlib import Path
+import secrets
 import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
 
 from rest_framework import serializers
 from .models import (
     ContactEnquiry,
-    ProjectQuote,
     InternshipApplication,
 )
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(
+        self,
+        request,
+        response,
+        code,
+        message,
+        headers,
+        new_url,
+    ):
+        return None
+
+
+def _open_scanner_request(request, timeout):
+    opener = urllib.request.build_opener(_NoRedirectHandler)
+    return opener.open(request, timeout=timeout)
+
+
+def _scan_resume(value):
+    scanner_url = os.environ.get("RESUME_SCANNER_URL", "").strip()
+    scanner_token = os.environ.get("RESUME_SCANNER_TOKEN", "").strip()
+    try:
+        parsed_url = urllib.parse.urlsplit(scanner_url)
+        timeout = int(os.environ.get("RESUME_SCANNER_TIMEOUT", "15"))
+        parsed_url.port
+    except ValueError as error:
+        raise serializers.ValidationError(
+            "Resume scanner configuration is invalid."
+        ) from error
+
+    if (
+        parsed_url.scheme != "https"
+        or not parsed_url.hostname
+        or parsed_url.username is not None
+        or parsed_url.password is not None
+        or len(scanner_token) < 32
+        or timeout < 1
+        or timeout > 60
+    ):
+        raise serializers.ValidationError(
+            "Secure resume scanning is not configured."
+        )
+
+    boundary = secrets.token_hex(16)
+    filename = (
+        Path(value.name).name
+        .replace('"', "_")
+        .replace("\r", "_")
+        .replace("\n", "_")
+    )
+    value.seek(0)
+    try:
+        content = value.read()
+    finally:
+        value.seek(0)
+
+    body = (
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
+        "Content-Type: application/octet-stream\r\n\r\n"
+    ).encode("utf-8") + content + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    request = urllib.request.Request(
+        scanner_url,
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {scanner_token}",
+            "Content-Type": f"multipart/form-data; boundary={boundary}",
+        },
+    )
+
+    try:
+        with _open_scanner_request(request, timeout=timeout) as response:
+            response_body = response.read(4097)
+        if len(response_body) > 4096:
+            raise ValueError("Scanner response is too large.")
+        scan_result = json.loads(response_body.decode("utf-8"))
+    except (
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+        OSError,
+        ValueError,
+    ) as error:
+        raise serializers.ValidationError(
+            "Resume malware scanning is temporarily unavailable."
+        ) from error
+
+    if not isinstance(scan_result, dict):
+        raise serializers.ValidationError(
+            "Resume malware scanning returned an invalid result."
+        )
+
+    scan_status = str(scan_result.get("status", "")).lower()
+    is_malicious = (
+        scan_result.get("infected") is True
+        or scan_result.get("malicious") is True
+        or scan_status in {"infected", "malicious", "threat"}
+    )
+    if (
+        scan_result.get("clean") is not True
+        or scan_status != "clean"
+        or is_malicious
+    ):
+        raise serializers.ValidationError(
+            "The uploaded resume did not pass the malware scan and was rejected."
+        )
+
+
 class ContactEnquirySerializer(serializers.ModelSerializer):
+    def validate_name(self, value):
+        if len(value.strip()) < 2:
+            raise serializers.ValidationError(
+                "Enter a valid name."
+            )
+        return value.strip()
+
+    def validate_message(self, value):
+        value = value.strip()
+        if not value:
+            raise serializers.ValidationError(
+                "Enter a message."
+            )
+        if len(value) > 5000:
+            raise serializers.ValidationError(
+                "Message must be 5000 characters or fewer."
+            )
+        return value
+
     class Meta:
         model = ContactEnquiry
         fields = "__all__"
         read_only_fields = ["id", "status", "created_at"]
-
-
-class ProjectQuoteSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ProjectQuote
-        fields = [
-            "reference",
-            "full_name",
-            "email",
-            "project_type",
-            "service",
-            "features",
-            "estimated_min",
-            "estimated_max",
-            "currency",
-            "target_budget",
-            "customer_bid",
-            "target_timeline",
-            "description",
-            "status",
-            "created_at",
-        ]
-        read_only_fields = ["reference", "status", "created_at"]
-
-    def validate_estimated_min(self, value):
-        if value < 0:
-            raise serializers.ValidationError(
-                "The minimum estimate cannot be negative."
-            )
-        return value
-
-    def validate_estimated_max(self, value):
-        if value < 0:
-            raise serializers.ValidationError(
-                "The maximum estimate cannot be negative."
-            )
-        return value
-
-    def validate_customer_bid(self, value):
-        if value is not None and value < 0:
-            raise serializers.ValidationError(
-                "The customer bid cannot be negative."
-            )
-        return value
-
-    def validate(self, attrs):
-        minimum = attrs.get(
-            "estimated_min",
-            getattr(self.instance, "estimated_min", None),
-        )
-        maximum = attrs.get(
-            "estimated_max",
-            getattr(self.instance, "estimated_max", None),
-        )
-
-        if minimum is not None and maximum is not None and minimum > maximum:
-            raise serializers.ValidationError({
-                "estimated_max": (
-                    "The maximum estimate must be at least the minimum estimate."
-                )
-            })
-
-        return attrs
 
 
 class InternshipApplicationSerializer(serializers.ModelSerializer):
@@ -137,110 +206,37 @@ class InternshipApplicationSerializer(serializers.ModelSerializer):
         if extension == ".docx":
             try:
                 with zipfile.ZipFile(value) as document:
+                    entries = document.infolist()
                     document_files = set(document.namelist())
                     total_uncompressed_size = sum(
                         item.file_size for item in document.infolist()
                     )
 
                     if (
-                        "[Content_Types].xml" not in document_files
+                        len(entries) > 4096
+                        or "[Content_Types].xml" not in document_files
                         or "word/document.xml" not in document_files
                         or total_uncompressed_size > 20 * 1024 * 1024
+                        or document.testzip() is not None
                     ):
                         raise serializers.ValidationError(
                             "The uploaded file is not a valid DOCX document."
                         )
-            except zipfile.BadZipFile as error:
+            except (
+                EOFError,
+                NotImplementedError,
+                OSError,
+                RuntimeError,
+                zipfile.BadZipFile,
+                zipfile.LargeZipFile,
+            ) as error:
                 raise serializers.ValidationError(
                     "The uploaded file is not a valid DOCX document."
                 ) from error
             finally:
                 value.seek(0)
 
-        scanner_url = os.environ.get("RESUME_SCANNER_URL", "").strip()
-        debug = os.environ.get("DEBUG", "False").lower() == "true"
-
-        if not debug and not scanner_url:
-            raise serializers.ValidationError(
-                "Resume scanning is not configured. "
-                "The upload could not be accepted."
-            )
-
-        if scanner_url:
-            try:
-                value.seek(0)
-                content = value.read()
-                value.seek(0)
-                boundary = "loopx-resume-scanner"
-                filename = Path(value.name).name
-                body = (
-                    f"--{boundary}\r\n"
-                    f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
-                    f"Content-Type: application/octet-stream\r\n\r\n"
-                ).encode("utf-8") + content + (
-                    f"\r\n--{boundary}--\r\n"
-                ).encode("utf-8")
-
-                request = urllib.request.Request(
-                    scanner_url,
-                    data=body,
-                    method="POST",
-                    headers={
-                        "Content-Type": (
-                            f"multipart/form-data; boundary={boundary}"
-                        ),
-                    },
-                )
-                scanner_token = os.environ.get(
-                    "RESUME_SCANNER_TOKEN",
-                    "",
-                ).strip()
-                if scanner_token:
-                    request.add_header(
-                        "Authorization",
-                        f"Bearer {scanner_token}",
-                    )
-
-                timeout = int(
-                    os.environ.get("RESUME_SCANNER_TIMEOUT", "15")
-                )
-                with urllib.request.urlopen(
-                    request,
-                    timeout=timeout,
-                ) as response:
-                    scan_result = json.loads(
-                        response.read().decode("utf-8")
-                    )
-
-                status = str(
-                    scan_result.get("status", "")
-                ).lower()
-                clean = scan_result.get("clean")
-                infected = scan_result.get("infected")
-                malicious = scan_result.get("malicious")
-
-                is_clean = (
-                    clean is True
-                    or status in {"clean", "ok", "no_threat"}
-                )
-                is_malicious = (
-                    infected is True
-                    or malicious is True
-                    or status in {"infected", "malicious", "threat"}
-                )
-                if not is_clean or is_malicious:
-                    raise serializers.ValidationError(
-                        "The uploaded resume did not pass the malware scan "
-                        "and was rejected."
-                    )
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as error:
-                raise serializers.ValidationError(
-                    "Resume malware scanning is temporarily unavailable."
-                ) from error
-            except (ValueError, OverflowError) as error:
-                raise serializers.ValidationError(
-                    "Resume scanner configuration is invalid."
-                ) from error
+        _scan_resume(value)
 
         return value
 

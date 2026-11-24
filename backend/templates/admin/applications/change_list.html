@@ -716,12 +716,6 @@
                 <span>Contact Enquiries</span>
             </a>
 
-            <a href="{% url 'admin:applications_projectquote_changelist' %}"
-                class="{% if cl.opts.model_name == 'projectquote' %}is-active{% endif %}">
-                <span class="lx-nav-icon">◇</span>
-                <span>Project Requests</span>
-            </a>
-
             <a href="{% url 'admin:applications_internshipapplication_changelist' %}"
                 class="{% if cl.opts.model_name == 'internshipapplication' %}is-active{% endif %}">
                 <span class="lx-nav-icon">♙</span>

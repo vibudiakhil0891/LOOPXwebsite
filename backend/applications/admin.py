@@ -5,7 +5,6 @@ from django.utils.html import format_html
 
 from .models import (
     ContactEnquiry,
-    ProjectQuote,
     InternshipApplication,
 )
 from .admin_site import loopx_admin_site
@@ -213,62 +212,6 @@ class ContactEnquiryAdmin(LoopXApplicationAdminMixin, admin.ModelAdmin):
     )
 
 
-@admin.register(ProjectQuote, site=loopx_admin_site)
-class ProjectQuoteAdmin(LoopXApplicationAdminMixin, admin.ModelAdmin):
-    list_display = (
-        "reference",
-        "full_name",
-        "email",
-        "project_type",
-        "estimated_min",
-        "estimated_max",
-        "status_badge",
-        "created_at",
-    )
-    list_display_links = ("reference", "full_name")
-    list_filter = ("status", "project_type", "created_at")
-    search_fields = (
-        "reference",
-        "full_name",
-        "email",
-        "project_type",
-        "service",
-        "description",
-        "target_budget",
-    )
-    readonly_fields = ("reference", "created_at")
-    date_hierarchy = "created_at"
-    ordering = ("-created_at",)
-    list_per_page = 20
-
-    fieldsets = (
-        ("Client Information", {
-            "fields": ("reference", "full_name", "email"),
-        }),
-        ("Project Requirements", {
-            "fields": (
-                "project_type",
-                "service",
-                "features",
-                "description",
-            ),
-        }),
-        ("Budget & Timeline", {
-            "fields": (
-                "estimated_min",
-                "estimated_max",
-                "currency",
-                "target_budget",
-                "customer_bid",
-                "target_timeline",
-            ),
-        }),
-        ("Request Management", {
-            "fields": ("status", "created_at"),
-        }),
-    )
-
-
 @admin.register(InternshipApplication, site=loopx_admin_site)
 class InternshipApplicationAdmin(
     LoopXApplicationAdminMixin,
@@ -324,8 +267,9 @@ class InternshipApplicationAdmin(
     def resume_link(self, obj):
         if obj and obj.resume:
             return format_html(
-                '<a href="{}" target="_blank" rel="noopener noreferrer">'
+                '<a href="/admin/resumes/{}/download/" target="_blank" '
+                'rel="noopener noreferrer">'
                 'Open resume ↗</a>',
-                obj.resume.url,
+                obj.pk,
             )
         return "No resume uploaded"

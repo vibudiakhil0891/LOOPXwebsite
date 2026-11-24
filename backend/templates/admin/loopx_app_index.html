@@ -868,16 +868,12 @@
                 <span>One command center.</span>
             </h1>
             <p class="lx-hero-description">
-                Monitor incoming opportunities, manage internship applications,
-                review project enquiries and keep your LoopX operations moving
+                Monitor incoming enquiries and manage internship applications
                 from one unified workspace.
             </p>
             <div class="lx-actions">
                 <a class="lx-btn lx-btn-primary" href="{% url 'admin:applications_contactenquiry_changelist' %}">
                     <span>＋</span> View enquiries
-                </a>
-                <a class="lx-btn" href="{% url 'admin:applications_projectquote_changelist' %}">
-                    Project requests <span>↗</span>
                 </a>
             </div>
         </div>
@@ -909,17 +905,6 @@
                 {{ total_contacts|default:0 }}
             </div>
             <div class="lx-metric-foot"><strong>↗</strong> Total enquiries received</div>
-        </a>
-
-        <a class="lx-metric" href="{% url 'admin:applications_projectquote_changelist' %}">
-            <div class="lx-metric-top">
-                <span class="lx-metric-label">Project requests</span>
-                <span class="lx-metric-icon">◇</span>
-            </div>
-            <div class="lx-metric-value" data-count="{{ total_quotes|default:0 }}">
-                {{ total_quotes|default:0 }}
-            </div>
-            <div class="lx-metric-foot"><strong>↗</strong> Business opportunities</div>
         </a>
 
         <a class="lx-metric" href="{% url 'admin:applications_internshipapplication_changelist' %}">
@@ -1031,15 +1016,6 @@
                     <span class="lx-quick-arrow">›</span>
                 </a>
 
-                <a class="lx-quick-link" href="{% url 'admin:applications_projectquote_changelist' %}">
-                    <span class="lx-quick-icon">◇</span>
-                    <span class="lx-quick-copy">
-                        <span class="lx-quick-title">Project requests</span>
-                        <span class="lx-quick-desc">Review project requirements</span>
-                    </span>
-                    <span class="lx-quick-arrow">›</span>
-                </a>
-
                 <a class="lx-quick-link" href="{% url 'admin:applications_internshipapplication_changelist' %}">
                     <span class="lx-quick-icon">⌘</span>
                     <span class="lx-quick-copy">
@@ -1068,14 +1044,6 @@
             <span>
                 <span class="lx-shortcut-title">Customer pipeline</span>
                 <span class="lx-shortcut-subtitle">Track incoming enquiries</span>
-            </span>
-        </a>
-
-        <a class="lx-shortcut" href="{% url 'admin:applications_projectquote_changelist' %}">
-            <span class="lx-shortcut-icon">◈</span>
-            <span>
-                <span class="lx-shortcut-title">Project opportunities</span>
-                <span class="lx-shortcut-subtitle">Explore new business requests</span>
             </span>
         </a>
 

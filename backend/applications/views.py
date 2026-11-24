@@ -14,7 +14,6 @@ from google.genai import types
 
 from .serializers import (
     ContactEnquirySerializer,
-    ProjectQuoteSerializer,
     InternshipApplicationSerializer,
 )
 
@@ -31,17 +30,6 @@ class ContactEnquiryCreateView(CreateAPIView):
     serializer_class = ContactEnquirySerializer
     permission_classes = [AllowAny]
     throttle_scope = "contact"
-
-
-# ============================================================
-# PROJECT QUOTE API
-# POST /api/quotes/
-# ============================================================
-
-class ProjectQuoteCreateView(CreateAPIView):
-    serializer_class = ProjectQuoteSerializer
-    permission_classes = [AllowAny]
-    throttle_scope = "quotes"
 
 
 # ============================================================
@@ -93,6 +81,8 @@ class LoopXAIChatView(APIView):
 
         if not isinstance(history, list):
             history = []
+        if len(history) > 10:
+            history = history[-10:]
 
         # 3. LoopX Technologies system instructions
         system_prompt = """
