@@ -1,50 +1,54 @@
 
-"""
-Django settings for LoopX Technologies.
-Supports local development and Render deployment.
-"""
-
 from pathlib import Path
 import os
+
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
-# --------------------------------------------------
-# Base directory
-# --------------------------------------------------
+
+# ==================================================
+# BASE DIRECTORY
+# ==================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# --------------------------------------------------
-# Security settings
-# --------------------------------------------------
+
+# ==================================================
+# SECURITY SETTINGS
+# ==================================================
 
 SECRET_KEY = os.environ.get("SECRET_KEY")
+
 if not SECRET_KEY:
-    raise ImproperlyConfigured("Set SECRET_KEY in the backend environment.")
+    raise ImproperlyConfigured(
+        "Set SECRET_KEY in the backend environment."
+    )
 
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
-        "ALLOWED_HOSTS", "localhost,127.0.0.1"
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1",
     ).split(",")
     if host.strip()
 ]
 
-# Render automatically provides this variable for web services.
+# Render hostname
 render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+
 if render_hostname and render_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(render_hostname)
 
-# --------------------------------------------------
-# Database
-# --------------------------------------------------
 
-# Use PostgreSQL when DATABASE_URL is configured on Render.
-# Otherwise, use your existing local SQLite database.
-if os.environ.get("DATABASE_URL"):
+# ==================================================
+# DATABASE
+# ==================================================
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.config(
             conn_max_age=600,
@@ -59,9 +63,10 @@ else:
         }
     }
 
-# --------------------------------------------------
-# Applications
-# --------------------------------------------------
+
+# ==================================================
+# APPLICATIONS
+# ==================================================
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -70,39 +75,54 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
     "rest_framework",
     "corsheaders",
+
     "applications",
 ]
 
-# --------------------------------------------------
-# Middleware
-# --------------------------------------------------
+
+# ==================================================
+# MIDDLEWARE
+# ==================================================
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+
     "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
+
     "corsheaders.middleware.CorsMiddleware",
+
     "django.middleware.common.CommonMiddleware",
+
     "django.middleware.csrf.CsrfViewMiddleware",
+
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+
     "django.contrib.messages.middleware.MessageMiddleware",
+
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+
 ROOT_URLCONF = "config.urls"
 
-# --------------------------------------------------
-# Templates
-# --------------------------------------------------
 
+# ==================================================
+# TEMPLATES
+# ==================================================
 
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
+
         "DIRS": [BASE_DIR / "templates"],
+
         "APP_DIRS": True,
+
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
@@ -116,9 +136,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# --------------------------------------------------
-# Password validation
-# --------------------------------------------------
+
+# ==================================================
+# PASSWORD VALIDATION
+# ==================================================
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -147,34 +168,56 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# --------------------------------------------------
-# Internationalization
-# --------------------------------------------------
+
+# ==================================================
+# INTERNATIONALIZATION
+# ==================================================
 
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "Asia/Kolkata"
+
 USE_I18N = True
+
 USE_TZ = True
 
-# --------------------------------------------------
-# Static files and uploaded resumes
-# --------------------------------------------------
+
+# ==================================================
+# STATIC FILES
+# ==================================================
 
 STATIC_URL = "/static/"
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Locally, retain the existing backend-relative upload location.
-# On Render, set MEDIA_ROOT to the persistent disk mount path.
-MEDIA_URL = "/media/"
-MEDIA_ROOT = Path(
-    os.environ.get("MEDIA_ROOT", str(BASE_DIR))
-)
-DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
-FILE_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 
-# --------------------------------------------------
-# CORS: allow the LoopX website and local development
-# --------------------------------------------------
+# ==================================================
+# MEDIA / RESUME UPLOAD SETTINGS
+# ==================================================
+
+MEDIA_URL = "/media/"
+
+MEDIA_ROOT = Path(
+    os.environ.get(
+        "MEDIA_ROOT",
+        str(BASE_DIR / "media"),
+    )
+)
+
+
+# Maximum size held in memory for an uploaded file: 2 MB.
+FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
+
+# Maximum size of non-file request data: 7 MB.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 7 * 1024 * 1024
+
+# Maximum number of form fields in a request.
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 100
+
+
+# ==================================================
+# CORS SETTINGS
+# ==================================================
 
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
@@ -190,9 +233,10 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 
-# --------------------------------------------------
-# CSRF trusted origins
-# --------------------------------------------------
+
+# ==================================================
+# CSRF TRUSTED ORIGINS
+# ==================================================
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
@@ -208,9 +252,10 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
-# --------------------------------------------------
-# Email
-# --------------------------------------------------
+
+# ==================================================
+# EMAIL CONFIGURATION
+# ==================================================
 
 DEFAULT_FROM_EMAIL = os.environ.get(
     "DEFAULT_FROM_EMAIL",
@@ -218,34 +263,62 @@ DEFAULT_FROM_EMAIL = os.environ.get(
 )
 
 if DEBUG:
+
     EMAIL_BACKEND = (
         "django.core.mail.backends.console.EmailBackend"
     )
+
 else:
+
     EMAIL_BACKEND = os.environ.get(
         "EMAIL_BACKEND",
         "django.core.mail.backends.smtp.EmailBackend",
     )
-    EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
-    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
-    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
-    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
-    EMAIL_USE_TLS = (
-        os.environ.get("EMAIL_USE_TLS", "True").lower() == "true"
-    )
-    EMAIL_USE_SSL = (
-        os.environ.get("EMAIL_USE_SSL", "False").lower() == "true"
-    )
-    EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "30"))
 
-# --------------------------------------------------
-# API throttling
-# --------------------------------------------------
+    EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+
+    EMAIL_PORT = int(
+        os.environ.get("EMAIL_PORT", "587")
+    )
+
+    EMAIL_HOST_USER = os.environ.get(
+        "EMAIL_HOST_USER",
+        "",
+    )
+
+    EMAIL_HOST_PASSWORD = os.environ.get(
+        "EMAIL_HOST_PASSWORD",
+        "",
+    )
+
+    EMAIL_USE_TLS = (
+        os.environ.get(
+            "EMAIL_USE_TLS",
+            "True",
+        ).lower() == "true"
+    )
+
+    EMAIL_USE_SSL = (
+        os.environ.get(
+            "EMAIL_USE_SSL",
+            "False",
+        ).lower() == "true"
+    )
+
+    EMAIL_TIMEOUT = int(
+        os.environ.get("EMAIL_TIMEOUT", "30")
+    )
+
+
+# ==================================================
+# DJANGO REST FRAMEWORK
+# ==================================================
 
 REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.ScopedRateThrottle",
     ],
+
     "DEFAULT_THROTTLE_RATES": {
         "contact": "5/hour",
         "internship": "5/hour",
@@ -253,37 +326,60 @@ REST_FRAMEWORK = {
     },
 }
 
-# --------------------------------------------------
-# Production security
-# --------------------------------------------------
+
+# ==================================================
+# PRODUCTION SECURITY
+# ==================================================
 
 SESSION_COOKIE_SECURE = not DEBUG
+
 CSRF_COOKIE_SECURE = not DEBUG
+
 SECURE_CONTENT_TYPE_NOSNIFF = True
+
 SECURE_REFERRER_POLICY = "same-origin"
+
 X_FRAME_OPTIONS = "DENY"
 
+
 if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https",
+    )
+
     SECURE_SSL_REDIRECT = (
-        os.environ.get("SECURE_SSL_REDIRECT", "True").lower() == "true"
+        os.environ.get(
+            "SECURE_SSL_REDIRECT",
+            "True",
+        ).lower() == "true"
     )
+
     SECURE_HSTS_SECONDS = int(
-        os.environ.get("SECURE_HSTS_SECONDS", "31536000")
+        os.environ.get(
+            "SECURE_HSTS_SECONDS",
+            "31536000",
+        )
     )
+
     SECURE_HSTS_INCLUDE_SUBDOMAINS = (
         os.environ.get(
             "SECURE_HSTS_INCLUDE_SUBDOMAINS",
             "False",
         ).lower() == "true"
     )
+
     SECURE_HSTS_PRELOAD = (
-        os.environ.get("SECURE_HSTS_PRELOAD", "False").lower()
-        == "true"
+        os.environ.get(
+            "SECURE_HSTS_PRELOAD",
+            "False",
+        ).lower() == "true"
     )
 
-# --------------------------------------------------
-# Default primary key
-# --------------------------------------------------
+
+# ==================================================
+# DEFAULT PRIMARY KEY
+# ==================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

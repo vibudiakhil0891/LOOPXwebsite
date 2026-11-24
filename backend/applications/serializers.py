@@ -1,248 +1,227 @@
 
-import http.client
-import json
 import os
-from pathlib import Path
-import secrets
-import urllib.error
-import urllib.parse
-import urllib.request
 import zipfile
+from pathlib import Path
+
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 
 from rest_framework import serializers
-from .models import (
-    ContactEnquiry,
-    InternshipApplication,
-)
+from rest_framework.exceptions import ValidationError
 
 
-class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
-    def redirect_request(
-        self,
-        request,
-        response,
-        code,
-        message,
-        headers,
-        new_url,
-    ):
-        return None
+MAX_RESUME_SIZE = 5 * 1024 * 1024
+MAX_DOCX_UNCOMPRESSED_SIZE = 20 * 1024 * 1024
+MAX_DOCX_FILES = 4096
+MAX_XML_SIZE = 5 * 1024 * 1024
 
 
-def _open_scanner_request(request, timeout):
-    opener = urllib.request.build_opener(_NoRedirectHandler)
-    return opener.open(request, timeout=timeout)
+def validate_docx_archive(uploaded_file):
+    """
+    Validate DOCX ZIP structure and XML.
+    This is structural validation, NOT malware scanning.
+    """
 
-
-def _scan_resume(value):
-    scanner_url = os.environ.get("RESUME_SCANNER_URL", "").strip()
-    scanner_token = os.environ.get("RESUME_SCANNER_TOKEN", "").strip()
-    try:
-        parsed_url = urllib.parse.urlsplit(scanner_url)
-        timeout = int(os.environ.get("RESUME_SCANNER_TIMEOUT", "15"))
-        parsed_url.port
-    except ValueError as error:
-        raise serializers.ValidationError(
-            "Resume scanner configuration is invalid."
-        ) from error
-
-    if (
-        parsed_url.scheme != "https"
-        or not parsed_url.hostname
-        or parsed_url.username is not None
-        or parsed_url.password is not None
-        or len(scanner_token) < 32
-        or timeout < 1
-        or timeout > 60
-    ):
-        raise serializers.ValidationError(
-            "Secure resume scanning is not configured."
-        )
-
-    boundary = secrets.token_hex(16)
-    filename = (
-        Path(value.name).name
-        .replace('"', "_")
-        .replace("\r", "_")
-        .replace("\n", "_")
-    )
-    value.seek(0)
-    try:
-        content = value.read()
-    finally:
-        value.seek(0)
-
-    body = (
-        f"--{boundary}\r\n"
-        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
-        "Content-Type: application/octet-stream\r\n\r\n"
-    ).encode("utf-8") + content + f"\r\n--{boundary}--\r\n".encode("utf-8")
-    request = urllib.request.Request(
-        scanner_url,
-        data=body,
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {scanner_token}",
-            "Content-Type": f"multipart/form-data; boundary={boundary}",
-        },
-    )
+    uploaded_file.seek(0)
 
     try:
-        with _open_scanner_request(request, timeout=timeout) as response:
-            response_body = response.read(4097)
-        if len(response_body) > 4096:
-            raise ValueError("Scanner response is too large.")
-        scan_result = json.loads(response_body.decode("utf-8"))
-    except (
-        urllib.error.URLError,
-        http.client.HTTPException,
-        TimeoutError,
-        json.JSONDecodeError,
-        UnicodeDecodeError,
-        OSError,
-        ValueError,
-    ) as error:
-        raise serializers.ValidationError(
-            "Resume malware scanning is temporarily unavailable."
-        ) from error
+        with zipfile.ZipFile(uploaded_file, "r") as archive:
 
-    if not isinstance(scan_result, dict):
-        raise serializers.ValidationError(
-            "Resume malware scanning returned an invalid result."
-        )
+            files = archive.infolist()
 
-    scan_status = str(scan_result.get("status", "")).lower()
-    is_malicious = (
-        scan_result.get("infected") is True
-        or scan_result.get("malicious") is True
-        or scan_status in {"infected", "malicious", "threat"}
-    )
-    if (
-        scan_result.get("clean") is not True
-        or scan_status != "clean"
-        or is_malicious
-    ):
-        raise serializers.ValidationError(
-            "The uploaded resume did not pass the malware scan and was rejected."
-        )
+            if not files or len(files) > MAX_DOCX_FILES:
+                raise ValidationError("Invalid DOCX document.")
 
+            required_files = {
+                "[Content_Types].xml",
+                "word/document.xml",
+            }
 
-class ContactEnquirySerializer(serializers.ModelSerializer):
-    def validate_name(self, value):
-        if len(value.strip()) < 2:
-            raise serializers.ValidationError(
-                "Enter a valid name."
-            )
-        return value.strip()
+            names = set()
+            total_uncompressed = 0
 
-    def validate_message(self, value):
-        value = value.strip()
-        if not value:
-            raise serializers.ValidationError(
-                "Enter a message."
-            )
-        if len(value) > 5000:
-            raise serializers.ValidationError(
-                "Message must be 5000 characters or fewer."
-            )
-        return value
+            for info in files:
+                name = info.filename
+                normalized = name.replace("\\", "/")
+                parts = normalized.split("/")
 
-    class Meta:
-        model = ContactEnquiry
-        fields = "__all__"
-        read_only_fields = ["id", "status", "created_at"]
-
-
-class InternshipApplicationSerializer(serializers.ModelSerializer):
-    resume = serializers.FileField(write_only=True)
-
-    class Meta:
-        model = InternshipApplication
-        fields = [
-            "id",
-            "full_name",
-            "email",
-            "phone",
-            "college",
-            "degree",
-            "graduation_year",
-            "domain",
-            "duration",
-            "cover_letter",
-            "resume",
-            "status",
-            "created_at",
-        ]
-        read_only_fields = ["id", "status", "created_at"]
-
-    def validate_resume(self, value):
-        extension = Path(value.name).suffix.lower()
-        allowed_extensions = {".pdf", ".doc", ".docx"}
-
-        if extension not in allowed_extensions:
-            raise serializers.ValidationError(
-                "Upload a PDF, DOC, or DOCX resume."
-            )
-
-        if value.size > 5 * 1024 * 1024:
-            raise serializers.ValidationError(
-                "Resume must be smaller than 5 MB."
-            )
-
-        value.seek(0)
-        signature = value.read(8)
-        value.seek(0)
-
-        if extension == ".pdf" and not signature.startswith(b"%PDF-"):
-            raise serializers.ValidationError(
-                "The uploaded file is not a valid PDF."
-            )
-
-        if extension == ".doc" and signature != b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
-            raise serializers.ValidationError(
-                "The uploaded file is not a valid DOC document."
-            )
-
-        if extension == ".docx":
-            try:
-                with zipfile.ZipFile(value) as document:
-                    entries = document.infolist()
-                    document_files = set(document.namelist())
-                    total_uncompressed_size = sum(
-                        item.file_size for item in document.infolist()
+                # Reject unsafe archive paths.
+                if (
+                    normalized.startswith("/")
+                    or ".." in parts
+                    or "\x00" in name
+                ):
+                    raise ValidationError(
+                        "Unsafe DOCX archive structure."
                     )
 
-                    if (
-                        len(entries) > 4096
-                        or "[Content_Types].xml" not in document_files
-                        or "word/document.xml" not in document_files
-                        or total_uncompressed_size > 20 * 1024 * 1024
-                        or document.testzip() is not None
-                    ):
-                        raise serializers.ValidationError(
-                            "The uploaded file is not a valid DOCX document."
+                # Reject duplicate entries.
+                if name in names:
+                    raise ValidationError(
+                        "DOCX contains duplicate entries."
+                    )
+
+                names.add(name)
+
+                # Reject encrypted files.
+                if info.flag_bits & 0x1:
+                    raise ValidationError(
+                        "Encrypted DOCX files are not accepted."
+                    )
+
+                # Reject symbolic links.
+                unix_mode = (info.external_attr >> 16) & 0xFFFF
+
+                if (unix_mode & 0o170000) == 0o120000:
+                    raise ValidationError(
+                        "Invalid DOCX archive entry."
+                    )
+
+                total_uncompressed += info.file_size
+
+                if total_uncompressed > MAX_DOCX_UNCOMPRESSED_SIZE:
+                    raise ValidationError(
+                        "DOCX expands beyond the allowed size."
+                    )
+
+                # Reject suspicious compression ratios.
+                if info.file_size > 0 and info.compress_size == 0:
+                    raise ValidationError(
+                        "Suspicious DOCX compression."
+                    )
+
+                if (
+                    info.compress_size > 0
+                    and info.file_size / info.compress_size > 100
+                ):
+                    raise ValidationError(
+                        "Suspicious DOCX compression ratio."
+                    )
+
+                # Reject macro-enabled content.
+                if "vbaproject.bin" in name.lower():
+                    raise ValidationError(
+                        "Macro-enabled documents are not accepted."
+                    )
+
+                # Reject embedded executable or OLE objects.
+                lower_name = normalized.lower()
+
+                if (
+                    lower_name.startswith("word/embeddings/")
+                    or lower_name.startswith("word/activex/")
+                ):
+                    raise ValidationError(
+                        "Embedded objects are not accepted."
+                    )
+
+            if not required_files.issubset(names):
+                raise ValidationError(
+                    "Invalid DOCX document structure."
+                )
+
+            # Validate XML files safely.
+            for info in files:
+
+                lower_name = info.filename.lower()
+
+                if lower_name.endswith((".xml", ".rels")):
+
+                    if info.file_size > MAX_XML_SIZE:
+                        raise ValidationError(
+                            "DOCX XML file is too large."
                         )
-            except (
-                EOFError,
-                NotImplementedError,
-                OSError,
-                RuntimeError,
-                zipfile.BadZipFile,
-                zipfile.LargeZipFile,
-            ) as error:
-                raise serializers.ValidationError(
-                    "The uploaded file is not a valid DOCX document."
-                ) from error
-            finally:
-                value.seek(0)
 
-        _scan_resume(value)
+                    try:
+                        xml_content = archive.read(info)
+                        ET.fromstring(xml_content)
 
-        return value
+                    except (ET.ParseError, DefusedXmlException):
+                        raise ValidationError(
+                            "DOCX contains invalid or unsafe XML."
+                        )
 
-    def validate_graduation_year(self, value):
-        if value < 2000 or value > 2100:
-            raise serializers.ValidationError(
-                "Enter a valid graduation year."
+            # Verify archive CRC integrity.
+            if archive.testzip() is not None:
+                raise ValidationError(
+                    "DOCX archive is corrupted."
+                )
+
+    except zipfile.BadZipFile:
+        raise ValidationError(
+            "Invalid or corrupted DOCX file."
+        )
+
+    except (OSError, RuntimeError, ValueError, zipfile.LargeZipFile):
+        raise ValidationError(
+            "Unable to validate DOCX file."
+        )
+
+    finally:
+        uploaded_file.seek(0)
+
+
+# Add this method inside your existing InternshipApplicationSerializer.
+
+def validate_resume(self, value):
+
+    allowed_extensions = {
+        ".pdf",
+        ".doc",
+        ".docx",
+    }
+
+    extension = Path(value.name).suffix.lower()
+
+    # Validate extension.
+    if extension not in allowed_extensions:
+        raise ValidationError(
+            "Only PDF, DOC and DOCX resume files are allowed."
+        )
+
+    # Validate empty files.
+    if value.size <= 0:
+        raise ValidationError(
+            "The uploaded resume is empty."
+        )
+
+    # Validate maximum file size.
+    if value.size > MAX_RESUME_SIZE:
+        raise ValidationError(
+            "Resume size must not exceed 5 MB."
+        )
+
+    value.seek(0)
+    file_header = value.read(8)
+
+    # PDF validation.
+    if extension == ".pdf":
+
+        if not file_header.startswith(b"%PDF-"):
+            raise ValidationError(
+                "Invalid PDF file."
             )
-        return value
+
+    # Legacy Microsoft Word DOC validation.
+    elif extension == ".doc":
+
+        expected_signature = bytes.fromhex(
+            "D0CF11E0A1B11AE1"
+        )
+
+        if file_header != expected_signature:
+            raise ValidationError(
+                "Invalid DOC file."
+            )
+
+    # Microsoft Word DOCX validation.
+    elif extension == ".docx":
+
+        validate_docx_archive(value)
+
+    value.seek(0)
+
+    # No malware scanner is configured.
+    # Only structural validation is performed.
+
+    return value
