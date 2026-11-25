@@ -20880,3 +20880,1083 @@ img {
     background: #eff6ff !important;
   }
 }
+
+/* =====================================================
+   LOOPX TECHNOLOGIES — GLOBAL HEADER FIX
+   Add this at the VERY BOTTOM of your main CSS file
+===================================================== */
+
+/* Prevent page-level layout from clipping the header */
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Main header */
+header,
+.site-header,
+.main-header,
+.navbar,
+nav.navbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99999 !important;
+  width: 100%;
+  max-width: 100%;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Keep header visible during page transitions */
+.site-header,
+.main-header {
+  display: block !important;
+}
+
+/* Navigation container */
+.site-header .container,
+.main-header .container,
+.navbar .container,
+.nav-container {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Prevent header elements from disappearing */
+header *,
+.site-header *,
+.main-header *,
+.navbar * {
+  visibility: visible;
+}
+
+/* Avoid clipping sticky header through parent containers */
+#root,
+#app,
+.App,
+.app,
+main {
+  overflow: visible;
+}
+
+/* Anchor navigation spacing */
+section[id],
+div[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Mobile header */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  header,
+  .site-header,
+  .main-header,
+  .navbar,
+  nav.navbar {
+    top: 0 !important;
+    z-index: 99999 !important;
+    max-width: 100%;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* Ensure header remains above page content */
+.site-header,
+.main-header,
+header {
+  isolation: isolate;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* =========================================
+   LOOPX GLOBAL PAGE ALIGNMENT FIX
+========================================= */
+
+html {
+  width: 100%;
+  margin: 0;
+  scroll-padding-top: 90px;
+}
+
+body {
+  width: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.site-content {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.site-content main {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.site-content main>section,
+.site-content main>div>section {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Prevent sections from being hidden behind sticky header */
+.site-content section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Keep images from pushing page wider */
+.site-content img,
+.site-content video {
+  max-width: 100%;
+}
+
+/* Keep normal content centered, not stretched */
+.site-content .container,
+.site-content .section-container {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================
+   LOOPX MOBILE NAV SCROLLBAR
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .main-nav {
+    scrollbar-width: thin;
+    scrollbar-color: #2563EB transparent;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .main-nav::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .main-nav::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,
+        #2563EB,
+        #FF8A00);
+    border-radius: 20px;
+  }
+
+  .main-nav::-webkit-scrollbar-thumb:hover {
+    background: #FF8A00;
+  }
+
+}
+
+/* ==========================================
+   LOOPX — HIDE MOBILE NAV SCROLLBAR
+   Keep scrolling functional, hide scrollbar
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .main-nav,
+  .main-nav.nav-open,
+  .nav-dropdown-menu,
+  .nav-item,
+  .nav-list,
+  .header-inner {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .main-nav::-webkit-scrollbar,
+  .main-nav.nav-open::-webkit-scrollbar,
+  .nav-dropdown-menu::-webkit-scrollbar,
+  .nav-item::-webkit-scrollbar,
+  .nav-list::-webkit-scrollbar,
+  .header-inner::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+
+}
+
+/* ==========================================
+   LOOPX MOBILE NAV SCROLLBAR OVERRIDE
+   Override existing .main-nav rules
+========================================== */
+
+@media (max-width: 1100px) {
+  .main-nav {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    overflow-x: hidden !important;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .main-nav::-webkit-scrollbar-track,
+  .main-nav::-webkit-scrollbar-thumb,
+  .main-nav::-webkit-scrollbar-corner {
+    background: transparent !important;
+    border: none !important;
+  }
+}
+
+/* LOOPX — Completely hide scrollbar on mobile navigation */
+
+@media (max-width: 1100px) {
+
+  .main-nav,
+  .main-nav.nav-open,
+  .main-nav *,
+  .nav-dropdown-menu {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .main-nav::-webkit-scrollbar,
+  .main-nav.nav-open::-webkit-scrollbar,
+  .main-nav *::-webkit-scrollbar,
+  .nav-dropdown-menu::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+/* ==========================================
+   LOOPX MOBILE NAV — HAMBURGER VISIBILITY FIX
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+  }
+
+  .header-inner.container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .menu-toggle {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 10003 !important;
+    flex-shrink: 0 !important;
+    cursor: pointer;
+  }
+
+  .main-nav {
+    display: none !important;
+  }
+
+  .main-nav.nav-open {
+    display: flex !important;
+  }
+}
+
+/* MOBILE HAMBURGER VISIBILITY FIX */
+@media (max-width: 900px) {
+  .site-header .menu-toggle span {
+    background-color: #FF8A00 !important;
+  }
+}
+
+
+/* ==========================================================
+   LOOPX CAREERS — LIGHT LAVENDER / SOFT WHITE THEME
+   Scoped to Careers section only
+   ========================================================== */
+
+.careers-section {
+  --career-lavender: #f1edff;
+  --career-lavender-soft: #f8f6ff;
+  --career-lavender-border: #e4ddfb;
+  --career-white: #ffffff;
+  --career-navy: #101b35;
+  --career-text: #47516a;
+  --career-muted: #778199;
+  --career-blue: #2563eb;
+  --career-orange: #ff8a00;
+
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,
+      #f6f3ff 0%,
+      #f1edff 48%,
+      #faf9ff 100%);
+  color: var(--career-navy);
+}
+
+/* Subtle decorative glow */
+.careers-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  right: -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(183, 164, 255, 0.18),
+      rgba(183, 164, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.careers-section::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  bottom: -170px;
+  left: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(37, 99, 235, 0.06),
+      transparent 70%);
+  pointer-events: none;
+}
+
+/* Main layout */
+.careers-section .careers-layout {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  gap: 72px;
+}
+
+/* ==========================================================
+   LEFT CONTENT
+   ========================================================== */
+
+.careers-section .careers-copy {
+  max-width: 540px;
+}
+
+.careers-section .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #6d5acb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.careers-section .careers-copy .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  border-radius: 10px;
+  background: var(--career-orange);
+}
+
+.careers-section .careers-copy h2 {
+  color: var(--career-navy);
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2.4px;
+  margin: 22px 0 24px;
+}
+
+.careers-section .careers-copy h2 span {
+  color: var(--career-blue);
+}
+
+.careers-section .careers-copy>p {
+  max-width: 470px;
+  color: var(--career-text);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+/* Careers CTA */
+.careers-section .careers-copy .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 14px 24px;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.15);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.careers-section .careers-copy .button-primary span {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.careers-section .careers-copy .button-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(37, 99, 235, 0.22);
+}
+
+.careers-section .careers-copy .button-primary:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================================
+   CAREER PANEL
+   ========================================================== */
+
+.careers-section .career-panel {
+  width: 100%;
+  position: relative;
+  padding: 30px;
+  border: 1px solid rgba(226, 219, 248, 0.95);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 55px rgba(73, 57, 130, 0.07),
+    0 3px 12px rgba(73, 57, 130, 0.035);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Panel heading */
+.careers-section .career-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 25px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eeeaf8;
+}
+
+.careers-section .career-panel-heading .eyebrow {
+  color: #8a78d7;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.careers-section .career-panel-heading h3 {
+  color: var(--career-navy);
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  line-height: 1.35;
+  margin: 9px 0 0;
+}
+
+.careers-section .career-heading-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e8e1fb;
+  border-radius: 12px;
+  background: #f5f1ff;
+  color: #7662d3;
+  font-size: 19px;
+}
+
+/* ==========================================================
+   CAREER ROWS
+   ========================================================== */
+
+.careers-section .career-row {
+  position: relative;
+  width: 100%;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 16px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-bottom: 1px solid #f0edf8;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--career-navy);
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.careers-section .career-row:last-of-type {
+  border-bottom-color: transparent;
+}
+
+.careers-section .career-row-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 36px;
+  height: 34px;
+  border: 1px solid #eae5f8;
+  border-radius: 9px;
+  background: #f8f6fc;
+  color: #9589b9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.careers-section .career-row:hover {
+  transform: translateX(4px);
+  border-color: #e5dcff;
+  background: #f7f4ff;
+  box-shadow: 0 5px 15px rgba(110, 85, 190, 0.045);
+}
+
+.careers-section .career-row:hover .career-row-number {
+  border-color: #d9ccff;
+  background: #ece5ff;
+  color: #7158ca;
+}
+
+.careers-section .career-row:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 3px;
+}
+
+/* Availability note */
+.careers-section .career-panel .small-note {
+  color: var(--career-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 22px 2px 0;
+}
+
+/* ==========================================================
+   CAREER DETAILS MODAL
+   ========================================================== */
+
+.careers-section .service-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(19, 24, 48, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.careers-section .service-modal {
+  position: relative;
+  width: min(100%, 600px);
+  max-height: min(85vh, 820px);
+  overflow-y: auto;
+  padding: 38px;
+  border: 1px solid #e9e2fb;
+  border-radius: 22px;
+  background: #ffffff;
+  color: var(--career-navy);
+  box-shadow: 0 25px 90px rgba(20, 20, 50, 0.2);
+  scrollbar-width: thin;
+  scrollbar-color: #d3c6f3 #faf9ff;
+}
+
+/* Modal close button */
+.careers-section .service-modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e9e3f6;
+  border-radius: 11px;
+  background: #f8f6ff;
+  color: #4c4763;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.careers-section .service-modal-close:hover {
+  transform: rotate(90deg);
+  background: #eee8ff;
+  color: #6b50c8;
+}
+
+/* Modal heading and description */
+.careers-section .service-modal>.eyebrow {
+  color: #8069cc;
+  margin-bottom: 12px;
+}
+
+.careers-section .service-modal h2 {
+  color: var(--career-navy);
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin: 10px 0 18px;
+}
+
+.careers-section .service-modal>p {
+  color: var(--career-text);
+  font-size: 14px;
+  line-height: 1.85;
+  margin: 0 0 22px;
+}
+
+.careers-section .service-modal h3 {
+  color: var(--career-navy);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  margin: 26px 0 13px;
+}
+
+/* Skill tags */
+.careers-section .service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 22px;
+}
+
+.careers-section .service-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid #e6defb;
+  border-radius: 8px;
+  background: #f5f1ff;
+  color: #6350b3;
+  font-size: 12px;
+  font-weight: 650;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.careers-section .service-tag:hover {
+  border-color: #d2c4fa;
+  background: #eee8ff;
+}
+
+/* Modal lists */
+.careers-section .service-modal ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 0;
+  margin: 0 0 20px;
+  list-style: none;
+}
+
+.careers-section .service-modal ul li {
+  position: relative;
+  padding-left: 23px;
+  color: #4b5670;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.careers-section .service-modal ul li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--career-blue);
+  box-shadow: 0 0 0 4px #edf2ff;
+}
+
+/* Modal disclaimer */
+.careers-section .service-modal .small-note {
+  padding: 12px 15px;
+  border: 1px solid #eee8fb;
+  border-radius: 10px;
+  background: #faf8ff;
+  color: #827b98;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+/* Modal enquiry button */
+.careers-section .service-modal .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-height: 48px;
+  padding: 13px 20px;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.14);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.careers-section .service-modal .button-primary:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+  box-shadow: 0 11px 24px rgba(37, 99, 235, 0.2);
+}
+
+/* ==========================================================
+   TABLET RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1024px) {
+  .careers-section .careers-layout {
+    gap: 42px;
+  }
+
+  .careers-section .career-panel {
+    padding: 25px;
+  }
+
+  .careers-section .careers-copy h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    letter-spacing: -1.8px;
+  }
+}
+
+/* ==========================================================
+   MOBILE RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .careers-section {
+    background: linear-gradient(180deg,
+        #f2eeff 0%,
+        #f8f6ff 55%,
+        #ffffff 100%);
+  }
+
+  .careers-section .careers-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
+  }
+
+  .careers-section .careers-copy {
+    max-width: none;
+  }
+
+  .careers-section .careers-copy h2 {
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -1.7px;
+    margin-top: 18px;
+    margin-bottom: 20px;
+  }
+
+  .careers-section .careers-copy>p {
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 25px;
+  }
+
+  .careers-section .careers-copy .button-primary {
+    min-height: 48px;
+    padding: 13px 19px;
+    font-size: 13px;
+  }
+
+  .careers-section .career-panel {
+    padding: 21px 17px;
+    border-radius: 17px;
+    background: #ffffff;
+  }
+
+  .careers-section .career-panel-heading {
+    padding-bottom: 20px;
+    margin-bottom: 8px;
+  }
+
+  .careers-section .career-panel-heading h3 {
+    font-size: 19px;
+  }
+
+  .careers-section .career-heading-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .careers-section .career-row {
+    min-height: 61px;
+    gap: 13px;
+    padding: 12px 9px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .careers-section .career-row-number {
+    min-width: 33px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .careers-section .career-panel .small-note {
+    font-size: 10.5px;
+    margin-top: 18px;
+  }
+
+  /* Mobile modal */
+  .careers-section .service-modal-backdrop {
+    align-items: center;
+    padding: 14px;
+  }
+
+  .careers-section .service-modal {
+    width: 100%;
+    max-height: 88vh;
+    padding: 28px 21px;
+    border-radius: 17px;
+  }
+
+  .careers-section .service-modal h2 {
+    font-size: 27px;
+    padding-right: 25px;
+  }
+
+  .careers-section .service-modal>p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .careers-section .service-modal h3 {
+    font-size: 14px;
+    margin-top: 23px;
+  }
+
+  .careers-section .service-modal ul li {
+    font-size: 12.5px;
+  }
+
+  .careers-section .service-modal .button-primary {
+    width: 100%;
+  }
+}
+
+/* ==========================================================
+   SMALL MOBILE
+   ========================================================== */
+
+@media (max-width: 480px) {
+  .careers-section .careers-layout {
+    gap: 30px;
+  }
+
+  .careers-section .careers-copy h2 {
+    font-size: 36px;
+  }
+
+  .careers-section .career-panel {
+    padding: 18px 14px;
+  }
+
+  .careers-section .career-row {
+    min-height: 57px;
+    padding: 10px 7px;
+  }
+
+  .careers-section .career-panel-heading h3 {
+    font-size: 18px;
+  }
+
+  .careers-section .service-modal-backdrop {
+    padding: 10px;
+  }
+
+  .careers-section .service-modal {
+    padding: 26px 18px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .careers-section *,
+  .careers-section *::before,
+  .careers-section *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* ==========================================================
+   LOOPX CAREERS — MEDIUM LAVENDER THEME
+   ========================================================== */
+
+.careers-section {
+  background: linear-gradient(135deg,
+      #D4C5F5 0%,
+      #E5D9FA 48%,
+      #CEC0F0 100%) !important;
+  color: #101B35;
+}
+
+/* Lavender decorative glow */
+.careers-section::before {
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.34),
+      transparent 72%);
+}
+
+.careers-section::after {
+  background: radial-gradient(circle,
+      rgba(120, 87, 200, 0.13),
+      transparent 72%);
+}
+
+/* White career panel */
+.careers-section .career-panel {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 18px 45px rgba(74, 48, 126, 0.13) !important;
+}
+
+/* Career rows */
+.careers-section .career-row {
+  color: #101B35 !important;
+}
+
+.careers-section .career-row:hover {
+  background: #F1EAFF !important;
+  border-color: #E1D3FA !important;
+}
+
+/* Lavender row numbers */
+.careers-section .career-row-number {
+  background: #F1EAFF !important;
+  border-color: #E2D6FA !important;
+  color: #7155B8 !important;
+}
+
+/* Panel heading */
+.careers-section .career-panel-heading h3 {
+  color: #101B35 !important;
+}
+
+.careers-section .career-heading-icon {
+  background: #EDE5FF !important;
+  border-color: #DCCCF8 !important;
+  color: #7155B8 !important;
+}
+
+/* Lavender skill tags */
+.careers-section .service-tag {
+  background: #EDE5FF !important;
+  border-color: #DCCCF8 !important;
+  color: #6248A6 !important;
+}
+
+/* Modal stays clean white */
+.careers-section .service-modal {
+  background: #FFFFFF !important;
+  border-color: #E1D6F7 !important;
+}
+
+/* Modal lavender details */
+.careers-section .service-modal .small-note {
+  background: #F3EEFF !important;
+  border-color: #E6DDF8 !important;
+}
+
+/* Mobile background */
+@media (max-width: 768px) {
+  .careers-section {
+    background: linear-gradient(180deg,
+        #D4C5F5 0%,
+        #E5D9FA 55%,
+        #F4F0FF 100%) !important;
+  }
+
+  .careers-section .career-panel {
+    background: #FFFFFF !important;
+  }
+}

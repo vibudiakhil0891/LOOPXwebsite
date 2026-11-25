@@ -13,6 +13,9 @@ import {
   useLocation,
   useNavigate,
   useParams,
+  Outlet,
+
+
 } from "react-router-dom";
 import "./App.css";
 import { apiUrl } from "./api";
@@ -2396,148 +2399,153 @@ function Careers({ selectedCareer, setSelectedCareer }) {
 
   const careerDetails = {
     "Software Development": {
-      category: "Technology",
+      category: "Technology & Engineering",
       description:
-        "Explore software development opportunities involving business applications, web platforms, and custom software solutions.",
+        "Contribute to the design, development, and maintenance of scalable software solutions, business applications, and technology platforms.",
       skills: ["JavaScript", "React", "Python", "Django", "PostgreSQL"],
       capabilities: [
-        "Develop and maintain software applications",
-        "Build frontend interfaces and backend services",
-        "Integrate APIs and databases",
-        "Debug and improve application performance",
+        "Application development and software engineering",
+        "Frontend and backend implementation",
+        "REST API and database integration",
+        "Performance optimization and debugging",
       ],
       responsibilities: [
-        "Develop application features",
-        "Collaborate with team members",
-        "Test and maintain software",
-        "Document technical work",
+        "Develop and maintain application features",
+        "Collaborate on technical requirements and implementation",
+        "Perform testing, debugging, and code improvements",
+        "Maintain technical documentation and development standards",
       ],
     },
+
     "Web Development": {
-      category: "Technology",
+      category: "Digital Engineering",
       description:
-        "Explore opportunities to build responsive websites, web applications, and digital platforms.",
-      skills: ["HTML", "CSS", "JavaScript", "React"],
+        "Build modern digital experiences through responsive websites, interactive web applications, and scalable frontend solutions.",
+      skills: ["HTML5", "CSS3", "JavaScript", "React"],
       capabilities: [
-        "Responsive website development",
-        "Frontend implementation",
-        "API integration",
-        "Website maintenance",
+        "Responsive web development",
+        "Modern frontend architecture",
+        "API and backend integration",
+        "Cross-device compatibility and optimization",
       ],
       responsibilities: [
-        "Build and update web pages",
-        "Improve usability and responsiveness",
-        "Integrate frontend with backend APIs",
-        "Test website functionality",
+        "Develop responsive website interfaces",
+        "Implement user-focused web experiences",
+        "Integrate frontend applications with backend services",
+        "Maintain functionality, performance, and accessibility",
       ],
     },
+
     "Mobile App Development": {
-      category: "Technology",
+      category: "Mobile Engineering",
       description:
-        "Explore opportunities to develop mobile applications and cross-platform experiences.",
+        "Develop intuitive mobile applications and cross-platform digital solutions designed for performance, usability, and reliability.",
       skills: ["React Native", "JavaScript", "REST APIs"],
       capabilities: [
-        "Mobile interface development",
-        "Cross-platform application development",
-        "Backend API integration",
-        "Mobile application testing",
+        "Mobile application development",
+        "Cross-platform app implementation",
+        "API integration and data handling",
+        "Mobile testing and performance optimization",
       ],
       responsibilities: [
-        "Develop mobile features",
-        "Connect applications to backend services",
-        "Test mobile functionality",
-        "Improve application usability",
+        "Develop and maintain mobile application features",
+        "Integrate applications with backend services",
+        "Validate functionality across mobile devices",
+        "Improve application usability and performance",
       ],
     },
+
     "QA & Testing": {
-      category: "Quality Assurance",
+      category: "Quality Engineering",
       description:
-        "Explore software testing opportunities focused on application quality, reliability, and user experience.",
+        "Help deliver reliable software through structured testing, quality assurance processes, and continuous validation of application functionality.",
       skills: ["Manual Testing", "API Testing", "Regression Testing"],
       capabilities: [
         "Functional and regression testing",
-        "API testing",
-        "Cross-browser testing",
-        "Defect reporting and verification",
+        "API validation and testing",
+        "Cross-browser and compatibility testing",
+        "Defect identification and quality reporting",
       ],
       responsibilities: [
-        "Prepare and execute test cases",
-        "Report and verify defects",
-        "Validate application workflows",
-        "Document test results",
+        "Design and execute test cases",
+        "Identify, document, and track software defects",
+        "Validate fixes and application workflows",
+        "Prepare test reports and quality documentation",
       ],
     },
+
     "Recruitment & HR": {
-      category: "Talent & Workforce",
+      category: "People & Talent",
       description:
-        "Support talent acquisition, candidate screening, interview coordination, and recruitment operations.",
-      skills: ["Communication", "Candidate Screening", "Coordination"],
+        "Support workforce development and talent acquisition through candidate sourcing, recruitment coordination, and people-focused operational activities.",
+      skills: ["Talent Acquisition", "Communication", "Candidate Screening"],
       capabilities: [
-        "Candidate sourcing",
-        "Resume screening",
-        "Interview coordination",
-        "Recruitment process support",
+        "Talent sourcing and candidate identification",
+        "Resume evaluation and screening",
+        "Interview scheduling and coordination",
+        "Recruitment process administration",
       ],
       responsibilities: [
-        "Coordinate with candidates",
-        "Support recruitment activities",
-        "Maintain recruitment records",
-        "Assist hiring teams",
+        "Coordinate candidate communication",
+        "Assist recruitment and selection activities",
+        "Maintain candidate records and documentation",
+        "Support workforce planning and hiring operations",
       ],
     },
+
     "Business Development": {
-      category: "Business",
+      category: "Business Growth",
       description:
-        "Explore opportunities to support client relationships, business growth, and new opportunities.",
-      skills: ["Communication", "Research", "Client Relations"],
+        "Contribute to business growth initiatives by identifying opportunities, supporting client engagement, and strengthening relationships with prospective customers.",
+      skills: ["Market Research", "Client Relations", "Business Communication"],
       capabilities: [
-        "Business opportunity research",
-        "Client communication",
-        "Lead coordination",
-        "Business development support",
+        "Market and business opportunity research",
+        "Client relationship development",
+        "Lead generation and qualification",
+        "Proposal and business development support",
       ],
       responsibilities: [
-        "Research potential clients",
-        "Coordinate client enquiries",
-        "Support business proposals",
-        "Maintain follow-up records",
+        "Research potential clients and markets",
+        "Coordinate client enquiries and engagement",
+        "Assist with business proposals and presentations",
+        "Maintain lead tracking and follow-up activities",
       ],
     },
+
     "Sales & Operations": {
       category: "Business Operations",
       description:
-        "Contribute to sales support, customer communication, administration, and business operations.",
-      skills: ["Organization", "Communication", "Teamwork"],
+        "Support business performance through sales coordination, customer engagement, administrative processes, and day-to-day operational activities.",
+      skills: ["Sales Coordination", "Communication", "Operations Management"],
       capabilities: [
-        "Customer support",
-        "Sales coordination",
-        "Administrative support",
-        "Operations coordination",
+        "Customer engagement and support",
+        "Sales process coordination",
+        "Business administration",
+        "Operational workflow support",
       ],
       responsibilities: [
-        "Support day-to-day operations",
-        "Coordinate customer enquiries",
-        "Maintain operational records",
-        "Collaborate with internal teams",
+        "Coordinate daily business activities",
+        "Respond to customer enquiries",
+        "Maintain sales and operational documentation",
+        "Support internal coordination and reporting",
       ],
     },
   };
 
   const activeCareer = selectedCareer
     ? careerDetails[selectedCareer] || {
-      category: "Career Opportunities",
-      description:
-        `Explore career opportunities in ${selectedCareer} at LOOPX Technologies. Contact our team to learn about relevant skills, responsibilities, and current availability.`,
+      category: "Professional Opportunities",
+      description: `Explore professional opportunities in ${selectedCareer} at LOOPX Technologies. Connect with our team to learn more about role expectations, required competencies, and potential opportunities.`,
       skills: [],
       capabilities: [
-        "Role-specific responsibilities",
-        "Relevant skills and experience",
-        "Team collaboration",
-        "Professional development",
+        "Role-specific technical or professional competencies",
+        "Collaborative problem-solving",
+        "Communication and coordination",
+        "Continuous learning and professional development",
       ],
       responsibilities: [
-        "Responsibilities depend on the role",
-        "Requirements depend on current openings",
+        "Responsibilities aligned with the selected role",
+        "Requirements based on organizational needs",
       ],
     }
     : null;
@@ -2545,18 +2553,21 @@ function Careers({ selectedCareer, setSelectedCareer }) {
   return (
     <section className="section careers-section" id="careers">
       <div className="container careers-layout">
+        {/* CAREERS INTRODUCTION */}
         <div className="careers-copy">
           <span className="eyebrow">CAREERS AT LOOPX</span>
 
           <h2>
-            Do meaningful work.
+            Build your future.
             <br />
-            <span>Grow with us.</span>
+            <span>Make an impact.</span>
           </h2>
 
           <p>
-            We are building a team of technology and business professionals.
-            Explore career areas relevant to your skills and experience.
+            Be part of a team shaping technology, digital solutions,
+            and business innovation. Explore professional opportunities
+            where your skills, ideas, and ambition can contribute
+            to meaningful work.
           </p>
 
           <a
@@ -2574,12 +2585,14 @@ function Careers({ selectedCareer, setSelectedCareer }) {
           </a>
         </div>
 
+        {/* CAREER CATEGORIES */}
         <div className="career-panel">
           <div className="career-panel-heading">
             <div>
-              <span className="eyebrow">CAREER AREAS</span>
-              <h3>Where could you contribute?</h3>
+              <span className="eyebrow">EXPLORE CAREER PATHS</span>
+              <h3>Find where you belong.</h3>
             </div>
+
             <span className="career-heading-icon">↗</span>
           </div>
 
@@ -2594,17 +2607,20 @@ function Careers({ selectedCareer, setSelectedCareer }) {
               <span className="career-row-number">
                 {String(index + 1).padStart(2, "0")}
               </span>
+
               <span>{area}</span>
             </button>
           ))}
 
           <p className="small-note">
-            Roles and vacancies are subject to availability. Contact LOOPX
-            to enquire about current opportunities.
+            Career opportunities are subject to current business
+            requirements and availability. Contact our team to
+            learn more about potential openings.
           </p>
         </div>
       </div>
 
+      {/* CAREER DETAILS MODAL */}
       {selectedCareer && activeCareer && (
         <div
           className="service-modal-backdrop"
@@ -2628,10 +2644,14 @@ function Careers({ selectedCareer, setSelectedCareer }) {
             </button>
 
             <span className="eyebrow">{activeCareer.category}</span>
+
             <h2 id="career-detail-title">{selectedCareer}</h2>
+
             <p>{activeCareer.description}</p>
 
-            <h3>Skills</h3>
+            {/* SKILLS */}
+            <h3>Core Skills</h3>
+
             {activeCareer.skills.length > 0 ? (
               <div className="service-tags">
                 {activeCareer.skills.map((skill) => (
@@ -2641,17 +2661,24 @@ function Careers({ selectedCareer, setSelectedCareer }) {
                 ))}
               </div>
             ) : (
-              <p>Relevant skills depend on the role and its requirements.</p>
+              <p>
+                Relevant skills depend on the position and its
+                professional requirements.
+              </p>
             )}
 
-            <h3>Career Areas & Capabilities</h3>
+            {/* CAPABILITIES */}
+            <h3>Key Competencies</h3>
+
             <ul>
               {activeCareer.capabilities.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
 
+            {/* RESPONSIBILITIES */}
             <h3>Typical Responsibilities</h3>
+
             <ul>
               {activeCareer.responsibilities.map((item) => (
                 <li key={item}>{item}</li>
@@ -2659,7 +2686,8 @@ function Careers({ selectedCareer, setSelectedCareer }) {
             </ul>
 
             <p className="small-note">
-              This describes a career area, not a confirmed vacancy.
+              Career information is indicative and does not represent
+              a confirmed job vacancy.
             </p>
 
             <button
@@ -3131,166 +3159,18 @@ function Footer() {
     </footer>
   );
 }
-
-
-/* MAIN APP: the only default export */
-function ProductPage() {
-  const { slug } = useParams();
-  const product = products.find((item) => item.slug === slug);
-  const details = product ? productDetails[product.name] : null;
-
-  useEffect(() => {
-    if (!product) {
-      return undefined;
-    }
-
-    const canonicalUrl =
-      `https://www.loopxtechnologies.com/products/${product.slug}`;
-    const metadata = [
-      ['meta[name="description"]', "content", product.description],
-      ['meta[property="og:url"]', "content", canonicalUrl],
-      ['meta[property="og:title"]', "content", `${product.name} | LOOPX Technologies`],
-      ['meta[property="og:description"]', "content", product.description],
-      ['meta[name="twitter:title"]', "content", `${product.name} | LOOPX Technologies`],
-      ['meta[name="twitter:description"]', "content", product.description],
-      ['link[rel="canonical"]', "href", canonicalUrl],
-    ].map(([selector, attribute, value]) => {
-      const element = document.querySelector(selector);
-      const originalValue = element?.getAttribute(attribute);
-      element?.setAttribute(attribute, value);
-
-      return { element, attribute, originalValue };
-    });
-    const originalTitle = document.title;
-    document.title = `${product.name} | LOOPX Technologies`;
-
-    return () => {
-      document.title = originalTitle;
-      metadata.forEach(({ element, attribute, originalValue }) => {
-        if (element && originalValue !== null) {
-          element.setAttribute(attribute, originalValue);
-        }
-      });
-    };
-  }, [product]);
-
+function SiteLayout() {
   return (
     <>
       <Header />
-
-      <main className="product-page">
-        {product && details ? (
-          <div className="product-page-inner container">
-            <Link className="product-back-link" to="/#products">
-              <span aria-hidden="true">←</span> Back to Products
-            </Link>
-
-            <section className={`product-page-hero product-page-${product.tone}`}>
-              <span className="product-page-category">{details.eyebrow}</span>
-              <h1>{product.name}</h1>
-              <span className="product-page-status">
-                <span aria-hidden="true" />
-                {product.status}
-              </span>
-              <div className="product-page-overview">
-                <span className="product-page-label">Overview</span>
-                <p>{product.description}</p>
-              </div>
-            </section>
-
-            <section className="product-page-about">
-              <span className="product-page-label">About this initiative</span>
-              <h2>Built around meaningful connections.</h2>
-              <p>{details.about}</p>
-            </section>
-
-            <section className="product-page-focus">
-              <div className="product-page-section-heading">
-                <span className="product-page-label">Product details</span>
-                <h2>Key focus areas &amp; features</h2>
-              </div>
-
-              <div className="product-page-features">
-                {details.features.map((feature, index) => (
-                  <article className="product-page-feature" key={feature.title}>
-                    <span className="product-page-feature-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.description}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <aside className="product-page-cta">
-              <div>
-                <span className="product-page-label">Have a question?</span>
-                <h2>Discuss this product with our team.</h2>
-              </div>
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() =>
-                  handleContact(
-                    `Hello LOOPX Technologies! I would like to know more about ${product.name}.`,
-                    `${product.name} Enquiry`
-                  )
-                }
-              >
-                Discuss This Product <span>↗</span>
-              </button>
-            </aside>
-          </div>
-        ) : (
-          <div className="product-page-not-found container">
-            <span className="product-page-label">Product not found</span>
-            <h1>We couldn&apos;t find that product.</h1>
-            <Link className="product-back-link" to="/#products">
-              <span aria-hidden="true">←</span> Back to Products
-            </Link>
-          </div>
-        )}
-      </main>
-
+      <Outlet />
       <Footer />
     </>
   );
 }
 
-function ServicesPage() {
-  const [selectedService, setSelectedService] = useState(null);
 
-  return (
-    <>
-      <Header />
-      <main>
-        <Services
-          selectedService={selectedService}
-          setSelectedService={setSelectedService}
-        />
-      </main>
-      <Footer />
-    </>
-  );
-}
 
-function CareersPage() {
-  const [selectedCareer, setSelectedCareer] = useState(null);
-
-  return (
-    <>
-      <Header />
-      <main>
-        <Careers
-          selectedCareer={selectedCareer}
-          setSelectedCareer={setSelectedCareer}
-        />
-      </main>
-      <Footer />
-    </>
-  );
-}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -3329,7 +3209,6 @@ function ScrollToTop() {
 
   return null;
 }
-
 function HomePage() {
   const location = useLocation();
 
@@ -3339,20 +3218,22 @@ function HomePage() {
     }
 
     const sectionId = location.hash.slice(1);
+
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const section = document.getElementById(sectionId);
         const header = document.querySelector(".site-header");
 
-        if (!section) {
-          return;
-        }
+        if (!section) return;
 
         const headerHeight = header
           ? header.getBoundingClientRect().height
           : 0;
+
         const sectionTop =
-          section.getBoundingClientRect().top + window.scrollY - headerHeight;
+          section.getBoundingClientRect().top +
+          window.scrollY -
+          headerHeight;
 
         window.scrollTo({
           top: Math.max(0, sectionTop),
@@ -3364,8 +3245,6 @@ function HomePage() {
 
   return (
     <>
-      <Header />
-
       <main>
         <Hero />
         <About />
@@ -3375,25 +3254,76 @@ function HomePage() {
         <Contact />
       </main>
 
-      <Footer />
       <Suspense fallback={null}>
         <LoopXAI />
       </Suspense>
-
     </>
   );
 }
 
+function ProductPage() {
+  // Keep your existing ProductPage logic and content here.
+  // Return only the product page content.
+  // Remove <Header /> and <Footer /> from its JSX.
+
+  return (
+    <main className="product-page">
+      {/* Keep your existing product page JSX here. */}
+    </main>
+  );
+}
+
+function ServicesPage() {
+  const [selectedService, setSelectedService] = useState(null);
+
+  return (
+    <main>
+      <Services
+        selectedService={selectedService}
+        setSelectedService={setSelectedService}
+      />
+    </main>
+  );
+}
+
+function CareersPage() {
+  const [selectedCareer, setSelectedCareer] = useState(null);
+
+  return (
+    <main>
+      <Careers
+        selectedCareer={selectedCareer}
+        setSelectedCareer={setSelectedCareer}
+      />
+    </main>
+  );
+}
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/products/:slug" element={<ProductPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/careers" element={<CareersPage />} />
-        <Route path="*" element={<HomePage />} />
+        <Route element={<SiteLayout />}>
+          <Route path="/" element={<HomePage />} />
+
+          <Route
+            path="/products/:slug"
+            element={<ProductPage />}
+          />
+
+          <Route
+            path="/services"
+            element={<ServicesPage />}
+          />
+
+          <Route
+            path="/careers"
+            element={<CareersPage />}
+          />
+
+          <Route path="*" element={<HomePage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
