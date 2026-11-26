@@ -65,9 +65,8 @@ class InternshipApplication(models.Model):
     ]
 
     DURATION_CHOICES = [
-        ("1 month", "1 month"),
-        ("2 months", "2 months"),
-        ("3 months", "3 months"),
+
+        ("3 months", "4 months"),
         ("6 months", "6 months"),
     ]
 

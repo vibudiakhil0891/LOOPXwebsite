@@ -1928,8 +1928,6 @@ function WhyLoopX() {
     </section>
   );
 }
-
-
 function Internships() {
   const [applicationOpen, setApplicationOpen] = useState(false);
 
@@ -2178,7 +2176,6 @@ function Internships() {
               onSubmit={handleSubmit}
             >
               <div className="internship-form-grid">
-
                 {/* FULL NAME */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-full-name">
@@ -2299,37 +2296,91 @@ function Internships() {
                   >
                     <option value="">Select a domain</option>
 
-                    <option value="Web Development">
-                      Web Development
-                    </option>
+                    {/* 1. FULL STACK DEVELOPMENT */}
+                    <optgroup label="Full Stack Development">
+                      <option value="Python Full Stack">
+                        Python Full Stack
+                      </option>
+                      <option value="Java Full Stack">
+                        Java Full Stack
+                      </option>
+                    </optgroup>
 
-                    <option value="Software Development">
-                      Software Development
-                    </option>
+                    {/* 2. GENERATIVE AI */}
+                    <optgroup label="Generative AI">
+                      <option value="Machine Learning">
+                        Machine Learning
+                      </option>
+                      <option value="Generative AI">
+                        Generative AI
+                      </option>
+                      <option value="LLM">
+                        Large Language Models (LLM)
+                      </option>
+                      <option value="RAG">
+                        Retrieval-Augmented Generation (RAG)
+                      </option>
+                      <option value="AI Agents">
+                        AI Agents
+                      </option>
+                    </optgroup>
 
-                    <option value="Mobile App Development">
-                      Mobile App Development
-                    </option>
+                    {/* 3. DATA ANALYTICS & ENGINEERING */}
+                    <optgroup label="Data Analytics & Engineering">
+                      <option value="Python">
+                        Python
+                      </option>
+                      <option value="SQL">
+                        SQL
+                      </option>
+                      <option value="Advanced Excel">
+                        Advanced Excel
+                      </option>
+                      <option value="Power BI">
+                        Power BI
+                      </option>
+                      <option value="Data Engineering">
+                        Data Engineering
+                      </option>
+                    </optgroup>
 
-                    <option value="Python/Django">
-                      Python / Django
-                    </option>
+                    {/* 4. CLOUD COMPUTING & DEVOPS */}
+                    <optgroup label="Cloud Computing & DevOps">
+                      <option value="AWS">
+                        AWS
+                      </option>
+                      <option value="Microsoft Azure">
+                        Microsoft Azure
+                      </option>
+                      <option value="Linux">
+                        Linux
+                      </option>
+                      <option value="Docker">
+                        Docker
+                      </option>
+                      <option value="Kubernetes">
+                        Kubernetes
+                      </option>
+                      <option value="CI/CD">
+                        CI/CD
+                      </option>
+                    </optgroup>
 
-                    <option value="UI/UX">
-                      UI/UX Design
-                    </option>
-
-                    <option value="QA">
-                      QA & Testing
-                    </option>
-
-                    <option value="AI & Data">
-                      AI & Data
-                    </option>
-
-                    <option value="Other">
-                      Other
-                    </option>
+                    {/* 5. SOFTWARE TESTING & QA AUTOMATION */}
+                    <optgroup label="Software Testing & QA Automation">
+                      <option value="Manual Testing">
+                        Manual Testing
+                      </option>
+                      <option value="Selenium">
+                        Selenium
+                      </option>
+                      <option value="Playwright">
+                        Playwright
+                      </option>
+                      <option value="API Testing">
+                        API Testing
+                      </option>
+                    </optgroup>
                   </select>
                 </div>
 
@@ -2349,11 +2400,9 @@ function Internships() {
                     <option value="">
                       Select duration
                     </option>
-
                     <option value="4 months">
                       4 months
                     </option>
-
                     <option value="6 months">
                       6 months
                     </option>
@@ -2438,8 +2487,6 @@ function Internships() {
     </>
   );
 }
-
-
 
 function Careers({ selectedCareer, setSelectedCareer }) {
   const careerDialogRef = useDialogAccessibility(
