@@ -1948,6 +1948,7 @@ function Internships() {
   const [resume, setResume] = useState(null);
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
   const applicationDialogRef = useDialogAccessibility(
     applicationOpen,
     closeApplication
@@ -2009,6 +2010,7 @@ function Internships() {
 
     setSubmitting(true);
     setStatus("");
+
     try {
       const response = await fetch(
         apiUrl("/api/internship-applications/"),
@@ -2018,13 +2020,17 @@ function Internships() {
         }
       );
 
-
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         const validationMessage = Object.values(result)
-          .flatMap((value) => Array.isArray(value) ? value : [value])
-          .find((value) => typeof value === "string" && value.trim());
+          .flatMap((value) =>
+            Array.isArray(value) ? value : [value]
+          )
+          .find(
+            (value) =>
+              typeof value === "string" && value.trim()
+          );
 
         throw new Error(
           result.message ||
@@ -2052,7 +2058,6 @@ function Internships() {
       });
 
       setResume(null);
-
       event.target.reset();
     } catch (error) {
       setStatus(
@@ -2066,6 +2071,7 @@ function Internships() {
 
   return (
     <>
+      {/* INTERNSHIP HERO */}
       <section className="internship-hero" id="internships">
         <div className="internship-hero-content">
           <div className="internship-badge">
@@ -2110,7 +2116,8 @@ function Internships() {
                 );
               }}
             >
-              Enquire Now <ArrowUpRight size={18} />
+              Enquire Now
+              <ArrowUpRight size={18} />
             </a>
           </div>
 
@@ -2120,6 +2127,7 @@ function Internships() {
         </div>
       </section>
 
+      {/* APPLICATION MODAL */}
       {applicationOpen && (
         <div
           className="internship-modal-backdrop"
@@ -2136,6 +2144,7 @@ function Internships() {
             aria-modal="true"
             aria-labelledby="internship-modal-title"
           >
+            {/* MODAL HEADER */}
             <div className="internship-modal-header">
               <div>
                 <div className="internship-badge">
@@ -2163,11 +2172,14 @@ function Internships() {
               </button>
             </div>
 
+            {/* FORM */}
             <form
               className="internship-form"
               onSubmit={handleSubmit}
             >
               <div className="internship-form-grid">
+
+                {/* FULL NAME */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-full-name">
                     Full name *
@@ -2185,6 +2197,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* EMAIL */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-email">
                     Email address *
@@ -2202,6 +2215,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* PHONE */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-phone">
                     Phone number *
@@ -2219,6 +2233,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* COLLEGE */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-college">
                     College / University *
@@ -2234,6 +2249,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* DEGREE */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-degree">
                     Degree / Course *
@@ -2249,6 +2265,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* GRADUATION YEAR */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-graduation">
                     Graduation year *
@@ -2267,6 +2284,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* INTERNSHIP DOMAIN */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-domain">
                     Internship domain *
@@ -2280,25 +2298,42 @@ function Internships() {
                     required
                   >
                     <option value="">Select a domain</option>
+
                     <option value="Web Development">
                       Web Development
                     </option>
+
                     <option value="Software Development">
                       Software Development
                     </option>
+
                     <option value="Mobile App Development">
                       Mobile App Development
                     </option>
+
                     <option value="Python/Django">
                       Python / Django
                     </option>
-                    <option value="UI/UX">UI/UX Design</option>
-                    <option value="QA">QA & Testing</option>
-                    <option value="AI & Data">AI & Data</option>
-                    <option value="Other">Other</option>
+
+                    <option value="UI/UX">
+                      UI/UX Design
+                    </option>
+
+                    <option value="QA">
+                      QA & Testing
+                    </option>
+
+                    <option value="AI & Data">
+                      AI & Data
+                    </option>
+
+                    <option value="Other">
+                      Other
+                    </option>
                   </select>
                 </div>
 
+                {/* PREFERRED DURATION */}
                 <div className="internship-form-field">
                   <label htmlFor="intern-duration">
                     Preferred duration *
@@ -2311,14 +2346,21 @@ function Internships() {
                     onChange={handleChange}
                     required
                   >
-                    <option value="">Select duration</option>
-                    <option value="1 month">1 month</option>
-                    <option value="2 months">2 months</option>
-                    <option value="3 months">3 months</option>
-                    <option value="6 months">6 months</option>
+                    <option value="">
+                      Select duration
+                    </option>
+
+                    <option value="4 months">
+                      4 months
+                    </option>
+
+                    <option value="6 months">
+                      6 months
+                    </option>
                   </select>
                 </div>
 
+                {/* COVER LETTER */}
                 <div className="internship-form-field full-width">
                   <label htmlFor="intern-cover-letter">
                     About you / Cover letter
@@ -2334,6 +2376,7 @@ function Internships() {
                   />
                 </div>
 
+                {/* RESUME UPLOAD */}
                 <div className="internship-form-field full-width">
                   <label htmlFor="intern-resume">
                     Upload resume *
@@ -2352,11 +2395,13 @@ function Internships() {
                   />
 
                   <span className="internship-file-help">
-                    Accepted formats: PDF, DOC, DOCX. Maximum size: 5 MB.
+                    Accepted formats: PDF, DOC, DOCX.
+                    Maximum size: 5 MB.
                   </span>
                 </div>
               </div>
 
+              {/* STATUS MESSAGE */}
               {status && (
                 <div
                   className="internship-form-status"
@@ -2367,6 +2412,7 @@ function Internships() {
                 </div>
               )}
 
+              {/* SUBMIT */}
               <button
                 type="submit"
                 className="internship-submit-btn"
@@ -2375,7 +2421,10 @@ function Internships() {
                 {submitting
                   ? "Submitting Application..."
                   : "Submit Application"}
-                {!submitting && <ArrowUpRight size={19} />}
+
+                {!submitting && (
+                  <ArrowUpRight size={19} />
+                )}
               </button>
 
               <p className="internship-form-disclaimer">
@@ -2389,6 +2438,7 @@ function Internships() {
     </>
   );
 }
+
 
 
 function Careers({ selectedCareer, setSelectedCareer }) {

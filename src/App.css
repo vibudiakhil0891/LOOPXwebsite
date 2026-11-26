@@ -21960,3 +21960,645 @@ body {
     background: #FFFFFF !important;
   }
 }
+
+/* =========================================
+   INTERNSHIP HERO
+========================================= */
+
+.internship-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 70px 24px;
+  background: #080d1a;
+  color: #fff;
+  border-radius: 24px;
+  margin: 40px 0;
+}
+
+.internship-hero::before,
+.internship-hero::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.internship-hero::before {
+  background: #2463f5;
+  top: -150px;
+  left: -70px;
+}
+
+.internship-hero::after {
+  background: #9d16f4;
+  bottom: -180px;
+  right: -60px;
+}
+
+.internship-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.internship-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin-bottom: 22px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50px;
+  background: rgb(255 255 255 / 7%);
+  color: #c7d7ff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.internship-hero h2 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.internship-hero h2 span {
+  background: linear-gradient(110deg, #60a5fa, #c084fc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.internship-hero p {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #c4cce0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.internship-hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.internship-apply-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 27px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #2463f5, #9d16f4);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgb(80 65 240 / 25%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.internship-apply-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgb(80 65 240 / 40%);
+}
+
+.internship-apply-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+.internship-hero-note {
+  margin-top: 20px;
+  color: #9ca9c5;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   MODAL BACKDROP
+========================================= */
+
+.internship-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: rgb(3 7 18 / 78%);
+  backdrop-filter: blur(12px);
+  overflow-y: auto;
+  animation: internship-fade-in 0.2s ease;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.internship-modal {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 22px;
+  background: #0c1427;
+  color: #fff;
+  box-shadow: 0 25px 90px rgb(0 0 0 / 50%);
+  animation: internship-modal-in 0.25s ease;
+}
+
+.internship-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.internship-modal-header h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.internship-modal-header p {
+  margin: 0;
+  color: #aab6ce;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.internship-modal-close {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 6%);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.internship-modal-close:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+.internship-modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.internship-modal-close:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.internship-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.internship-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.internship-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.internship-form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.internship-form-field label {
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.internship-form-field input,
+.internship-form-field select,
+.internship-form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 14px;
+  outline: none;
+  border: 1px solid #283650;
+  border-radius: 10px;
+  background: #111d33;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.internship-form-field input::placeholder,
+.internship-form-field textarea::placeholder {
+  color: #7e8ba5;
+}
+
+.internship-form-field select {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.internship-form-field select option {
+  background: #111d33;
+  color: #fff;
+}
+
+.internship-form-field input:focus,
+.internship-form-field select:focus,
+.internship-form-field textarea:focus {
+  border-color: #6485ff;
+  box-shadow: 0 0 0 3px rgb(73 104 255 / 15%);
+}
+
+.internship-form-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.internship-form-field input[type="file"] {
+  padding: 11px;
+}
+
+.internship-form-field input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: #25385b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.internship-file-help {
+  color: #9ca9c5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.internship-submit-btn {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #2463f5, #9d16f4);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.internship-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.internship-submit-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.internship-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   FORM STATUS
+========================================= */
+
+.internship-form-status {
+  padding: 12px 14px;
+  border: 1px solid rgb(96 165 250 / 25%);
+  border-radius: 9px;
+  background: rgb(37 99 235 / 10%);
+  color: #c7d7ff;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.internship-form-disclaimer {
+  margin: 0;
+  color: #8998b3;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes internship-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes internship-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .internship-hero {
+    min-height: 420px;
+    padding: 55px 20px;
+    margin: 25px 0;
+    border-radius: 18px;
+  }
+
+  .internship-hero h2 {
+    letter-spacing: -0.7px;
+  }
+
+  .internship-hero p {
+    font-size: 14px;
+  }
+
+  .internship-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .internship-hero-actions>* {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .internship-modal-backdrop {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .internship-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 22px 17px;
+    border-radius: 16px;
+  }
+
+  .internship-modal-header {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .internship-modal-header h2 {
+    font-size: 23px;
+  }
+
+  .internship-modal-header .internship-badge {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+
+  .internship-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .internship-form-field.full-width {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .internship-hero *,
+  .internship-modal *,
+  .internship-modal-backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* FIX: LOOPX INTERNSHIPS badge inside application modal */
+.internship-modal-header .internship-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  min-height: 34px;
+  padding: 8px 14px;
+  margin: 0 0 16px;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: visible;
+  line-height: 1.4;
+  flex-shrink: 0;
+  font-size: 12px;
+  letter-spacing: 0.7px;
+}
+
+.internship-modal-header>div:first-child {
+  min-width: 0;
+  flex: 1;
+  overflow: visible;
+}
+
+.internship-modal-header {
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .internship-modal-header .internship-badge {
+    font-size: 10px;
+    padding: 7px 10px;
+    gap: 6px;
+    letter-spacing: 0.4px;
+  }
+}
+
+/* =========================================================
+   LOOPX INTERNSHIPS BADGE — IMPROVED VISIBILITY
+========================================================= */
+
+.internship-modal-header .internship-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+
+  padding: 9px 15px;
+  margin-bottom: 16px;
+
+  background: #e8edff !important;
+  color: #3159c7 !important;
+
+  border: 1px solid #c9d6ff;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+
+  white-space: nowrap;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  box-sizing: border-box;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+/* Badge icon */
+.internship-modal-header .internship-badge svg {
+  width: 15px;
+  height: 15px;
+  color: #3159c7 !important;
+  stroke: #3159c7 !important;
+  opacity: 1 !important;
+}
+
+/* Header protection */
+.internship-modal-header {
+  overflow: visible !important;
+}
+
+.internship-modal-header>div:first-child {
+  min-width: 0;
+  overflow: visible !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .internship-modal-header .internship-badge {
+    min-height: 32px;
+    padding: 7px 11px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* =========================================================
+   INTERNSHIP HERO — CAREER OPPORTUNITIES BADGE VISIBILITY
+========================================================= */
+
+.internship-hero .internship-badge,
+.internships-hero .internship-badge,
+.internship-hero-badge {
+  background: rgba(225, 233, 255, 0.95) !important;
+  color: #3159c7 !important;
+  border: 1px solid #c5d3ff !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+
+  width: fit-content !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+
+/* Graduation icon visibility */
+.internship-hero .internship-badge svg,
+.internships-hero .internship-badge svg,
+.internship-hero-badge svg {
+  color: #3159c7 !important;
+  stroke: #3159c7 !important;
+  opacity: 1 !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+
+  .internship-hero .internship-badge,
+  .internships-hero .internship-badge,
+  .internship-hero-badge {
+    padding: 7px 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.5px !important;
+  }
+}
