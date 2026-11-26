@@ -22,17 +22,21 @@ class ContactEnquiry(models.Model):
 
     name = models.CharField(max_length=150)
     email = models.EmailField()
+
     interest = models.CharField(
         max_length=30,
         choices=INTEREST_CHOICES,
         default="other",
     )
+
     message = models.TextField()
+
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
         default="new",
     )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -45,6 +49,7 @@ class ContactEnquiry(models.Model):
 
 
 class InternshipApplication(models.Model):
+
     STATUS_CHOICES = [
         ("new", "New"),
         ("reviewing", "Reviewing"),
@@ -54,19 +59,41 @@ class InternshipApplication(models.Model):
     ]
 
     DOMAIN_CHOICES = [
-        ("Web Development", "Web Development"),
-        ("Software Development", "Software Development"),
-        ("Mobile App Development", "Mobile App Development"),
-        ("Python/Django", "Python / Django"),
-        ("UI/UX", "UI/UX Design"),
-        ("QA", "QA & Testing"),
-        ("AI & Data", "AI & Data"),
-        ("Other", "Other"),
+        # Full Stack Development
+        ("Python Full Stack", "Python Full Stack"),
+        ("Java Full Stack", "Java Full Stack"),
+
+        # Generative AI
+        ("Machine Learning", "Machine Learning"),
+        ("Generative AI", "Generative AI"),
+        ("LLM", "Large Language Models (LLM)"),
+        ("RAG", "Retrieval-Augmented Generation (RAG)"),
+        ("AI Agents", "AI Agents"),
+
+        # Data Analytics & Engineering
+        ("Python", "Python"),
+        ("SQL", "SQL"),
+        ("Advanced Excel", "Advanced Excel"),
+        ("Power BI", "Power BI"),
+        ("Data Engineering", "Data Engineering"),
+
+        # Cloud Computing & DevOps
+        ("AWS", "AWS"),
+        ("Microsoft Azure", "Microsoft Azure"),
+        ("Linux", "Linux"),
+        ("Docker", "Docker"),
+        ("Kubernetes", "Kubernetes"),
+        ("CI/CD", "CI/CD"),
+
+        # Software Testing & QA Automation
+        ("Manual Testing", "Manual Testing"),
+        ("Selenium", "Selenium"),
+        ("Playwright", "Playwright"),
+        ("API Testing", "API Testing"),
     ]
 
     DURATION_CHOICES = [
-
-        ("3 months", "4 months"),
+        ("4 months", "4 months"),
         ("6 months", "6 months"),
     ]
 
@@ -81,10 +108,12 @@ class InternshipApplication(models.Model):
         max_length=50,
         choices=DOMAIN_CHOICES,
     )
+
     duration = models.CharField(
         max_length=20,
         choices=DURATION_CHOICES,
     )
+
     cover_letter = models.TextField(blank=True)
 
     resume = models.FileField(
