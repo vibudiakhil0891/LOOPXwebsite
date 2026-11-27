@@ -72,15 +72,17 @@ const handleContact = (
 
 
 
+
 const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Products", href: "#products" },
   { label: "Services", href: "/services" },
-  { label: "Internships", href: "#internships" },
+  { label: "LOOPX Launchpad", href: "#launchpad" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "#contact" },
 ];
+
 
 
 
@@ -948,7 +950,7 @@ function Hero() {
               </a>
             </div>
 
-            <a className="hero-internship-link" href="#internships">
+            <a className="hero-internship-link" href="#launchpad">
               <span className="internship-icon">✳</span>
               Explore internship opportunities
               <span className="link-arrow">↗</span>
@@ -2070,7 +2072,7 @@ function Internships() {
   return (
     <>
       {/* INTERNSHIP HERO */}
-      <section className="internship-hero" id="internships">
+      <section className="internship-hero" id="launchpad">
         <div className="internship-hero-content">
           <div className="internship-badge">
             <GraduationCap size={17} />
