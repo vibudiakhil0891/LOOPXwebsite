@@ -43,6 +43,7 @@ import {
   CheckCircle2,
   Sparkles,
   X,
+
 } from "lucide-react";
 
 const currentYear = new Date().getFullYear();
@@ -3172,6 +3173,65 @@ function Contact() {
   );
 }
 
+function Partners() {
+  return (
+    <section className="partners-section" id="partners">
+      <div className="container">
+        <div className="partners-heading">
+          <span className="partners-eyebrow">
+            OUR PARTNERS
+          </span>
+
+          <h2>
+            Growing Together Through
+            <span> Collaboration.</span>
+          </h2>
+
+          <p>
+            Building meaningful partnerships that create
+            opportunities through technology, innovation
+            and learning.
+          </p>
+        </div>
+
+        <div className="partner-card">
+          <div className="partner-logo-wrap">
+            <img
+              src="/images/t11-learning-hub.png"
+              alt="T11 Learning Hub"
+              className="partner-logo"
+            />
+          </div>
+
+          <div className="partner-content">
+            <span className="partner-tag">
+              OUR VALUED PARTNER
+            </span>
+
+            <h3>T11 Learning Hub</h3>
+
+            <p>
+              We are proud to partner with T11 Learning Hub.
+              Together, we believe in creating opportunities
+              and supporting a brighter future through
+              collaboration and innovation.
+            </p>
+
+            <a
+              href="https://www.t11learninghub.com/about"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="partner-link"
+            >
+              Explore T11 Learning Hub <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 function Footer() {
   const companyAddress =
@@ -3193,20 +3253,32 @@ function Footer() {
 
           <div className="footer-socials">
             <a
-              href="https://www.instagram.com/loopx628/"
+              href="https://www.instagram.com/loopxtechnologies/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
+              title="Follow us on Instagram"
             >
-              Instagram ↗
+              <svg viewBox="0 0 24 24" width="18" height="18"
+                fill="none" stroke="currentColor" strokeWidth="2"
+                strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="18" cy="6" r="1" fill="currentColor" />
+              </svg>
             </a>
+
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/company/loopx-technologies-innovation-private-ltd/?viewAsMember=true"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
+              title="Connect with us on LinkedIn"
             >
-              LinkedIn ↗
+              <svg viewBox="0 0 24 24" width="18" height="18"
+                fill="currentColor">
+                <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 19H5V9h3v10ZM6.5 7.73a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.63 0-1.88 1.27-1.88 2.57V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z" />
+              </svg>
             </a>
           </div>
         </div>
@@ -3231,7 +3303,9 @@ function Footer() {
           >
             <span className="footer-label">OFFICE ADDRESS</span>
             {companyAddress}
-            <span className="footer-map-link">View on Google Maps ↗</span>
+            <span className="footer-map-link">
+              View on Google Maps ↗
+            </span>
           </a>
 
           <a
@@ -3258,6 +3332,7 @@ function Footer() {
     </footer>
   );
 }
+
 function SiteLayout() {
   return (
     <>
@@ -3308,6 +3383,7 @@ function ScrollToTop() {
 
   return null;
 }
+
 function HomePage() {
   const location = useLocation();
 
@@ -3347,6 +3423,7 @@ function HomePage() {
       <main>
         <Hero />
         <About />
+        <Partners />
         <Products />
         <WhyLoopX />
         <Internships />
