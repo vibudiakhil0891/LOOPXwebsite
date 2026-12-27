@@ -3186,7 +3186,7 @@ function Footer() {
 
           <div className="footer-socials">
             <a
-              href="https://www.instagram.com/loopxtechnologies/"
+              href="https://www.instagram.com/loopxtechnologies"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -3202,7 +3202,7 @@ function Footer() {
             </a>
 
             <a
-              href="https://www.linkedin.com/company/loopx-technologies-innovation-private-ltd/?viewAsMember=true"
+              href="https://www.linkedin.com/company/145360573/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -3211,6 +3211,19 @@ function Footer() {
               <svg viewBox="0 0 24 24" width="18" height="18"
                 fill="currentColor">
                 <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 19H5V9h3v10ZM6.5 7.73a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.63 0-1.88 1.27-1.88 2.57V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=61596237971431"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              title="Follow us on Facebook"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18"
+                fill="currentColor">
+                <path d="M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.95 10.13 11.86v-8.39H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.52c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.39C19.61 23.02 24 18.06 24 12.07Z" />
               </svg>
             </a>
           </div>
