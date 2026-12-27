@@ -552,12 +552,10 @@ const productDetails = {
 };
 
 const careerAreas = [
-  "Software Development",
-  "Web & Mobile Development",
-  "QA & Automation Testing",
-  "Recruitment & HR",
-  "Business Development",
-  "Sales & Operations",
+  "Software Testing Trainer",
+  "Cloud Computing & DevOps Trainer",
+  "Data Analytics Trainer",
+  "Operations Executive",
 ];
 
 const whyLoopXReasons = [
@@ -2432,136 +2430,79 @@ function Careers({ selectedCareer, setSelectedCareer }) {
   );
 
   const careerDetails = {
-    "Software Development": {
-      category: "Technology & Engineering",
+    "Software Testing Trainer": {
+      category: "LoopX Launchpad · Trainer Opening",
       description:
-        "Contribute to the design, development, and maintenance of scalable software solutions, business applications, and technology platforms.",
-      skills: ["JavaScript", "React", "Python", "Django", "PostgreSQL"],
+        "Train and mentor students in software testing as part of LoopX Launchpad, helping them build practical quality-assurance skills through real-time project work.",
+      skills: ["Manual Testing", "Automation Testing", "Test Cases", "Defect Tracking", "API Testing"],
       capabilities: [
-        "Application development and software engineering",
-        "Frontend and backend implementation",
-        "REST API and database integration",
-        "Performance optimization and debugging",
+        "Explain testing concepts in a clear, practical way",
+        "Guide students through test planning and execution",
+        "Review student work and give constructive feedback",
+        "Support testing activities on real-time projects",
       ],
       responsibilities: [
-        "Develop and maintain application features",
-        "Collaborate on technical requirements and implementation",
-        "Perform testing, debugging, and code improvements",
-        "Maintain technical documentation and development standards",
+        "Deliver software testing training sessions",
+        "Prepare practical exercises and project-based assignments",
+        "Mentor students during testing and debugging activities",
+        "Track student progress and share feedback with the team",
       ],
     },
 
-    "Web Development": {
-      category: "Digital Engineering",
+    "Cloud Computing & DevOps Trainer": {
+      category: "LoopX Launchpad · Trainer Opening",
       description:
-        "Build modern digital experiences through responsive websites, interactive web applications, and scalable frontend solutions.",
-      skills: ["HTML5", "CSS3", "JavaScript", "React"],
+        "Train and mentor students in cloud computing and DevOps as part of LoopX Launchpad, helping them understand how applications are deployed and managed in real industry environments.",
+      skills: ["Cloud Computing", "DevOps", "CI/CD", "Deployment", "Version Control"],
       capabilities: [
-        "Responsive web development",
-        "Modern frontend architecture",
-        "API and backend integration",
-        "Cross-device compatibility and optimization",
+        "Explain cloud and DevOps concepts in a clear, practical way",
+        "Guide students through deployment workflows",
+        "Review student work and give constructive feedback",
+        "Support cloud and DevOps activities on real-time projects",
       ],
       responsibilities: [
-        "Develop responsive website interfaces",
-        "Implement user-focused web experiences",
-        "Integrate frontend applications with backend services",
-        "Maintain functionality, performance, and accessibility",
+        "Deliver cloud computing and DevOps training sessions",
+        "Prepare practical exercises and project-based assignments",
+        "Mentor students during deployment activities",
+        "Track student progress and share feedback with the team",
       ],
     },
 
-    "Mobile App Development": {
-      category: "Mobile Engineering",
+    "Data Analytics Trainer": {
+      category: "LoopX Launchpad · Trainer Opening",
       description:
-        "Develop intuitive mobile applications and cross-platform digital solutions designed for performance, usability, and reliability.",
-      skills: ["React Native", "JavaScript", "REST APIs"],
+        "Train and mentor students in data analytics as part of LoopX Launchpad, helping them learn how to work with data and turn it into useful insights through real-time project work.",
+      skills: ["Data Analytics", "SQL", "Data Visualisation", "Reporting", "Spreadsheets"],
       capabilities: [
-        "Mobile application development",
-        "Cross-platform app implementation",
-        "API integration and data handling",
-        "Mobile testing and performance optimization",
+        "Explain data analytics concepts in a clear, practical way",
+        "Guide students through data analysis and reporting tasks",
+        "Review student work and give constructive feedback",
+        "Support analytics activities on real-time projects",
       ],
       responsibilities: [
-        "Develop and maintain mobile application features",
-        "Integrate applications with backend services",
-        "Validate functionality across mobile devices",
-        "Improve application usability and performance",
+        "Deliver data analytics training sessions",
+        "Prepare practical exercises and project-based assignments",
+        "Mentor students during data analysis activities",
+        "Track student progress and share feedback with the team",
       ],
     },
 
-    "QA & Testing": {
-      category: "Quality Engineering",
+    "Operations Executive": {
+      category: "Operations · Customer Support",
       description:
-        "Help deliver reliable software through structured testing, quality assurance processes, and continuous validation of application functionality.",
-      skills: ["Manual Testing", "API Testing", "Regression Testing"],
+        "Support day-to-day operations and customer communication at LoopX Technologies, similar to a customer service representative role, helping enquiries move smoothly to the right team.",
+      skills: ["Customer Service", "Communication", "Coordination", "Follow-ups", "Documentation"],
       capabilities: [
-        "Functional and regression testing",
-        "API validation and testing",
-        "Cross-browser and compatibility testing",
-        "Defect identification and quality reporting",
+        "Respond to customer and student enquiries politely and clearly",
+        "Coordinate between customers, students and internal teams",
+        "Maintain enquiry and follow-up records",
+        "Support daily operational activities",
       ],
       responsibilities: [
-        "Design and execute test cases",
-        "Identify, document, and track software defects",
-        "Validate fixes and application workflows",
-        "Prepare test reports and quality documentation",
-      ],
-    },
-
-    "Recruitment & HR": {
-      category: "People & Talent",
-      description:
-        "Support workforce development and talent acquisition through candidate sourcing, recruitment coordination, and people-focused operational activities.",
-      skills: ["Talent Acquisition", "Communication", "Candidate Screening"],
-      capabilities: [
-        "Talent sourcing and candidate identification",
-        "Resume evaluation and screening",
-        "Interview scheduling and coordination",
-        "Recruitment process administration",
-      ],
-      responsibilities: [
-        "Coordinate candidate communication",
-        "Assist recruitment and selection activities",
-        "Maintain candidate records and documentation",
-        "Support workforce planning and hiring operations",
-      ],
-    },
-
-    "Business Development": {
-      category: "Business Growth",
-      description:
-        "Contribute to business growth initiatives by identifying opportunities, supporting client engagement, and strengthening relationships with prospective customers.",
-      skills: ["Market Research", "Client Relations", "Business Communication"],
-      capabilities: [
-        "Market and business opportunity research",
-        "Client relationship development",
-        "Lead generation and qualification",
-        "Proposal and business development support",
-      ],
-      responsibilities: [
-        "Research potential clients and markets",
-        "Coordinate client enquiries and engagement",
-        "Assist with business proposals and presentations",
-        "Maintain lead tracking and follow-up activities",
-      ],
-    },
-
-    "Sales & Operations": {
-      category: "Business Operations",
-      description:
-        "Support business performance through sales coordination, customer engagement, administrative processes, and day-to-day operational activities.",
-      skills: ["Sales Coordination", "Communication", "Operations Management"],
-      capabilities: [
-        "Customer engagement and support",
-        "Sales process coordination",
-        "Business administration",
-        "Operational workflow support",
-      ],
-      responsibilities: [
-        "Coordinate daily business activities",
-        "Respond to customer enquiries",
-        "Maintain sales and operational documentation",
-        "Support internal coordination and reporting",
+        "Handle incoming enquiries and follow up on time",
+        "Coordinate appointments, calls and internal handovers",
+        "Maintain accurate records and documentation",
+        "Support the team with day-to-day operations",
       ],
     },
   };
@@ -2589,19 +2530,19 @@ function Careers({ selectedCareer, setSelectedCareer }) {
       <div className="container careers-layout">
         {/* CAREERS INTRODUCTION */}
         <div className="careers-copy">
-          <span className="eyebrow">CAREERS AT LOOPX</span>
+          <span className="eyebrow">WE'RE HIRING</span>
 
           <h2>
-            Build your future.
+            We&apos;re hiring.
             <br />
-            <span>Make an impact.</span>
+            <span>Trainers &amp; Operations.</span>
           </h2>
 
           <p>
-            Be part of a team shaping technology, digital solutions,
-            and business innovation. Explore professional opportunities
-            where your skills, ideas, and ambition can contribute
-            to meaningful work.
+            We are looking for trainers for LoopX Launchpad
+            technologies and an Operations Executive to support
+            our customers and students. Explore the current
+            openings and apply for the role that fits you.
           </p>
 
           <a
@@ -2623,8 +2564,8 @@ function Careers({ selectedCareer, setSelectedCareer }) {
         <div className="career-panel">
           <div className="career-panel-heading">
             <div>
-              <span className="eyebrow">EXPLORE CAREER PATHS</span>
-              <h3>Find where you belong.</h3>
+              <span className="eyebrow">CURRENT OPENINGS</span>
+              <h3>Trainers &amp; Operations</h3>
             </div>
 
             <span className="career-heading-icon">↗</span>
@@ -2647,9 +2588,9 @@ function Careers({ selectedCareer, setSelectedCareer }) {
           ))}
 
           <p className="small-note">
-            Career opportunities are subject to current business
-            requirements and availability. Contact our team to
-            learn more about potential openings.
+            Interested in one of these openings? Tap a role to
+            see details and apply. You can also reach us on
+            WhatsApp at +91 88676 48189.
           </p>
         </div>
       </div>
@@ -2720,8 +2661,8 @@ function Careers({ selectedCareer, setSelectedCareer }) {
             </ul>
 
             <p className="small-note">
-              Career information is indicative and does not represent
-              a confirmed job vacancy.
+              To apply, share your profile with our team on
+              WhatsApp or email and mention this role.
             </p>
 
             <button
@@ -2729,12 +2670,12 @@ function Careers({ selectedCareer, setSelectedCareer }) {
               className="button button-primary"
               onClick={() =>
                 handleContact(
-                  `Hello LOOPX Technologies! I would like to enquire about opportunities in ${selectedCareer}.`,
-                  `${selectedCareer} Enquiry`
+                  `Hello LOOPX Technologies! I would like to apply for the ${selectedCareer} opening. Please find my profile attached / shared here.`,
+                  `Application - ${selectedCareer}`
                 )
               }
             >
-              Enquire about this career <span>↗</span>
+              Apply for this role <span>↗</span>
             </button>
           </div>
         </div>
