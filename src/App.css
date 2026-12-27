@@ -24456,3 +24456,20 @@ textarea::placeholder {
     max-width: min(240px, 78vw) !important;
   }
 }
+
+/* Premium stylish menu font (header nav only) */
+.site-header .main-nav .nav-link,
+.site-header .main-nav > a:not(.nav-cta),
+.site-header .main-nav .nav-dropdown-toggle {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: var(--lx-navy, #062a5e) !important;
+}
+.site-header .main-nav .nav-link:hover,
+.site-header .main-nav .nav-link:focus-visible,
+.site-header .main-nav .nav-link.active,
+.site-header .main-nav > a:not(.nav-cta):hover,
+.site-header .main-nav .nav-dropdown-toggle:hover {
+  color: #ed8d0a !important;
+}

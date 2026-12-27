@@ -345,7 +345,7 @@ export default function InternshipApply() {
                 </form>
 
                 <p className="apply-footer">
-                    © {new Date().getFullYear()} LOOP X Technologies Innovation Private Limited
+                    © {new Date().getFullYear()} LOOPX Technologies Innovation Private Limited
                 </p>
             </div>
         </main>

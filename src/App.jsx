@@ -50,8 +50,8 @@ const currentYear = new Date().getFullYear();
 
 // Shared contact action: WhatsApp on mobile, Gmail compose on desktop.
 const handleContact = (
-  message = "Hello LOOP X Technologies! I would like to know more about your services.",
-  subject = "Inquiry - LOOP X Technologies"
+  message = "Hello LOOPX Technologies! I would like to know more about your services.",
+  subject = "Inquiry - LOOPX Technologies"
 ) => {
   const phone = "918867648189"; // India country code + company number
   const email = "info@loopxtechnologies.com";
@@ -945,7 +945,7 @@ function About() {
             </h3>
 
             <p>
-              LOOP X Technologies Innovation Private Limited is focused on
+              LOOPX Technologies Innovation Private Limited is focused on
               digital solutions, product innovation, and creating pathways
               for people to develop practical skills.
             </p>
@@ -3245,7 +3245,7 @@ function Footer() {
 
       <div className="container footer-bottom">
         <span>
-          © {currentYear} LOOP X Technologies
+          © {currentYear} LOOPX Technologies
           Innovation Private Limited. All rights reserved.
         </span>
 
