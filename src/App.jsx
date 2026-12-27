@@ -605,95 +605,19 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 
 
 function Brand({ footer = false }) {
-  const suffix = footer ? "footer" : "header";
-
   return (
     <Link
       className={`brand ${footer ? "brand-footer" : ""}`}
       to="/#home"
       aria-label="Loop X Technologies Innovation Private Limited home"
     >
-      <span className="brand-mark" aria-hidden="true">
-
-        <svg
-          className="brand-symbol"
-          viewBox="0 0 180 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="LOOPX logo"
-        >
-          <defs>
-            <linearGradient id="lxBlue" x1="35" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#1675C9" />
-              <stop offset="0.5" stopColor="#073B78" />
-              <stop offset="1" stopColor="#061D40" />
-            </linearGradient>
-
-            <linearGradient id="lxOrange" x1="85" y1="20" x2="150" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#FFB000" />
-              <stop offset="0.55" stopColor="#FF8500" />
-              <stop offset="1" stopColor="#E96500" />
-            </linearGradient>
-
-            <linearGradient id="lxArcBlue" x1="30" y1="5" x2="120" y2="100" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0C4B91" />
-              <stop offset="1" stopColor="#061D40" />
-            </linearGradient>
-          </defs>
-
-          {/* Upper blue arc */}
-          <path
-            d="M37 91 C8 57 25 10 75 5 C111 1 139 17 155 39 C132 18 107 12 81 17 C43 24 25 57 37 91Z"
-            fill="url(#lxArcBlue)"
-          />
-
-          {/* Lower orange arc */}
-          <path
-            d="M39 91 C70 121 119 119 150 88 C130 111 99 117 73 110 C58 106 47 100 39 91Z"
-            fill="url(#lxOrange)"
-          />
-
-          {/* Blue L */}
-          <path
-            d="M61 31 L75 26 L62 80 L103 80 L91 92 L47 92 Z"
-            fill="url(#lxBlue)"
-          />
-
-          {/* Dark blue upper-left arm of X */}
-          <path
-            d="M91 35 L111 35 L126 55 L113 68 Z"
-            fill="url(#lxBlue)"
-          />
-
-          {/* Orange X diagonal */}
-          <path
-            d="M147 28 L166 22 L111 78 L91 92 L105 72 Z"
-            fill="url(#lxOrange)"
-          />
-
-          {/* Orange lower-right arm of X */}
-          <path
-            d="M113 67 L128 53 L151 92 L128 92 Z"
-            fill="url(#lxOrange)"
-          />
-        </svg>
-
-      </span>
-
-      <span className="brand-copy">
-        <span className="brand-name">
-          LOOP<span>X</span>
-        </span>
-
-        <span className="brand-subtitle">
-          TECHNOLOGIES
-        </span>
-
-        <span className="brand-company">
-          INNOVATION PRIVATE LIMITED
-        </span>
-      </span>
+      <img
+        className="brand-logo-img"
+        src="/loopx-logo-header.svg"
+        alt="LOOPX Technologies Innovation Private Limited"
+        width="1570"
+        height="468"
+      />
     </Link>
   );
 }
@@ -915,64 +839,260 @@ function Hero() {
 
             <div className="hero-badge">
               <span className="live-dot" />
-              LOOPX TECHNOLOGIES INNOVATION PVT LTD
+              WEB · E-COMMERCE · iOS &amp; ANDROID APPS · CUSTOM SOFTWARE
             </div>
 
             <h1>
-              Building
+              We build websites,
               <br />
-              tomorrow<span className="hero-period">.</span>
+              apps &amp; software that
               <br />
-              <span className="gradient-text">Delivering</span>
-              <br />
-              excellence today<span className="hero-period">.</span>
+              <span className="gradient-text">grow your business</span>
+              <span className="hero-period">.</span>
             </h1>
 
+            <p className="hero-tagline">
+              Building Tomorrow. Delivering Excellence Today.
+            </p>
+
             <p className="hero-description">
-              We turn ideas into digital solutions, connect
-              businesses with skilled talent, and help the next
-              generation gain practical technology experience.
+              LoopX Technologies helps businesses get found online,
+              win customers and work smarter — with fast, secure
+              websites and e-commerce stores, iOS &amp; Android mobile
+              apps, custom software, IT consulting and skilled
+              workforce solutions, delivered end to end.
             </p>
 
             <div className="hero-actions">
-              <Link className="button button-primary" to="/services">
-                Explore our services <span>↗</span>
-              </Link>
-
               <a
-                className="button button-outline"
+                className="button button-primary"
                 href="#contact"
                 onClick={(event) => {
                   event.preventDefault();
-                  handleContact();
+                  handleContact(
+                    "Hello LOOPX Technologies! I would like to start a project. Please share the next steps.",
+                    "New Project Enquiry - LOOPX Technologies"
+                  );
                 }}
               >
-                Contact us <span>→</span>
+                Start Your Project <span>↗</span>
               </a>
+
+              <Link className="button button-outline" to="/services">
+                View Services <span>→</span>
+              </Link>
             </div>
+
+            <ul className="hero-trust" aria-label="Why businesses choose LoopX">
+              <li><CheckCircle2 size={17} /> End-to-end delivery</li>
+              <li><CheckCircle2 size={17} /> UI/UX to deployment</li>
+              <li><CheckCircle2 size={17} /> Support &amp; scaling</li>
+            </ul>
 
             <a className="hero-internship-link" href="#launchpad">
               <span className="internship-icon">✳</span>
-              Explore internship opportunities
+              Students: explore LoopX Launchpad
               <span className="link-arrow">↗</span>
             </a>
 
+          </div>
+
+          {/* RIGHT — HERO VISUAL */}
+          <div className="hero-visual-panel" aria-hidden="true">
+            <img
+              src="/images/loopx-home-hero.png"
+              alt=""
+              className="hero-visual-img"
+              loading="eager"
+            />
+            <div className="hero-visual-card hero-visual-card-top">
+              <Smartphone size={18} />
+              <span>iOS &amp; Android Apps</span>
+            </div>
+            <div className="hero-visual-card hero-visual-card-bottom">
+              <Code2 size={18} />
+              <span>Web &amp; E-commerce</span>
+            </div>
           </div>
         </div>
       </div>
 
       {/* BOTTOM — COMPANY CAPABILITIES */}
       <div className="container hero-bottom">
-        <span>DIGITAL INNOVATION &amp; TECHNOLOGY</span>
+        <span>WEB &amp; E-COMMERCE</span>
         <span className="bottom-line" />
-        <span>RECRUITMENT &amp; WORKFORCE</span>
+        <span>iOS &amp; ANDROID APPS</span>
         <span className="bottom-line" />
-        <span>INTERNSHIP PROGRAMS</span>
+        <span>IT CONSULTING &amp; WORKFORCE</span>
       </div>
     </section>
   );
 }
 
+
+
+/* CORE SERVICES — homepage showcase (2026-12-27 polish) */
+
+const coreServices = [
+  {
+    icon: Code2,
+    title: "Web & E-commerce Development",
+    text: "Fast, secure websites, web applications and e-commerce stores that help customers find you, trust you and buy from you — 24/7.",
+    href: "/services",
+    cta: "Explore web services",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Apps — iOS & Android",
+    text: "Smooth, friendly iOS and Android applications that connect your business with customers anytime, anywhere.",
+    href: "/services",
+    cta: "Explore mobile apps",
+  },
+  {
+    icon: Laptop,
+    title: "Custom Software Development",
+    text: "Business software, APIs and automation built around how your team actually works — no off-the-shelf compromises.",
+    href: "/services",
+    cta: "Explore custom software",
+  },
+  {
+    icon: Lightbulb,
+    title: "IT Consulting",
+    text: "Clear technology guidance: what to build, how to build it, and how to improve the systems you already have.",
+    href: "/services",
+    cta: "Explore consulting",
+  },
+  {
+    icon: Users,
+    title: "Staffing & Workforce Solutions",
+    text: "Recruitment, contract staffing and workforce support to help you build the right team for every project.",
+    href: "/services",
+    cta: "Explore workforce",
+  },
+  {
+    icon: GraduationCap,
+    title: "LoopX Launchpad",
+    text: "For students: learn with T11 Learning Hub, build real-time projects with LoopX Launchpad, grow with industry experience.",
+    href: "#launchpad",
+    cta: "Explore Launchpad",
+  },
+];
+
+function CoreServices() {
+  return (
+    <section className="core-services" id="core-services">
+      <div className="container">
+        <div className="core-services-head">
+          <span className="core-eyebrow">WHAT WE DO</span>
+          <h2>
+            Everything your business needs
+            <br />
+            to <span>grow online.</span>
+          </h2>
+          <p>
+            One partner for your website, your app, your software
+            and your team — planned, designed, built, tested and
+            supported by LoopX.
+          </p>
+        </div>
+
+        <div className="core-services-grid">
+          {coreServices.map((service) => {
+            const Icon = service.icon;
+            const isAnchor = service.href.startsWith("#");
+            const card = (
+              <>
+                <span className="core-service-icon">
+                  <Icon size={26} strokeWidth={1.8} />
+                </span>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <span className="core-service-cta">
+                  {service.cta} <ArrowUpRight size={16} />
+                </span>
+              </>
+            );
+            return isAnchor ? (
+              <a className="core-service-card" href={service.href} key={service.title}>
+                {card}
+              </a>
+            ) : (
+              <Link className="core-service-card" to={service.href} key={service.title}>
+                {card}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* PROCESS + CTA BAND — homepage (2026-12-27 polish) */
+
+const processSteps = [
+  ["01", "Discover", "We understand your goals, customers and requirements."],
+  ["02", "Design", "UI/UX designed around your brand and your users."],
+  ["03", "Build", "Frontend, backend, APIs and database — engineered cleanly."],
+  ["04", "Test", "Testing, security and performance checks before launch."],
+  ["05", "Deploy", "Cloud deployment with monitoring, ready for real users."],
+  ["06", "Support", "Ongoing support, improvements and scaling as you grow."],
+];
+
+function ProcessCta() {
+  return (
+    <section className="process-cta" aria-label="How LoopX works">
+      <div className="container">
+        <div className="core-services-head">
+          <span className="core-eyebrow">HOW WE WORK</span>
+          <h2>
+            A clear process.
+            <br />
+            <span>No surprises.</span>
+          </h2>
+        </div>
+
+        <ol className="process-steps">
+          {processSteps.map(([number, title, text]) => (
+            <li className="process-step" key={number}>
+              <span className="process-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="cta-band">
+          <div>
+            <h3>Have a project in mind?</h3>
+            <p>
+              Tell us what you want to build. We will help you plan
+              the right website, app or software — and the right team.
+            </p>
+          </div>
+          <div className="cta-band-actions">
+            <a
+              className="button button-primary"
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                handleContact(
+                  "Hello LOOPX Technologies! I have a project in mind and would like to discuss it.",
+                  "Project Enquiry - LOOPX Technologies"
+                );
+              }}
+            >
+              Start Your Project <span>↗</span>
+            </a>
+            <a className="cta-band-contact" href="mailto:info@loopxtechnologies.com">
+              info@loopxtechnologies.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /* ABOUT — LOOPX EXECUTIVE LUXURY */
 
@@ -2965,7 +3085,7 @@ function Contact() {
 
                 <span className="contact-detail-content">
                   <small>PHONE NUMBER</small>
-                  <strong>+91 {phone}</strong>
+                  <strong>+91 88676 48189</strong>
                 </span>
 
                 <span className="contact-detail-arrow">↗</span>
@@ -2982,7 +3102,7 @@ function Contact() {
 
                 <span className="contact-detail-content">
                   <small>WHATSAPP</small>
-                  <strong>Chat with our team</strong>
+                  <strong>+91 88676 48189 · +91 99639 71978</strong>
                 </span>
 
                 <span className="contact-detail-arrow">↗</span>
@@ -3246,9 +3366,11 @@ function Footer() {
           <Brand footer />
 
           <p className="footer-description">
-            Empowering businesses through technology,
-            innovation, and reliable digital solutions.
-            Building opportunities for the next generation.
+            Web &amp; e-commerce development, iOS &amp; Android apps,
+            custom software, IT consulting and workforce solutions.
+          </p>
+          <p className="footer-tagline">
+            Building Tomorrow. Delivering Excellence Today.
           </p>
 
           <div className="footer-socials">
@@ -3292,8 +3414,17 @@ function Footer() {
           </a>
 
           <a href="tel:+918867648189">
-            <span className="footer-label">PHONE</span>
+            <span className="footer-label">PHONE / WHATSAPP</span>
             +91 88676 48189
+          </a>
+
+          <a
+            href="https://wa.me/919963971978"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="footer-label">WHATSAPP</span>
+            +91 99639 71978
           </a>
 
           <a
@@ -3422,11 +3553,13 @@ function HomePage() {
     <>
       <main>
         <Hero />
+        <CoreServices />
         <About />
         <Partners />
         <Products />
         <WhyLoopX />
         <Internships />
+        <ProcessCta />
         <Contact />
       </main>
 
