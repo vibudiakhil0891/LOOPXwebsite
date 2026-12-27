@@ -605,113 +605,19 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 
 
 function Brand({ footer = false }) {
-  const suffix = footer ? "footer" : "header";
-
-  if (!footer) {
-    return (
-      <Link
-        className="brand"
-        to="/#home"
-        aria-label="Loop X Technologies Innovation Private Limited home"
-      >
-        <img
-          className="brand-logo-img"
-          src="/loopx-logo-header.png"
-          alt="LOOPX Technologies Innovation Private Limited"
-          width="1570"
-          height="468"
-        />
-      </Link>
-    );
-  }
-
   return (
     <Link
       className={`brand ${footer ? "brand-footer" : ""}`}
       to="/#home"
       aria-label="Loop X Technologies Innovation Private Limited home"
     >
-      <span className="brand-mark" aria-hidden="true">
-
-        <svg
-          className="brand-symbol"
-          viewBox="0 0 180 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="LOOPX logo"
-        >
-          <defs>
-            <linearGradient id="lxBlue" x1="35" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#1675C9" />
-              <stop offset="0.5" stopColor="#073B78" />
-              <stop offset="1" stopColor="#061D40" />
-            </linearGradient>
-
-            <linearGradient id="lxOrange" x1="85" y1="20" x2="150" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#FFB000" />
-              <stop offset="0.55" stopColor="#FF8500" />
-              <stop offset="1" stopColor="#E96500" />
-            </linearGradient>
-
-            <linearGradient id="lxArcBlue" x1="30" y1="5" x2="120" y2="100" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0C4B91" />
-              <stop offset="1" stopColor="#061D40" />
-            </linearGradient>
-          </defs>
-
-          {/* Upper blue arc */}
-          <path
-            d="M37 91 C8 57 25 10 75 5 C111 1 139 17 155 39 C132 18 107 12 81 17 C43 24 25 57 37 91Z"
-            fill="url(#lxArcBlue)"
-          />
-
-          {/* Lower orange arc */}
-          <path
-            d="M39 91 C70 121 119 119 150 88 C130 111 99 117 73 110 C58 106 47 100 39 91Z"
-            fill="url(#lxOrange)"
-          />
-
-          {/* Blue L */}
-          <path
-            d="M61 31 L75 26 L62 80 L103 80 L91 92 L47 92 Z"
-            fill="url(#lxBlue)"
-          />
-
-          {/* Dark blue upper-left arm of X */}
-          <path
-            d="M91 35 L111 35 L126 55 L113 68 Z"
-            fill="url(#lxBlue)"
-          />
-
-          {/* Orange X diagonal */}
-          <path
-            d="M147 28 L166 22 L111 78 L91 92 L105 72 Z"
-            fill="url(#lxOrange)"
-          />
-
-          {/* Orange lower-right arm of X */}
-          <path
-            d="M113 67 L128 53 L151 92 L128 92 Z"
-            fill="url(#lxOrange)"
-          />
-        </svg>
-
-      </span>
-
-      <span className="brand-copy">
-        <span className="brand-name">
-          LOOP<span>X</span>
-        </span>
-
-        <span className="brand-subtitle">
-          TECHNOLOGIES
-        </span>
-
-        <span className="brand-company">
-          INNOVATION PRIVATE LIMITED
-        </span>
-      </span>
+      <img
+        className={`brand-logo-img ${footer ? "brand-logo-img-footer" : ""}`}
+        src="/loopx-logo-header.png"
+        alt="LOOPX Technologies Innovation Private Limited"
+        width="1543"
+        height="478"
+      />
     </Link>
   );
 }

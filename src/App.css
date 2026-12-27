@@ -24439,3 +24439,20 @@ textarea::placeholder {
     max-width: min(180px, 52vw) !important;
   }
 }
+
+/* Footer logo image (exact reference-colour LoopX logo, transparent, no box) */
+.site-footer .brand .brand-logo-img-footer {
+  display: block !important;
+  height: 68px !important;
+  width: auto !important;
+  max-width: min(280px, 80vw) !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
+@media (max-width: 768px) {
+  .site-footer .brand .brand-logo-img-footer {
+    height: 56px !important;
+    max-width: min(240px, 78vw) !important;
+  }
+}
