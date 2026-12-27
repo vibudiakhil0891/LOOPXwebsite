@@ -22,6 +22,7 @@ import { apiUrl } from "./api";
 import { useDialogAccessibility } from "./useDialogAccessibility";
 
 const LoopXAI = lazy(() => import("./LoopXAI"));
+const Launchpad = lazy(() => import("./Launchpad"));
 
 
 import {
@@ -79,7 +80,7 @@ const navigation = [
   { label: "About", href: "#about" },
   { label: "Products", href: "#products" },
   { label: "Services", href: "/services" },
-  { label: "LOOPX Launchpad", href: "#launchpad" },
+  { label: "LOOPX Launchpad", href: "/launchpad" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "#contact" },
 ];
@@ -875,7 +876,7 @@ function Hero() {
               </a>
             </div>
 
-            <a className="hero-internship-link" href="#launchpad">
+            <a className="hero-internship-link" href="/launchpad">
               <span className="internship-icon">✳</span>
               Explore internship opportunities
               <span className="link-arrow">↗</span>
@@ -3437,6 +3438,15 @@ export default function App() {
           <Route
             path="/services"
             element={<ServicesPage />}
+          />
+
+          <Route
+            path="/launchpad"
+            element={
+              <Suspense fallback={null}>
+                <Launchpad />
+              </Suspense>
+            }
           />
 
           <Route
