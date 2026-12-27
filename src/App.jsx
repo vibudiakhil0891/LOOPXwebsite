@@ -1329,10 +1329,19 @@ function Services({
     "Workforce Solutions": "/images/services/workforce.jpg",
     "Talent Acquisition": "/images/services/recruitment.jpg",
     "Business Consulting": "/images/services/consulting.jpg",
-    "API Development & Integration": "/images/services/software.jpg",
-    "API Development and Integration": "/images/services/software.jpg",
+    "Custom Web Application Development": "/images/services/web.jpg",
+    "Quality Assurance & Software Testing": "/images/services/qa.jpg",
+    "Chatbot Solutions": "/images/services/chatbot.jpg",
+    "API Development & Integration": "/images/services/api.jpg",
+    "API Development and Integration": "/images/services/api.jpg",
     "IT Consulting & Digital Transformation": "/images/services/consulting.jpg",
     "IT Consulting and Digital Transformation": "/images/services/consulting.jpg",
+    "Cross-Platform Mobile App Development": "/images/services/mobile.jpg",
+    "UI/UX Design & Product Strategy": "/images/services/design.jpg",
+    "Software Maintenance & Support": "/images/services/support.jpg",
+    "Recruitment & Talent Acquisition": "/images/services/recruitment.jpg",
+    "Contract Staffing": "/images/services/workforce.jpg",
+    "Payroll & Workforce Consulting": "/images/services/payroll.jpg",
   };
 
   // =====================================================
