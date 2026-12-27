@@ -24748,3 +24748,66 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   .process-steps { grid-template-columns: 1fr; }
   .hero-badge { font-size: 8.5px !important; letter-spacing: 1px !important; }
 }
+
+/* Visual bug fixes (2026-12-27): hero clipping, nav contrast, mobile badge */
+.site-header .main-nav .nav-link,
+.site-header .main-nav .nav-dropdown-toggle {
+  color: #eaf1ff !important;
+}
+.site-header .main-nav .nav-link:hover,
+.site-header .main-nav .nav-link.active,
+.site-header .main-nav .nav-dropdown-toggle:hover {
+  color: var(--lx-orange-2) !important;
+}
+.hero {
+  scroll-margin-top: 110px;
+}
+.hero-layout {
+  padding-top: 56px !important;
+  min-height: auto !important;
+}
+.hero-content {
+  padding-top: 8px;
+}
+.hero-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  line-height: 1.5 !important;
+  text-align: left;
+}
+.hero-badge .live-dot { flex: 0 0 auto; }
+@media (max-width: 768px) {
+  .hero-layout { padding-top: 40px !important; }
+  .hero-badge {
+    display: flex !important;
+    width: fit-content !important;
+    max-width: calc(100vw - 48px) !important;
+    font-size: 10px !important;
+    letter-spacing: .6px !important;
+    padding: 9px 14px !important;
+    border-radius: 999px !important;
+  }
+}
+.hero-layout { align-items: start !important; padding-top: 64px !important; }
+.hero-content { width: 100% !important; max-width: 620px !important; min-width: 0 !important; }
+.hero-badge { align-self: flex-start; }
+@media (max-width: 900px) {
+  .hero-layout { grid-template-columns: 1fr !important; padding-top: 44px !important; }
+  .hero-content { max-width: 100% !important; }
+  .hero-badge { width: auto !important; max-width: 100% !important; }
+}
+@media (max-width: 900px) {
+  #home .hero-layout { grid-template-columns: 1fr !important; }
+  #home .hero-content { width: 100% !important; max-width: 100% !important; }
+  #home .hero-badge { width: auto !important; max-width: 100% !important; }
+  #home .hero-visual-panel { width: 100% !important; margin-top: 28px; }
+}
+@media (max-width: 900px) {
+  #home .hero-layout { flex-direction: column !important; align-items: stretch !important; }
+  #home .hero-visual-panel { flex: none !important; }
+}
