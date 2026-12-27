@@ -11,6 +11,10 @@
     {
       "source": "/products/:slug",
       "destination": "/index.html"
+    },
+    {
+      "source": "/launchpad",
+      "destination": "/index.html"
     }
   ]
 }
